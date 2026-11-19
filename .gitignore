@@ -1,0 +1,44 @@
+# Credenciales y secretos
+.env
+.env.*
+!.env.example
+*.pem
+*.pfx
+*.p12
+*.key
+id_rsa*
+secrets/
+credenciales/
+
+# Virtualización, capturas completas y archivos grandes
+*.vdi
+*.vmdk
+*.vhd
+*.vhdx
+*.ova
+*.ovf
+*.iso
+*.vbox
+*.vbox-prev
+*.sav
+*.dump
+*.dmp
+*.mem
+*.pcap
+*.pcapng
+*.evtx
+*.etl
+*.zip
+*.7z
+*.rar
+
+# Artefactos y sistema
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Mantener solo evidencias previamente saneadas y aprobadas
+# Añadir manualmente archivos pequeños y anonimizados al preparar el informe.
