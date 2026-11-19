@@ -1,39 +1,63 @@
-# Guía de buenas prácticas para empleados
+# Guía de buenas prácticas de ciberseguridad
 
-**Nexora Solutions S.L. — borrador académico.** Público destinatario: 40 empleados de una empresa ficticia de servicios tecnológicos.
+**Nexora Solutions S.L. · Documento divulgativo para los 40 trabajadores · Versión académica 1.0**
 
-## Protección de cuentas
+## 1. Tu cuenta es personal
 
-- Utilizar contraseñas únicas y robustas gestionadas mediante un gestor aprobado.
-- Activar MFA en todos los servicios y especialmente en accesos remotos.
-- No aprobar solicitudes MFA inesperadas y comunicarlas como posible incidente.
-- No compartir contraseñas, tokens ni cuentas de usuario.
+- Usa una contraseña distinta para cada servicio corporativo; guárdala en el gestor aprobado.
+- Activa el segundo factor de autenticación cuando esté disponible. **Rechaza y comunica** las solicitudes MFA que no hayas iniciado.
+- No compartas cuentas, contraseñas, códigos de recuperación ni tokens, ni siquiera con quien diga pertenecer al departamento técnico.
+- Si sospechas que alguien conoce tu contraseña, informa inmediatamente. El equipo responsable indicará cómo cambiarla y cerrar sesiones activas.
 
-## Protección del puesto de trabajo
+## 2. Protege el ordenador de trabajo
 
-- Bloquear la sesión al alejarse del equipo.
-- Mantener Windows, navegador, programas y antivirus actualizados.
-- No instalar software, extensiones ni ejecutar scripts no autorizados.
-- Evitar conectar dispositivos USB de procedencia desconocida.
-- No desactivar el firewall ni Microsoft Defender para facilitar tareas.
+- Bloquea Windows cuando te ausentes (`Win + L`).
+- Mantén el equipo actualizado según las indicaciones de informática.
+- No desactives Microsoft Defender, el firewall ni las alertas.
+- No instales programas o extensiones, ejecutes scripts o conectes USB desconocidos sin autorización.
+- No compartas el escritorio ni entregues control remoto a quien no haya sido verificado mediante el procedimiento corporativo.
 
-## Datos y documentos
+## 3. Trabaja de forma segura en remoto
 
-- Acceder solo a los recursos necesarios para las funciones asignadas.
-- Guardar documentos empresariales en ubicaciones autorizadas, no en servicios personales.
-- Cifrar información sensible según la política de la empresa.
-- Verificar destinatarios y permisos antes de compartir información.
+- Utiliza solo las herramientas de acceso remoto autorizadas por la empresa.
+- No publiques ni reenvíes contraseñas o instrucciones para acceder por RDP.
+- Comprueba los avisos de inicio de sesión y reporta accesos o cierres de sesión que no reconozcas.
+- Cierra la sesión remota al finalizar y evita acceder desde ordenadores compartidos no gestionados.
 
-## Trabajo remoto y RDP
+## 4. Gestiona correctamente los documentos
 
-- Utilizar exclusivamente el método de acceso remoto aprobado, con MFA y registro de actividad.
-- Nunca exponer RDP directamente a Internet desde un equipo personal.
-- Cerrar sesiones y notificar accesos inesperados o bloqueos de cuenta.
+- Consulta únicamente las carpetas necesarias para tu trabajo, aunque otras aparezcan accesibles.
+- No copies datos de clientes a correo personal, servicios personales de nube o dispositivos sin autorización.
+- Verifica destinatarios y permisos antes de compartir un archivo.
+- Clasifica la información según las normas de la empresa y utiliza el cifrado aprobado cuando proceda.
+- Si descubres una carpeta sensible accesible por error, **no explores su contenido**: comunica la situación.
 
-## Comunicación de incidentes
+## 5. Reconoce suplantaciones y phishing
 
-Informar rápidamente sobre correo sospechoso, desaparición de archivos, avisos de antivirus, sesiones remotas inesperadas, cambios desconocidos en carpetas y peticiones anómalas de credenciales. No reiniciar, borrar ni manipular evidencias sin indicación del equipo de respuesta.
+Desconfía de solicitudes inesperadas de contraseñas, enlaces de inicio de sesión, adjuntos, cambios bancarios o acciones urgentes. Examina la dirección completa del remitente y comprueba la petición por un canal independiente conocido. No ejecutes macros ni instales herramientas solicitadas por mensajes imprevistos.
 
-## Formación y comprobación
+## 6. Detecta señales de un posible incidente
 
-Plan propuesto: sesión inicial en la incorporación, microformaciones trimestrales, simulación de phishing no engañosa a nivel organizativo con consentimiento y revisión anual de conocimientos. Indicadores: asistencia, resultados de cuestionarios, tiempo de notificación y reincidencias corregidas.
+Comunica sin demora cualquiera de estas situaciones:
+
+- Inicio remoto, petición de MFA o bloqueo de cuenta que no reconoces.
+- Nuevo programa, tarea o ventana de consola que aparece sin explicación.
+- Alertas del antivirus, desaparición de archivos o nombres/extensiones cambiadas.
+- Acceso extraño a carpetas compartidas o documentos movidos sin autorización.
+- Envíos de información, conexiones o actividad de red que no has iniciado.
+
+## 7. Qué hacer si detectas una anomalía
+
+1. **Deja de realizar acciones que puedan agravarla**: no abras más enlaces ni ejecutes archivos sospechosos.
+2. **Contacta inmediatamente** por el canal de incidentes definido por la empresa, usando otro dispositivo seguro si el equipo está comprometido.
+3. Describe qué observaste, cuándo, qué equipo o cuenta se utilizó y qué acción realizaste, sin sacar conclusiones precipitadas.
+4. Conserva el mensaje, archivo o aviso original. **No borres registros, no limpies el equipo y no lo reinstales**.
+5. Sigue las instrucciones de informática respecto al aislamiento. No apagues ni desconectes arbitrariamente un sistema si ello puede afectar a la preservación de evidencias, salvo que el procedimiento de emergencia o seguridad física lo exija.
+
+**Canal interno de reporte:** pendiente de asignación por Nexora Solutions. No se publica una dirección o teléfono ficticio que los empleados pudieran confundir con un contacto real.
+
+## 8. Responsabilidades y recordatorio
+
+La seguridad es una responsabilidad compartida: cada empleado debe seguir estas normas, mientras que la empresa debe proporcionar herramientas, procedimientos y formación. Informar de un error de buena fe de forma temprana ayuda a reducir el impacto del incidente.
+
+**Tres ideas que debes recordar:** protege tus credenciales; accede solo a lo que necesitas; comunica las anomalías inmediatamente.

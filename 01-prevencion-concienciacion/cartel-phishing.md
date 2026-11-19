@@ -1,26 +1,28 @@
-# CARTEL · Identifica y comunica el phishing
+# ¡ALTO! ANTES DE HACER CLIC
 
-> Material para los 40 empleados de Nexora Solutions S.L. · **Propuesta pendiente de revisión y maquetación**.
+**Cartel de prevención del phishing — Nexora Solutions S.L.**
 
-## ¿Te piden actuar con urgencia? Comprueba primero.
+## ¿Reconoces estas señales?
 
-**Antes de hacer clic:**
+**URGENCIA FALSA** · «Tu cuenta se bloqueará en 10 minutos».  
+**REMITENTE IMITADO** · El nombre parece correcto, pero el dominio no coincide.  
+**ENLACE SOSPECHOSO** · Te envía a una página de acceso que no conoces.  
+**ARCHIVO INESPERADO** · Solicita habilitar macros, instalar software o introducir credenciales.  
+**SOLICITUD MFA INESPERADA** · Te pide aprobar un acceso que tú no has iniciado.
 
-1. Confirma la dirección completa del remitente, no solo el nombre visible.
-2. Desconfía de mensajes que presionan con sanciones, pagos o solicitudes urgentes.
-3. Pasa el cursor sobre los enlaces antes de abrirlos; revisa el dominio real.
-4. No abras adjuntos inesperados ni actives macros o contenido activo.
-5. Nunca introduzcas contraseñas o códigos MFA en enlaces recibidos por sorpresa.
-6. Ante la duda, consulta por un canal ya conocido al remitente o a soporte.
+## Antes de actuar
 
-## ¿Qué hago si recibo un mensaje sospechoso?
+**1. VERIFICA** el remitente y la dirección completa del enlace.  
+**2. CONTRASTA** la solicitud por un canal independiente y conocido.  
+**3. PROTEGE** tus contraseñas y códigos MFA: no los compartas.  
+**4. COMUNICA** cualquier mensaje sospechoso al equipo de seguridad.
 
-**NO HAGAS CLIC · NO RESPONDAS · COMUNICA EL MENSAJE**
+### Si ya has pulsado o facilitado información
 
-Informa al equipo de soporte mediante el canal interno definido por la empresa. Si ya has abierto un enlace o facilitado credenciales, comunícalo inmediatamente; no borres el mensaje ni trates de ocultarlo.
+**Informa inmediatamente.** No borres el mensaje ni trates de ocultar lo sucedido. No sigas interactuando con el enlace y espera las instrucciones del equipo de respuesta.
 
-**En una empresa real:** el canal de comunicación debe publicarse y probarse antes de distribuir el cartel. Aquí no se inventa una dirección de correo corporativa.
+**Canal interno de incidentes:** pendiente de definir por la empresa ficticia.
 
-### Nota de aplicación
+> Este cartel es un material académico de concienciación. El incidente principal de Operación Brecha Interna es una intrusión RDP por credenciales comprometidas, no un phishing confirmado.
 
-Aunque el incidente principal del proyecto se inicia por credenciales comprometidas y acceso RDP, el cartel cubre un requisito específico del trabajo académico y una amenaza frecuente para la seguridad corporativa.
+La versión de una página preparada para imprimir se encuentra en `cartel-phishing.pdf`.
