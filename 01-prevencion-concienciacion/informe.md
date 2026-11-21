@@ -3,7 +3,6 @@
 **Empresa:** Nexora Solutions S.L. (ficticia, 40 empleados).  
 **Incidente del ejercicio:** acceso no autorizado por RDP utilizando una cuenta comprometida. Después se simulan acciones sobre el equipo afectado y el acceso indebido a documentos compartidos.
 
-Este apartado recoge las medidas básicas que la empresa debería haber aplicado para prevenir el incidente. **Son propuestas**, no controles que ya hayamos instalado o probado.
 
 ## 1.1. Principales riesgos y amenazas
 
@@ -17,7 +16,6 @@ Este apartado recoge las medidas básicas que la empresa debería haber aplicado
 | Phishing | Un empleado revela datos o abre un archivo peligroso. | Formación para reconocer mensajes sospechosos. |
 | Falta de vigilancia y respuesta | El ataque tarda más en detectarse y resolverse. | Activar registros y establecer a quién avisar en caso de incidente. |
 
-En **Nexora Solutions**, los riesgos más relacionados con el ataque son las credenciales comprometidas, RDP mal protegido, los permisos excesivos y la falta de detección. No es necesario calcular puntuaciones de riesgo para describirlos en este ejercicio.
 
 ## 1.2. Normas de seguridad para los puestos de trabajo
 
@@ -33,21 +31,13 @@ La empresa comunicará estas normas a los empleados:
 8. Acceder solo a las carpetas necesarias para realizar el trabajo.
 9. Avisar al departamento de informática ante accesos extraños, archivos modificados o alertas de seguridad.
 
-**Aplicación al incidente:** con MFA y un acceso remoto restringido, una contraseña filtrada por sí sola no debería ser suficiente para entrar; con permisos mínimos, se reduciría el acceso indebido a carpetas compartidas.
-
 ## 1.3. Plan de formación y concienciación
-
-**Objetivo:** que los 40 empleados sepan reconocer incidentes frecuentes y actuar correctamente.
 
 | Actividad | Contenido | Cuándo |
 |---|---|---|
 | Sesión inicial (45 minutos) | Contraseñas, MFA, bloqueo de equipos y trabajo remoto. | Al comenzar el plan y para nuevas incorporaciones. |
 | Taller práctico (30 minutos) | Cómo detectar un phishing, revisar enlaces y comunicar sospechas. | Cada seis meses. |
 | Recordatorio breve (15 minutos) | Qué hacer si se detecta una alerta o posible intrusión. | Cada trimestre. |
-
-La formación se impartirá con ejemplos sencillos y demostraciones sin utilizar cuentas ni datos reales. Se entregarán el cartel y la guía de buenas prácticas preparados para este ejercicio.
-
-**Cómo comprobar si funciona:** al terminar cada sesión se realizará un cuestionario breve. En el taller de phishing se mostrará un correo ficticio y se preguntará qué señales lo hacen sospechoso y cómo comunicarlo. Si los empleados fallan en algún tema, se reforzará en la siguiente sesión.
 
 ## 1.4. Cartel de phishing y guía de buenas prácticas
 
