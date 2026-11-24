@@ -48,19 +48,6 @@ Se han preparado dos materiales independientes dentro de esta misma carpeta:
 
 Aunque el incidente principal **no comienza por phishing**, el cartel se incluye porque el enunciado lo exige y porque el phishing sigue siendo una amenaza para cualquier empresa.
 
-## 1.5. Conceptos de criptografía y su utilidad
-
-| Concepto | Explicación sencilla | Ejemplo de uso en la empresa |
-|---|---|---|
-| **Cifrado simétrico** | Utiliza la misma clave secreta para cifrar y descifrar información. | AES para proteger documentos y copias de seguridad. |
-| **Cifrado asimétrico** | Utiliza una clave pública y otra privada. | Cifrar información para que solo el destinatario con la clave privada pueda leerla. |
-| **Hash** | Calcula una huella digital de un archivo. Si el contenido cambia, normalmente cambia también el resultado. | Calcular SHA-256 antes y después de copiar una evidencia para comprobar su integridad. |
-| **Certificado digital** | Relaciona una identidad con una clave pública y permite verificarla mediante una firma de una entidad de confianza. | Comprobar la identidad de un servidor al utilizar HTTPS. |
-| **Firma electrónica (firma digital criptográfica)** | Permite comprobar quién ha firmado digitalmente un documento y si ha cambiado desde la firma, siempre que la clave y la identidad se hayan verificado correctamente. | Firmar electrónicamente un informe de la empresa. |
-| **PKI** | Infraestructura que emite, gestiona y revoca certificados digitales. | Gestionar certificados de servidores y usuarios. |
-| **Diffie-Hellman** | Método para acordar un secreto compartido a través de una comunicación; por sí solo no verifica la identidad de las partes. | Establecimiento seguro de claves en protocolos de comunicación como TLS con intercambio autenticado. |
-
-Estas tecnologías tienen funciones diferentes: **el cifrado protege la confidencialidad**, **los hashes ayudan a comprobar la integridad**, y **los certificados y las firmas permiten verificar identidades y autenticidad**, según cómo se implementen.
 
 ### Práctica que realizaremos cuando esté disponible el laboratorio
 
@@ -78,8 +65,6 @@ En Kali Linux:
 sha256sum archivo-prueba.txt
 ```
 
-**Resultado pendiente:** todavía no hemos ejecutado esta prueba. Cuando la realicemos, incluiremos una captura, ambos valores hash y una breve explicación del cambio.
-
-## 1.6. Conclusión
+## 1.5. Conclusión
 
 La empresa podría reducir el riesgo de una intrusión como la del ejercicio protegiendo las cuentas, limitando el acceso remoto, aplicando permisos mínimos, manteniendo copias de seguridad y formando a sus empleados. Estas medidas no eliminan todos los ataques, pero dificultan que una intrusión tenga consecuencias graves.
