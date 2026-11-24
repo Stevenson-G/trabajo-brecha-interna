@@ -1,16 +1,16 @@
-# Matriz de cobertura de la evaluación
+# Correspondencia con los criterios de evaluación
 
-| Apartado | Puntos originales que deben aparecer | Archivo | Evidencia complementaria |
-|---|---|---|---|
-| 1 (15%) | Riesgos, normas de puesto, formación, cartel phishing, guía, cifrado simétrico/asimétrico, hash, certificados, firmas, PKI, Diffie-Hellman | `01-prevencion-concienciacion/informe.md` | Cartel y guía, prueba de hash/firma pendiente |
-| 2 (20%) | Clasificación/gravedad, sistemas, herramientas, logs antivirus/firewall/SO/red, OSINT de IP/dominios, ficha | `02-deteccion-auditoria/informe.md` | Logs RDP, eventos y ficha; OSINT de indicadores públicos separados de IP privadas |
-| 3 (20%) | Recogida, integridad, correo/adjunto complementarios, conexiones, custodia, SHA-256 | `03-investigacion-analisis/informe.md` | CSV custodia, PCAP saneado, capturas, SHA y EML ficticio |
-| 4 (20%) | Aislamiento, bloqueos, credenciales, erradicación, restauración, no repetición, ciberresiliencia | `04-respuesta-recuperacion/playbook-respuesta.md` | Comparativa de comunicación y permisos antes/después |
-| 5 (15%) | Comunicación interna, criterios AEPD, CERT/CSIRT, >= 2 equipos | `05-notificacion-cert/informe.md` | Modelo de comunicado, análisis de decisión sin notificación real |
-| 6 (10%) | Reunión, otro equipo, indicios exfiltración, persistencia, presión de dirección | `06-simulacion/guion-reunion.md` | Acta ficticia de simulación y decisiones justificadas |
+| Apartado | Actividades exigidas | Documentos |
+|---|---|---|
+| 1. Prevención y concienciación (15 %) | Riesgos, normas para los puestos, plan de formación, cartel de phishing, buenas prácticas y fundamentos criptográficos | `01-prevencion-concienciacion/informe.md`, `cartel-phishing.md` y `guia-buenas-practicas.md` |
+| 2. Detección y auditoría (20 %) | Clasificación, gravedad, sistemas afectados, herramientas, registros, OSINT y ficha de incidente | `02-deteccion-auditoria/informe.md` y `ficha-incidente.md` |
+| 3. Investigación y análisis (20 %) | Recopilación, conservación de integridad, correo y adjunto de ejemplo, conexiones, custodia y SHA-256 | `03-investigacion-analisis/informe.md`, `cadena-custodia.csv` y `linea-temporal.csv` |
+| 4. Respuesta y recuperación (20 %) | Aislamiento, bloqueo, revocación, erradicación, recuperación, prevención y ciberresiliencia | `04-respuesta-recuperacion/informe.md` y `playbook-respuesta.md` |
+| 5. Notificación y organismos (15 %) | Comunicación interna, obligaciones RGPD/AEPD y dos CERT/CSIRT | `05-notificacion-cert/informe.md`, `comunicacion-interna.md` y `evaluacion-brecha.md` |
+| 6. Simulación (10 %) | Reunión con cuatro situaciones nuevas y decisiones justificadas | `06-simulacion/informe.md` y `guion-reunion.md` |
 
-## Entrega transversal
+## Evidencias técnicas de entrega
 
-- PDF: portada, índice, seis apartados, capturas REALES, lista de herramientas/resultados, conclusiones y fuentes.
-- GitHub: Markdown, configuraciones, fichas y evidencias saneadas; no malware ni credenciales.
-- Las pruebas de correo y adjunto se conservan como ejercicio complementario para respetar la rúbrica aunque el incidente principal es de RDP, no phishing.
+Los registros y capturas de las máquinas virtuales deben proceder de pruebas reales. Las explicaciones y decisiones de los informes describen el caso simulado y no sustituyen las evidencias. El documento PDF final recoge los resultados observados cuando las pruebas hayan sido realizadas.
+
+Las referencias bibliográficas se encuentran exclusivamente en `fuentes/`.

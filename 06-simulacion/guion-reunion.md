@@ -1,40 +1,53 @@
-# Apartado 6. Simulación de reunión del equipo de respuesta (10 %)
+# Reunión simulada del equipo de respuesta
 
-**Modalidad:** ejercicio individual de mesa (*tabletop*). Una persona representa sucesivamente a los responsables. Es un guion, no un acta de una reunión real.
+**Empresa:** Nexora Solutions S.L.  
+**Incidente:** INC-2026-001  
+**Modalidad:** simulación académica de mesa con roles asignados.
 
-## Roles
+## Participantes
 
-- Coordinador/a de ciberseguridad: establece gravedad, contención y prioridades.
-- Analista SOC/forense: explica indicadores y límites de evidencia.
-- Administración de sistemas: ejecuta aislamiento, bloqueos y recuperación.
-- Dirección: exige continuidad y comunica prioridades comerciales.
-- Responsable de privacidad: determina evaluación de datos personales y notificaciones.
+- **Coordinación de seguridad:** dirige la respuesta y establece prioridades.
+- **Analista de seguridad:** explica los indicadores y los límites de las pruebas.
+- **Administración de sistemas:** propone las acciones técnicas de contención y recuperación.
+- **Dirección:** representa las necesidades de continuidad del negocio.
+- **Responsable de privacidad:** valora las consecuencias para los datos personales.
 
-## Inicio de reunión
+## Desarrollo de la reunión
 
-**Coordinación:** «Detectamos una sesión RDP desde `172.16.50.10` a `NX-WS01`, junto con actividad anómala de tareas y recursos compartidos. La exfiltración es una hipótesis que debemos contrastar con PCAP y logs. Priorizamos contención y preservación proporcional de evidencia».
+**Coordinación:** «Se ha comunicado un acceso no autorizado por RDP a una estación de soporte. Necesitamos delimitar el alcance y evitar que continúe la actividad».
 
-## Incidente adicional 1 — se identifica otro equipo infectado
+**Analista:** «La actividad que investigamos incluye sesiones remotas, tareas programadas y consultas a recursos compartidos. Debemos revisar los eventos y las capturas de red antes de afirmar que hubo extracción de información».
 
-**Hipótesis de mesa:** recibimos un aviso de una segunda estación, fuera de nuestras tres VM. **Decisión:** ampliar inventario y alcance, solicitar evidencia del segundo equipo, aislarlo, comparar IoC y revisar cuentas compartidas. No afirmar que la cuarta VM existe ni ejecutar una práctica que no es parte de la arquitectura.
+### Situación 1. Aparece otro equipo infectado
 
-## Incidente adicional 2 — indicios de extracción
+**Administración de sistemas:** «Propongo aislar el segundo equipo, revisar si comparte credenciales con el primero y comparar los registros de ambos».
 
-**Analista:** «Encontramos transferencia de documentos ficticios al receptor de pruebas». **Decisión:** correlacionar origen/destino, volumen, hashes y accesos; evaluar el equivalente jurídico si fueran datos personales reales; registrar certeza e incertidumbre.
+**Coordinación:** «Se amplía el alcance de la investigación y se comprueba si el incidente afecta a más usuarios. El segundo equipo es una hipótesis de la reunión, no una cuarta máquina del laboratorio».
 
-## Incidente adicional 3 — persistencia todavía activa
+### Situación 2. Posible extracción de datos
 
-**Administración:** «La tarea programada reaparece tras restaurar comunicaciones». **Decisión:** mantener contención, identificar el mecanismo de reproducción y credenciales, no reincorporar el equipo a producción hasta validar erradicación.
+**Analista:** «Detectamos señales de una transferencia. Comprobaremos el origen, el destino y qué documentos se han transmitido».
 
-## Incidente adicional 4 — presión de dirección
+**Privacidad:** «Si hubiera datos personales reales comprometidos, evaluaríamos el riesgo y la posible obligación de informar a la AEPD y a las personas afectadas».
 
-**Dirección:** «Hay que recuperar todos los servicios inmediatamente». **Respuesta razonada:** restauración gradual desde entorno limpio, priorización de servicios, ventanas de validación y aceptación documentada del riesgo residual. No reactivar un sistema aún comprometido solo para acelerar la continuidad.
+### Situación 3. El atacante mantiene acceso
 
-## Acta final (pendiente de completar)
+**Administración de sistemas:** «Antes de reabrir la conectividad, hay que identificar y eliminar la persistencia y revocar las credenciales utilizadas».
 
-| Decisión | Responsable | Justificación | Evidencia | Estado |
-|---|---|---|---|---|
-| Contener estación | Coordinación/sistemas | Reducir exposición | EV-___ | Pendiente |
-| Investigar transferencia | Analista | Confirmar alcance | EV-___ | Pendiente |
-| Evaluar notificación | Privacidad | RGPD | EV-___ | Pendiente |
-| Recuperación gradual | Sistemas/dirección | Continuidad sin reinfección | EV-___ | Pendiente |
+**Coordinación:** «El equipo permanecerá aislado mientras no podamos confirmar que el acceso indebido ha sido eliminado».
+
+### Situación 4. Dirección solicita recuperar inmediatamente los servicios
+
+**Dirección:** «Es importante recuperar el servicio cuanto antes. ¿Qué se puede restablecer con seguridad?».
+
+**Coordinación:** «Primero recuperaremos los servicios esenciales desde un estado fiable. No reincorporaremos equipos comprometidos por acelerar la vuelta a la actividad».
+
+## Acuerdos de la simulación
+
+| Acuerdo | Responsable | Justificación |
+|---|---|---|
+| Contener los equipos afectados | Sistemas y coordinación | Evitar que la intrusión se extienda |
+| Preservar y contrastar evidencias | Analista | Determinar el alcance real |
+| Revocar accesos no autorizados | Sistemas | Impedir nuevos inicios de sesión |
+| Valorar consecuencias sobre datos personales | Privacidad | Cumplir las obligaciones de protección de datos |
+| Restablecer los servicios de forma gradual | Dirección y sistemas | Recuperar actividad sin reintroducir la amenaza |

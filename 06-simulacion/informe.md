@@ -1,16 +1,16 @@
-# Apartado 6. Simulación y defensa (10 %)
+# 6. Simulación de una reunión de respuesta
 
-> Estado: **guion preparado; reunión simulada aún no realizada**.
+La actividad representa una reunión del equipo de respuesta a incidentes de Nexora Solutions S.L. El ejercicio se desarrolla como una **simulación de mesa**: se asignan papeles a coordinación de seguridad, análisis técnico, administración de sistemas, dirección y privacidad, sin añadir equipos virtuales al laboratorio.
 
-Esta actividad individual se desarrollará como un ejercicio de mesa (*tabletop*) con roles de coordinación, análisis forense, sistemas, dirección y privacidad. El objetivo es justificar decisiones bajo presión sin confundirlas con hechos realmente observados en las máquinas virtuales.
+## Circunstancias y decisiones
 
-## Supuestos de la simulación
+| Situación planteada | Decisión justificada |
+|---|---|
+| Se descubre otro equipo infectado | Ampliar el alcance de la investigación, aislarlo y comparar sus indicadores con los del primer equipo. En el ejercicio, ese segundo equipo es hipotético. |
+| Aparecen indicios de extracción de datos | Conservar los registros, comprobar qué archivos pudieron transferirse y valorar las obligaciones relativas a datos personales. |
+| El atacante conserva acceso | Mantener la contención, revisar las cuentas y eliminar el mecanismo de persistencia antes de recuperar los servicios. |
+| Dirección pide recuperación inmediata | Priorizar los servicios esenciales, pero restaurarlos solo cuando sea razonable confiar en que no volverán a comprometerse. |
 
-1. Un segundo equipo ficticio presenta señales de actividad maliciosa.
-2. Se detectan posibles indicios de exfiltración.
-3. Persiste un mecanismo de acceso no autorizado.
-4. Dirección solicita recuperar servicios antes de cerrar la investigación.
+Las decisiones se apoyan en los principios de contención, preservación de evidencias y recuperación segura. La presión por recuperar servicios no debe conducir a restablecer una conexión insegura.
 
-Cada situación debe producir: información disponible, decisiones de contención, riesgo de no actuar, criterio de escalado, responsable, plazo y evidencia requerida.
-
-Consultar [guion de la reunión](guion-reunion.md). No se añadirán nuevas máquinas virtuales por el supuesto del segundo equipo: será una tarjeta narrativa del ejercicio.
+El [guion de la simulación](guion-reunion.md) recoge las intervenciones de los participantes y la justificación de sus decisiones.

@@ -1,29 +1,29 @@
-# Apartado 4. Respuesta y recuperación (20 %)
+# 4. Respuesta y recuperación
 
-> Estado: **plan redactado; validación práctica pendiente**. El procedimiento operativo completo está en [playbook-respuesta.md](playbook-respuesta.md).
+La respuesta ante el incidente tiene como objetivos detener el acceso no autorizado, proteger la información, eliminar los mecanismos utilizados por el atacante y restablecer los servicios de Nexora Solutions S.L.
 
-## Objetivos
+## 4.1. Procedimiento de actuación
 
-Contener una intrusión originada en una sesión RDP no autorizada; preservar la evidencia esencial; revocar cuentas y sesiones; eliminar persistencia benigna; corregir permisos excesivos; recuperar archivos de prueba y comprobar que el acceso original ha quedado bloqueado.
-
-## Plan de actuación
-
-| Fase | Acción prevista | Verificación necesaria |
+| Medida | Actuación | Comprobación |
 |---|---|---|
-| Contención | Aislar NX-WS01 de `INT-EXT` e `INT-CORP` en VirtualBox una vez guardadas las evidencias volátiles críticas | Comprobar que se interrumpen las comunicaciones relevantes |
-| Bloqueo | Restringir RDP y la salida a receptor simulado | Repetir prueba de acceso desde Kali |
-| Identidades | Deshabilitar o restablecer cuenta comprometida, revocar sesiones y revisar grupos | Autenticación indebida rechazada |
-| Erradicación | Eliminar tarea de persistencia y corregir configuración de mantenimiento | Ausencia de nuevas ejecuciones; auditoría activa |
-| Recuperación | Restaurar copias de archivos de prueba y validar servicios legítimos | Hashes y accesos autorizados correctos |
-| Evolución | Política de acceso remoto con MFA, mínimo privilegio, auditoría y pruebas periódicas de recuperación | Acta de acciones y responsables |
+| Aislamiento | Separar `NX-WS01` de las redes del laboratorio una vez preservada la información crítica, si la situación lo permite | El equipo deja de mantener conexiones no autorizadas |
+| Bloqueo de conexiones | Restringir RDP y las comunicaciones no justificadas mediante reglas de acceso | El acceso desde Kali deja de estar permitido |
+| Revocación de credenciales | Deshabilitar o cambiar las credenciales comprometidas y revisar sesiones y permisos | Las credenciales anteriores ya no permiten acceder |
+| Eliminación de la amenaza | Retirar las tareas no autorizadas y corregir permisos inseguros | No se reproduce la actividad anómala |
+| Recuperación | Restaurar los archivos ficticios desde copias fiables y comprobar los servicios de dominio y archivos | Los documentos recuperados conservan su contenido y los accesos legítimos funcionan |
+| Prevención de recaídas | Mantener acceso remoto restringido, cuentas con permisos mínimos, actualizaciones y registros | La misma vía de acceso queda bloqueada o protegida |
 
-## Ciberresiliencia
+El aislamiento debe priorizar detener la actividad dañina. La conservación de evidencias no justifica permitir que continúe un ataque activo.
 
-- **Anticipación:** inventario, formación, revisión de RDP, planes de respuesta y copias protegidas.
-- **Resistencia:** redes segmentadas, cuentas con mínimos privilegios, restricciones SMB y monitorización.
-- **Recuperación:** recuperación escalonada de un entorno limpio, priorización de servicios y verificación de datos.
-- **Evolución:** análisis postincidente, modificación de controles y actualización del procedimiento.
+## 4.2. Ciberresiliencia
 
-## Evidencia a completar después del laboratorio
+| Principio | Aplicación al caso |
+|---|---|
+| **Anticipación** | Formación, contraseñas protegidas, control de RDP y copias de seguridad |
+| **Resistencia** | Firewall, segmentación, antivirus, auditoría y permisos mínimos |
+| **Recuperación** | Restauración de documentos y servicios desde un estado fiable |
+| **Evolución** | Revisión de los errores que permitieron el ataque y mejora de las medidas de seguridad |
 
-LAB-10 a LAB-12, resultados de pruebas de conectividad, registros de revocación de credenciales, captura de retirada de tareas y recuperación de documentos ficticios.
+La vuelta a la actividad normal debe ser gradual: primero se verifica que el mecanismo de acceso no autorizado ha sido eliminado y después se restablecen las conexiones y servicios necesarios.
+
+El [procedimiento detallado de respuesta](playbook-respuesta.md) recoge el orden de las actuaciones técnicas.

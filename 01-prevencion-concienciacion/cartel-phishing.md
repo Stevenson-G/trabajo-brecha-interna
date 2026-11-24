@@ -1,28 +1,20 @@
 # ¡ALTO! ANTES DE HACER CLIC
 
-**Cartel de prevención del phishing — Nexora Solutions S.L.**
+**Nexora Solutions S.L. — Prevención del phishing**
 
-## ¿Reconoces estas señales?
+## Señales de alerta
 
-**URGENCIA FALSA** · «Tu cuenta se bloqueará en 10 minutos».  
-**REMITENTE IMITADO** · El nombre parece correcto, pero el dominio no coincide.  
-**ENLACE SOSPECHOSO** · Te envía a una página de acceso que no conoces.  
-**ARCHIVO INESPERADO** · Solicita habilitar macros, instalar software o introducir credenciales.  
-**SOLICITUD MFA INESPERADA** · Te pide aprobar un acceso que tú no has iniciado.
+- **Urgencia falsa:** «Tu cuenta se bloqueará en diez minutos».
+- **Remitente sospechoso:** el nombre parece conocido, pero la dirección no coincide.
+- **Enlace extraño:** solicita iniciar sesión en una página desconocida.
+- **Archivo inesperado:** pide instalar software, habilitar macros o facilitar credenciales.
+- **Solicitud MFA no iniciada por ti:** pide aprobar un acceso que no reconoces.
 
-## Antes de actuar
+## Qué debes hacer
 
-**1. VERIFICA** el remitente y la dirección completa del enlace.  
-**2. CONTRASTA** la solicitud por un canal independiente y conocido.  
-**3. PROTEGE** tus contraseñas y códigos MFA: no los compartas.  
-**4. COMUNICA** cualquier mensaje sospechoso al equipo de seguridad.
+1. **Verifica** el remitente y la dirección completa del enlace.
+2. **Confirma** las peticiones por un canal de contacto conocido.
+3. **No compartas** contraseñas ni códigos de verificación.
+4. **Comunica** el mensaje sospechoso al departamento de informática.
 
-### Si ya has pulsado o facilitado información
-
-**Informa inmediatamente.** No borres el mensaje ni trates de ocultar lo sucedido. No sigas interactuando con el enlace y espera las instrucciones del equipo de respuesta.
-
-**Canal interno de incidentes:** pendiente de definir por la empresa ficticia.
-
-> Este cartel es un material académico de concienciación. El incidente principal de Operación Brecha Interna es una intrusión RDP por credenciales comprometidas, no un phishing confirmado.
-
-La versión de una página preparada para imprimir se encuentra en `cartel-phishing.pdf`.
+**Si ya has abierto el enlace o facilitado información:** deja de interactuar con el mensaje, informa inmediatamente y conserva el correo para que pueda investigarse.

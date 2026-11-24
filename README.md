@@ -1,63 +1,39 @@
 # Operación Brecha Interna
 
-**Trabajo práctico de gestión de un incidente de ciberseguridad — Nexora Solutions S.L.**
+**Trabajo práctico: Gestión de un incidente de ciberseguridad**  
+**Empresa ficticia:** Nexora Solutions S.L. · **Actividad:** servicios tecnológicos · **Plantilla:** 40 empleados
 
-> Estado: **fase de preparación documental**. La infraestructura, el ataque y las evidencias prácticas **todavía no se han ejecutado**.
+## Descripción del incidente
 
-**Repositorio de entrega previsto:** `Stevenson-G/trabajo-brecha-interna` (la subida la gestiona el autor; no se autorizan escrituras externas desde el asistente).
+Nexora Solutions S.L. sufre una intrusión simulada que comienza con el uso indebido de una cuenta de soporte remoto. El acceso se produce por RDP a un equipo Windows 11. Desde esa estación, el atacante aprovecha permisos incorrectos, mantiene una tarea programada de persistencia y consulta archivos compartidos a los que no debería tener acceso. El escenario también contempla una transferencia controlada de documentos ficticios y una prueba de cifrado reversible de archivos de laboratorio.
 
-## Descripción
+El objetivo del trabajo es analizar cómo prevenir el incidente, detectarlo, investigar sus evidencias, contenerlo y recuperar el entorno. La simulación utiliza **exclusivamente máquinas y datos ficticios**. El acceso a recursos compartidos del servidor no equivale a haber comprometido el controlador de dominio.
 
-Proyecto individual que simula la gestión integral de una intrusión multietapa contra una empresa ficticia de servicios tecnológicos con **40 empleados**. El alcance incluye acceso inicial RDP mediante credenciales ficticiamente comprometidas, reconocimiento corporativo, escalada local controlada, persistencia benigna, acceso indebido a recursos SMB, exfiltración simulada de datos ficticios y cifrado reversible de una carpeta de prueba. Después se reproduce la respuesta defensiva: detección, investigación, aislamiento, erradicación y recuperación.
+## Entorno del laboratorio
 
-**No se trata de un ataque SQL ni de un laboratorio de seguridad web.** No se realizarán pruebas sobre terceros.
+| Equipo | Sistema y función | Direcciones IP |
+|---|---|---|
+| `KALI-ATTACK` | Kali Linux; pruebas de acceso y análisis de tráfico | `172.16.50.10` |
+| `NX-WS01` | Windows 11 Enterprise; estación afectada | `172.16.50.20` y `10.20.30.20` |
+| `NX-DC01` | Windows Server 2025; Active Directory, DNS y archivos SMB | `10.20.30.10` |
 
-## Entorno fijo
+Las redes aisladas de VirtualBox son `INT-EXT` (`172.16.50.0/24`) e `INT-CORP` (`10.20.30.0/24`). El dominio de prueba es `ad.nexora.test`. Kali no tiene acceso directo al servidor y ninguna máquina vulnerable debe exponerse a la red doméstica ni a Internet.
 
-| Equipo | Función | Red/IP | Recursos propuestos |
-|---|---|---|---|
-| `KALI-ATTACK` | Atacante y analista de red | `INT-EXT`: `172.16.50.10/24` | 4 GB RAM, 2 vCPU; VM existente |
-| `NX-WS01` | Estación Windows 11 Enterprise Evaluation | `INT-EXT`: `172.16.50.20/24` y `INT-CORP`: `10.20.30.20/24` | 8 GB RAM, 4 vCPU, 72 GB dinámicos |
-| `NX-DC01` | Windows Server 2025 Evaluation: AD DS, DNS, SMB | `INT-CORP`: `10.20.30.10/24` | 6 GB RAM, 2 vCPU, 60 GB dinámicos |
+## Contenido del trabajo
 
-Dominio: **`ad.nexora.test`**. Kali no debe alcanzar directamente el servidor. Ambas redes son **redes internas de VirtualBox**; evitar exposición de servicios vulnerables a Internet o a la red doméstica. Hay **tres máquinas virtuales** y no se añadirán más sin aprobación explícita.
+| Apartado | Contenido | Evaluación |
+|---|---|---:|
+| [1. Prevención y concienciación](01-prevencion-concienciacion/informe.md) | Riesgos, normas, formación, cartel y criptografía | 15 % |
+| [2. Detección y auditoría](02-deteccion-auditoria/informe.md) | Clasificación, registros, herramientas y OSINT | 20 % |
+| [3. Investigación y análisis](03-investigacion-analisis/informe.md) | Evidencias, correo de ejemplo, tráfico, custodia y SHA-256 | 20 % |
+| [4. Respuesta y recuperación](04-respuesta-recuperacion/informe.md) | Contención, erradicación, restauración y ciberresiliencia | 20 % |
+| [5. Notificación y organismos](05-notificacion-cert/informe.md) | Comunicación, AEPD y CERT/CSIRT | 15 % |
+| [6. Simulación](06-simulacion/informe.md) | Reunión de respuesta y decisiones ante nuevos escenarios | 10 % |
 
-## Estructura del trabajo
+Los materiales para empleados se incluyen en el apartado 1. Los documentos de registro y custodia se encuentran en los apartados 2 y 3. La arquitectura y las prácticas del laboratorio están recogidas en `docs/` y `laboratorio/`. Las fuentes bibliográficas se centralizan en [`fuentes/REFERENCIAS.md`](fuentes/REFERENCIAS.md).
 
-1. [Prevención y concienciación](01-prevencion-concienciacion/informe.md) — 15 %.
-2. [Detección y auditoría](02-deteccion-auditoria/informe.md) — 20 %.
-3. [Investigación y análisis](03-investigacion-analisis/informe.md) — 20 %.
-4. [Respuesta y recuperación](04-respuesta-recuperacion/informe.md) — 20 %.
-5. [Notificación y organismos](05-notificacion-cert/informe.md) — 15 %.
-6. [Simulación y defensa](06-simulacion/informe.md) — 10 %.
+## Alcance y evidencias
 
-Consultar [especificación fija](docs/00-parametros-fijos.md), [enunciado definitivo](docs/01-enunciado-definitivo.md), [arquitectura](docs/02-arquitectura.md), [plan de pruebas](docs/03-plan-de-pruebas.md), [matriz de cobertura](docs/04-matriz-cobertura.md) y [guía para próximos chats](docs/05-instrucciones-asistente.md).
+El caso empresarial es ficticio. Las conclusiones basadas en la actividad técnica del laboratorio deben respaldarse con capturas o registros obtenidos durante las pruebas. Las hipótesis del escenario no se presentan como resultados observados.
 
-## Estado de avance
-
-- [x] Escenario ficticio y alcance académico definidos.
-- [x] Arquitectura lógica, direcciones IP y roles propuestos.
-- [x] Plan de laboratorios, evidencia y rúbrica documentados.
-- [x] Repositorio nuevo creado por el autor según su comunicación; contenido aún pendiente de subida y revisión.
-- [ ] Instalar/configurar laboratorio y habilitar auditoría.
-- [ ] Ejecutar cada práctica en entorno autorizado.
-- [ ] Recoger evidencias verificables y completar informes.
-- [ ] Revisión final, portada, índice, PDF y entrega.
-
-## Navegación adicional
-
-- [Cartel de phishing](01-prevencion-concienciacion/cartel-phishing.md) y [guía de empleados](01-prevencion-concienciacion/guia-buenas-practicas.md).
-- [Ficha del incidente](02-deteccion-auditoria/ficha-incidente.md) e [inventario de activos](02-deteccion-auditoria/inventario-activos.csv).
-- [Cadena de custodia](03-investigacion-analisis/cadena-custodia.csv) y [línea temporal](03-investigacion-analisis/linea-temporal.csv).
-- [Playbook de respuesta](04-respuesta-recuperacion/playbook-respuesta.md).
-- [Comunicado interno](05-notificacion-cert/comunicacion-interna.md) y [evaluación de brecha de datos](05-notificacion-cert/evaluacion-brecha.md).
-- [Guion de reunión](06-simulacion/guion-reunion.md).
-- [Registro de pruebas](laboratorio/registro-prueba.md).
-
-## Reglas de evidencia y seguridad
-
-- Distinguir claramente **escenario ficticio**, **hipótesis**, **prueba pendiente** y **resultado observado**.
-- No fabricar capturas, hashes, eventos, conclusiones forenses ni notificaciones reales.
-- No subir contraseñas, secretos, datos personales reales, dumps de memoria, malware ni discos virtuales al repositorio.
-- Exfiltración, cifrado, reconocimiento y persistencia se simulan con archivos, cuentas y sistemas de prueba, de manera controlada y reversible.
-- Los cambios técnicos en la especificación requieren autorización expresa.
+El repositorio no incluye contraseñas reales, malware, datos personales auténticos ni capturas que contengan información sensible. El documento PDF de entrega se organiza a partir de los seis apartados anteriores.
