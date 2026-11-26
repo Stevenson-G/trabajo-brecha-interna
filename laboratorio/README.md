@@ -1,26 +1,24 @@
-# Guía de preparación del laboratorio (pendiente)
+# Laboratorio de Operación Brecha Interna
 
-No ejecutar todavía: el ordenador de VirtualBox no está disponible.
+El entorno reproduce una intrusión controlada en la empresa ficticia Nexora Solutions S.L. Está compuesto por Kali Linux, Windows Server 2025 (`NX-DC01`) y Windows 11 Pro (`NX-WS01`).
 
-## Lista de instalación
+## Infraestructura configurada
 
-1. Verificar el SO y versión exacta de Kali ya instalado, configuración de red y espacio del disco anfitrión.
-2. Crear `NX-DC01` con Windows Server 2025 Evaluation Standard Desktop Experience.
-3. Crear `NX-WS01` con Windows 11 Enterprise Evaluation.
-4. Definir dos redes internas VirtualBox: `INT-EXT` y `INT-CORP`; asignar IP fijas indicadas en `docs/00-parametros-fijos.md`.
-5. Instalar roles AD DS/DNS y crear `ad.nexora.test`; unir Windows 11.
-6. Crear cuentas, grupos y carpetas de prueba; probar acceso legítimo antes de añadir ACL insegura.
-7. Activar auditoría avanzada y Sysmon; comprobar eventos de ejemplo.
-8. Guardar snapshot limpio y **solo después** introducir las debilidades de laboratorio.
+El servidor `NX-DC01` tiene asignada la dirección `10.20.30.10/24`, actúa como controlador de dominio `ad.nexora.test` y dispone de DNS y recursos SMB. Windows 11 Pro `NX-WS01` pertenece al dominio y tiene interfaces `172.16.50.20/24` y `10.20.30.20/24`. Ambas redes carecen de puerta de enlace configurada.
 
-## Reglas básicas
+En el dominio se han creado las OU `Nexora/Usuarios`, `Nexora/Grupos` y `Nexora/Equipos`; los grupos `GG-Soporte`, `GG-Desarrollo`, `GG-Administracion`, `GG-Direccion`; y los usuarios `soporte.externo`, `ana.soporte`, `maria.admin` y `svc-mantenimiento`. Los recursos compartidos `Publico`, `Clientes`, `Finanzas` y `Proyectos` contienen archivos de prueba sin datos reales.
 
-- Prohibido modo puente o exponer servicios RDP/SMB al exterior.
-- Si se necesita NAT temporal para actualizar, retirarlo antes de dejar sistemas deliberadamente inseguros.
-- No habilitar reenvío IP ni rutas adicionales entre Kali y el DC.
-- No copiar credenciales de tu equipo personal ni datos reales.
-- Documentar todos los cambios, snapshots y pruebas de conectividad.
+## Pruebas por completar en el laboratorio
 
-## Versiones de software
+1. Verificar acceso real a SMB con `soporte.externo` y comprobar permisos NTFS y del recurso compartido.
+2. Conectar Kali a `INT-EXT`, con IP `172.16.50.10/24`, y comprobar que no alcance directamente el servidor.
+3. Preparar RDP y activar la auditoría necesaria en Windows 11 y Server antes del ataque.
+4. Guardar una instantánea del entorno con una configuración conocida y segura.
+5. Ejecutar de forma controlada las fases del incidente y contrastar sus resultados con los registros.
+6. Bloquear el acceso no autorizado y comprobar la recuperación del servicio y los datos ficticios.
 
-Las ediciones están fijadas por especificación; el número exacto de build de las ISO descargadas y la versión actual de Kali se registrarán tras inspeccionar los medios instalados. No asumir versiones que no hayan sido verificadas.
+La creación de usuarios, carpetas y compartidos **no prueba** todavía el funcionamiento correcto de sus permisos. No se presenta ninguna fase ofensiva como realizada hasta disponer de registros de ejecución.
+
+## Límites de seguridad
+
+No usar modo puente, cuentas personales ni datos reales. No habilitar comunicación directa Kali → DC. Desactivar portapapeles compartido y carpetas del anfitrión antes de ejecutar pruebas ofensivas. Mantener las contraseñas fuera de GitHub y ejecutar únicamente scripts benignos y reversibles en los equipos autorizados.

@@ -1,33 +1,32 @@
-# Enunciado del caso: intrusión en Nexora Solutions S.L.
+# Descripción del caso: Operación Brecha Interna
 
-## Contexto
+## Contexto de la empresa
 
-Nexora Solutions S.L. es una empresa ficticia española de servicios tecnológicos con 40 empleados. Mantiene un dominio Active Directory y recursos SMB internos con documentación de proyectos, facturas y expedientes ficticios de clientes. Un equipo del departamento de soporte tiene acceso remoto RDP habilitado y dos interfaces de red; una conecta con la zona de acceso remoto y otra con el segmento corporativo.
+Nexora Solutions S.L. es una empresa ficticia de servicios tecnológicos con 40 empleados. Utiliza Active Directory para administrar sus cuentas y mantiene documentación de proyectos, facturas y clientes en recursos compartidos SMB. Dispone de un puesto de soporte con acceso remoto mediante RDP.
 
-## Incidente simulado
+## Antecedente real
 
-Una cuenta ficticia de soporte ha sido comprometida por un atacante (las credenciales se entregan en el guion; **no se roba ni fuerza ninguna contraseña real**). El atacante entra por RDP, reconoce el equipo y los recursos del dominio, aprovecha una tarea de mantenimiento preparada con permisos excesivos para demostrar escalada **local** mediante una acción inocua, configura persistencia benigna y accede a información ficticia de clientes alojada en carpetas compartidas indebidamente permisivas. Posteriormente transfiere una selección de documentos ficticios a un servidor receptor en la VM de Kali y realiza una prueba reversible de cifrado de archivos de laboratorio.
+El escenario toma como referencia las técnicas descritas en un aviso conjunto de las agencias FBI, CISA y ACSC sobre el grupo **BianLian**. El informe documenta el aprovechamiento de credenciales RDP válidas para entrar en organizaciones, el reconocimiento de redes y la extracción de información con fines de extorsión. Este antecedente permite explicar por qué el acceso remoto y los permisos de las cuentas representan riesgos empresariales reales.
 
-Las defensas observan accesos remotos anómalos, creación de tareas, modificaciones de archivos, conexiones y accesos SMB. La empresa carece de un procedimiento formal de incidentes.
+**Nexora Solutions, sus personas y sus registros son ficticios.** No se atribuye el incidente simulado al grupo BianLian ni se afirma reproducir sus herramientas, su malware o la totalidad de su actividad.
 
-## Rol y misión
+## Desarrollo del incidente
 
-El alumno actúa como responsable del equipo de respuesta y debe demostrar: identificación de amenazas, preparación, detección, clasificación, preservación de evidencias, análisis de alcance, reconstrucción temporal, contención, erradicación, recuperación validada, notificación y lecciones aprendidas.
+Un tercero dispone de las credenciales de la cuenta de soporte `soporte.externo`. El origen de la contraseña se da por supuesto en el ejercicio: no se necesita robarla ni realizar ataques de fuerza bruta. Con esas credenciales, el tercero accede por RDP a `NX-WS01`, un puesto de soporte con visibilidad de la red interna.
 
-## Premisas verificables
+Tras el acceso, inspecciona usuarios, servicios y carpetas compartidas de la empresa. Una tarea de mantenimiento con permisos deliberadamente inseguros permite representar una elevación **local** de privilegios mediante una acción inocua; una segunda tarea sirve para simular persistencia sin ejecutar malware. Un permiso excesivo sobre un recurso SMB permite acceder a documentos empresariales ficticios. Parte de esos documentos se transfiere a un receptor controlado en Kali y se realiza una prueba de cifrado reversible sobre copias.
 
-- Debe existir evidencia real para afirmar éxito de cada fase.
-- La sospecha de exfiltración del relato no demuestra por sí sola una brecha de datos real.
-- Solo se usan datos inventados y máquinas controladas. El servidor AD no se compromete como Domain Admin.
-- La simulación de cifrado no usa malware ni se propaga.
-- Se mantiene la rúbrica de los seis apartados del profesor, incorporando las actividades adicionales del enunciado original como prácticas o material complementario cuando correspondan.
+En respuesta, el equipo de seguridad debe determinar el alcance mediante los registros, bloquear el acceso indebido, eliminar los mecanismos implantados, corregir los permisos, recuperar archivos y comprobar que los servicios legítimos siguen operativos.
 
-## Preguntas que responderá el informe
+## Alcance técnico
 
-1. ¿Cuál fue el vector de acceso y por qué se permitió?
-2. ¿Qué identidades, sistemas y archivos estaban en riesgo?
-3. ¿Qué registros confirman cada fase, y cuáles son solo hipótesis?
-4. ¿Qué contención detiene la amenaza sin destruir evidencias innecesariamente?
-5. ¿Cómo garantizar una recuperación sin reintroducir el acceso indebido?
-6. ¿Qué obligaciones de privacidad y qué CERT/CSIRT son pertinentes?
-7. ¿Qué medidas preventivas disminuirían la probabilidad y el impacto de una repetición?
+- `KALI-ATTACK`: equipo autorizado que representa el origen de la intrusión y recibe los datos ficticios.
+- `NX-WS01`: puesto Windows 11 Pro al que se accede mediante RDP.
+- `NX-DC01`: Windows Server 2025 que proporciona Active Directory, DNS y SMB.
+- Redes internas aisladas `INT-EXT` y `INT-CORP`; dominio `ad.nexora.test`.
+
+La lectura de archivos SMB no equivale a ejecutar código en el servidor ni a comprometer el controlador de dominio. El ejercicio emplea únicamente cuentas, documentos y máquinas autorizadas.
+
+## Objetivo del trabajo
+
+Identificar las causas del incidente, justificar su clasificación y gravedad, investigar accesos, tareas y comunicaciones, preservar evidencias, explicar la contención y recuperación, valorar las posibles obligaciones de notificación y representar una reunión de respuesta. La existencia de cada actividad técnica deberá acreditarse mediante registros o capturas obtenidos en el laboratorio.

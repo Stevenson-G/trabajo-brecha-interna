@@ -1,20 +1,22 @@
-# Evaluación de una posible brecha de datos personales
+# Evaluación de la posible brecha de datos personales
 
-**Ejercicio de análisis jurídico hipotético**, no notificación real a la AEPD. El laboratorio utiliza exclusivamente datos inventados.
+Nexora Solutions S.L. utiliza documentos ficticios en un laboratorio aislado. Por tanto, el ejercicio no implica por sí mismo una violación real de datos personales y **no genera una obligación real de notificación a la AEPD**.
 
-## Preguntas a documentar
+Para estudiar las consecuencias que tendría un incidente equivalente en una empresa real, se considera el supuesto de que una persona no autorizada consiguiera acceder a expedientes de clientes con información personal.
 
-| Pregunta | Información que se necesita | Estado |
-|---|---|---|
-| ¿Existió una violación de seguridad de datos personales? | Categorías de datos, acceso, pérdida, alteración o divulgación | No aplica a datos ficticios; evaluar el caso empresarial hipotético |
-| ¿Cuándo se tuvo constancia? | Momento razonablemente confirmado y persona informada | Pendiente de cronología ficticia |
-| ¿Qué interesados y datos podrían verse afectados? | Clientes, empleados; categorías, volumen y sensibilidad | Pendiente |
-| ¿Qué riesgos se derivan? | Posible fraude, suplantación, perjuicio económico o reputacional | Pendiente |
-| ¿Es notificable a la AEPD? | Probabilidad de riesgo para los derechos y libertades | Pendiente de evaluación |
-| ¿Es necesario informar a interesados? | Posibilidad de alto riesgo y excepciones legales | Pendiente |
-| ¿Qué medidas se adoptaron? | Contención, acceso, restauración, mitigación | Pendiente |
+## Valoración del caso hipotético
 
-## Criterios jurídicos aplicables
+| Cuestión | Valoración |
+|---|---|
+| ¿Existen datos personales reales en el laboratorio? | No. Las cuentas y los documentos empleados son ficticios. |
+| ¿Qué debería comprobar una empresa real? | Qué documentos fueron consultados o copiados, si contenían datos personales y cuántas personas podrían resultar afectadas. |
+| ¿Cuándo se consideraría una brecha de datos personales? | Cuando se confirme una vulneración de seguridad que haya causado destrucción, pérdida, alteración, divulgación no autorizada o acceso a datos personales. |
+| ¿Cuándo se notifica a la autoridad? | Cuando la brecha pueda suponer riesgo para derechos y libertades; sin dilación indebida y, cuando sea posible, dentro de las 72 horas desde que el responsable tiene constancia. |
+| ¿Cuándo se comunica a las personas? | Cuando sea probable un alto riesgo para sus derechos y libertades, con las condiciones y excepciones del RGPD. |
+| ¿Qué se debe conservar? | Descripción de la brecha, efectos, medidas adoptadas, cronología y justificación de las decisiones. |
 
-El artículo 33 del RGPD exige notificar a la autoridad de control una violación de datos personales, sin dilación indebida y cuando sea posible dentro de 72 horas desde su conocimiento, salvo que sea improbable que constituya un riesgo para derechos y libertades. El artículo 34 regula la comunicación al interesado cuando sea probable un alto riesgo, con condiciones y excepciones. Todas las brechas de datos personales deben documentarse conforme al artículo 33.5.
+## Decisión justificada
 
+**En el laboratorio no procede una notificación real**, porque no se utilizan datos personales auténticos. Si Nexora Solutions sufriera el mismo acceso no autorizado en producción, la decisión dependería de la categoría de datos comprometidos y del riesgo para los interesados, no únicamente de que se haya utilizado RDP o de que exista una conexión de salida.
+
+La empresa debería valorar la notificación a la autoridad competente conforme al **artículo 33 del RGPD** y, cuando existiese probabilidad de alto riesgo, la comunicación a los afectados conforme al **artículo 34**. Todas las brechas de datos personales deben quedar documentadas, incluidas las que no exigen notificación a la autoridad. La bibliografía jurídica se recoge en la carpeta `fuentes/`.

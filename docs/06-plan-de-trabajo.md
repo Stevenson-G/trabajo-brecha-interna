@@ -1,32 +1,22 @@
-# Plan de trabajo y dependencias
+# Estado y continuación del trabajo
 
-## Trabajo sin acceso al laboratorio (fase actual)
+La empresa, el incidente y las seis partes del informe están definidos. El temario del profesor se utiliza como base teórica y las referencias se centralizan en `fuentes/`. Los documentos se entregan redactados como parte del trabajo final, sin presentar como hechos las pruebas todavía no ejecutadas.
 
-- [x] Definir escenario, máquinas, topología y pruebas.
-- [x] Identificar teoría principal y rúbrica.
-- [x] Crear el repositorio GitHub nuevo (confirmado por el autor; aún vacío).
-- [ ] Revisar este ZIP y subir manualmente los documentos iniciales.
-- [ ] Desarrollar y revisar teoría de los apartados 1–6.
-- [ ] Diseñar formatos de fichas y registro de evidencias.
-- [ ] Preparar matriz de activos/riesgos, política, formación y cartel.
-- [ ] Revisar fuentes normativas recientes antes del informe final.
+## Preparación completada
 
-## Semana 1 — infraestructura (pendiente de acceso al PC)
+- Windows Server 2025 (`NX-DC01`) instalado con Active Directory y DNS para `ad.nexora.test`.
+- Windows 11 Pro (`NX-WS01`) configurado con dos redes y unido al dominio.
+- OU, grupos y cuatro cuentas ficticias creados.
+- Cuatro recursos SMB creados en el servidor con documentos de prueba.
+- Alcance del incidente definido y antecedente real documentado: técnicas de acceso RDP de BianLian.
 
-- [ ] LAB-00 red aislada y VM.
-- [ ] LAB-01 controlador de dominio, cuentas, recursos SMB y unión al dominio.
-- [ ] Auditoría avanzada, Sysmon, línea base y snapshots.
+## Comprobaciones y pruebas por realizar
 
-## Semana 2 — ataque controlado e investigación
+1. Verificar acceso SMB y permisos efectivos desde `NX-WS01` con usuarios de dominio; revisar ACL NTFS antes de introducir debilidades.
+2. Preparar Kali en `INT-EXT`, confirmar conectividad con Windows 11 y ausencia de acceso directo al servidor.
+3. Configurar auditoría, Sysmon y RDP; guardar instantánea segura.
+4. Reproducir el acceso RDP, reconocimiento, tarea insegura, persistencia benigna, SMB y transferencia de archivos de prueba.
+5. Preservar registros, hashes y línea temporal; ejecutar contención, erradicación y recuperación.
+6. Insertar únicamente los resultados obtenidos en los apartados 2–4 y generar el PDF definitivo.
 
-- [ ] LAB-02 a LAB-09 con datos falsos y secuencia reproducible.
-- [ ] Capturas, hashes, registros, cronología y cadena de custodia.
-
-## Semana 3 — contención y entrega
-
-- [ ] LAB-10 a LAB-12: aislamiento, revocación, eliminación y validación.
-- [ ] Completar documentos, simular reunión y preparar PDF final.
-
-## Regla de revisión
-
-Cada actividad se marcará completada únicamente tras comprobar la existencia de su evidencia. Ninguna parte de esta planificación supone resultados ejecutados.
+La teoría de prevención, notificación y el guion de simulación ya están redactados, pero requieren una lectura final de coherencia antes de la entrega. No se necesitan nuevas máquinas, una práctica de phishing ajena al caso ni metodologías de análisis de riesgo adicionales.

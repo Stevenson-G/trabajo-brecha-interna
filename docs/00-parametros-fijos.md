@@ -1,47 +1,48 @@
-# Parámetros fijos del proyecto (versión 1.0)
+# Parámetros fijos del proyecto
 
-**Control de cambios:** no modificar ninguno de los puntos de esta página salvo petición y aprobación explícita del autor. Las dificultades técnicas deben explicarse y registrarse como alternativas propuestas, nunca ejecutarse silenciosamente.
+**Proyecto:** Operación Brecha Interna. **Repositorio:** `Stevenson-G/trabajo-brecha-interna`.
 
-## Identidad y alcance
+## Empresa y caso
 
-- Título: **Operación Brecha Interna**.
-- Empresa ficticia: **Nexora Solutions S.L.**, sector servicios tecnológicos, **40 empleados**.
-- Trabajo individual y didáctico, con perspectivas Red Team / Blue Team y gestión de incidentes.
-- Incidente principal: compromiso de credenciales de acceso RDP; reconocimiento de dominio y SMB; escalada local controlada; persistencia benigna; acceso indebido por permisos excesivos; exfiltración de documentos ficticios; simulación inocua de cifrado de archivos y recuperación.
-- No reemplazar por phishing como incidente principal, SQL injection, tienda web, Active Directory comprometido a nivel de Domain Admin ni ransomware real.
-- La empresa ficticia carece al inicio de un procedimiento formal de respuesta; esa ausencia es un riesgo que se corregirá.
+Nexora Solutions S.L. es una empresa ficticia española de servicios tecnológicos con **40 empleados**. El caso consiste en el uso no autorizado de credenciales de soporte para iniciar sesión por RDP en una estación Windows 11. Después se plantea reconocimiento de cuentas y recursos compartidos, una elevación local de privilegios mediante una tarea de mantenimiento intencionadamente insegura, persistencia benigna, acceso a documentos ficticios por permisos demasiado amplios, transferencia controlada de archivos y cifrado reversible de copias de prueba. Las actuaciones se contienen, investigan y revierten.
 
-## Hardware anfitrión (datos facilitados)
+No sustituir el incidente por phishing, SQLi, una aplicación web, compromiso de Domain Admin ni malware real. El caso utiliza como **antecedente de referencia** las técnicas RDP y exfiltración descritas para BianLian; no se presenta como una recreación exacta de ese grupo.
 
-- Windows 11, VirtualBox, AMD Ryzen 7 5800X, RAM 32 GB (confirmada en conversación previa), 188 GB libres al planificar. La capacidad libre debe volver a comprobarse antes de instalar.
-- Tres VM **exactamente**: Kali Linux ya instalado (`KALI-ATTACK`), Windows Server 2025 Evaluation (`NX-DC01`) y Windows 11 Enterprise Evaluation (`NX-WS01`).
-- Presupuesto VM: Kali 4 GB RAM/2 vCPU/40 GB orientativo (conservar la VM existente); DC 6 GB/2 vCPU/60 GB; cliente 8 GB/4 vCPU/72 GB.
-- Discos VDI dinámicos, espacio y snapshots vigilados. Los 188 GB libres no garantizan que haya espacio suficiente para crecimiento + snapshots.
+## Infraestructura realmente seleccionada
 
-## Redes
+| Máquina | Sistema | RAM | CPU | Disco | Situación conocida |
+|---|---|---:|---:|---:|---|
+| `KALI-ATTACK` | Kali Linux ya instalado | 4 GB previstos | 2 previstas | El existente | Pendiente de integrar en INT-EXT |
+| `NX-DC01` | Windows Server 2025 Standard Evaluation (Desktop Experience) | 4 GB | 2 | 50 GB dinámico | Instalado, AD DS y DNS configurados |
+| `NX-WS01` | Windows 11 **Pro** | 4 GB | 2 | 64 GB dinámico | Instalado y unido al dominio |
 
-| VM | Adaptador VirtualBox | Dirección |
+El equipo anfitrión utiliza Windows 11, Ryzen 7 5800X y 32 GB de RAM. El espacio libre debe comprobarse antes de ampliar el laboratorio. Los discos VDI son dinámicos. No cambiar la edición a Enterprise: el autor eligió Windows 11 Pro para evitar el registro de evaluación empresarial.
+
+## Redes y dominio
+
+| Máquina | Red de VirtualBox | Dirección |
 |---|---|---|
-| Kali | `INT-EXT` (red interna) | `172.16.50.10/24` |
-| NX-WS01 | `INT-EXT` | `172.16.50.20/24` |
-| NX-WS01 | `INT-CORP` (red interna) | `10.20.30.20/24` |
-| NX-DC01 | `INT-CORP` | `10.20.30.10/24` |
+| Kali | `INT-EXT` | `172.16.50.10/24` previsto |
+| `NX-WS01`, adaptador 1 | `INT-EXT` | `172.16.50.20/24` configurado |
+| `NX-WS01`, adaptador 2 | `INT-CORP` | `10.20.30.20/24` configurado |
+| `NX-DC01` | `INT-CORP` | `10.20.30.10/24` configurado |
 
-- Dominio AD DNS `ad.nexora.test`, NetBIOS `NEXORA`; DNS de NX-WS01: `10.20.30.10`.
-- Sin puerta de enlace predeterminada entre estas redes, ni encaminamiento habilitado en el cliente. **Kali no debe llegar directamente a NX-DC01.** El reconocimiento corporativo se realiza en la sesión del puesto de trabajo.
-- Las redes vulnerables nunca estarán en modo puente ni accesibles por terceros. Si hiciera falta NAT temporal para actualizaciones/activación, usarlo exclusivamente en una fase de preparación segura y retirarlo antes de activar debilidades.
+Dominio AD: `ad.nexora.test`; NetBIOS `NEXORA`; DNS corporativo: `10.20.30.10`. Sin puerta de enlace ni encaminamiento entre segmentos. Kali no debe alcanzar directamente el DC. No usar modo puente ni exponer los sistemas vulnerables a la LAN del anfitrión. Solo se permite NAT temporal en preparación segura, retirándolo antes de las pruebas de intrusión.
 
-## Tecnologías acordadas
+## Configuración confirmada hasta ahora
 
-- Windows Server 2025 Evaluation con interfaz gráfica, Active Directory DS, DNS, SMB y políticas de auditoría.
-- Windows 11 Enterprise Evaluation como endpoint con RDP, Sysmon, Defender, auditoría avanzada y tareas de laboratorio.
-- Kali con Nmap, FreeRDP, Wireshark/tcpdump, GPG, OpenSSL y utilidades necesarias. Impacket solo en pruebas autorizadas y en límites definidos.
-- No introducir cuarta VM ni SIEM pesado salvo nueva aprobación.
+- `NX-DC01` funciona como controlador de dominio y resuelve `ad.nexora.test`.
+- `NX-WS01` se unió al dominio; `PartOfDomain = True`.
+- Se crearon `OU=Nexora` y las OU `Usuarios`, `Grupos` y `Equipos`.
+- Cuentas AD habilitadas: `soporte.externo`, `ana.soporte`, `maria.admin` y `svc-mantenimiento`.
+- Grupos creados: `GG-Soporte`, `GG-Desarrollo`, `GG-Administracion` y `GG-Direccion`; se informó de la asignación de usuarios a los grupos.
+- En el servidor existen los documentos ficticios `aviso.txt`, `clientes.txt`, `facturacion.txt`, `proyecto.txt`.
+- Se han creado los recursos SMB `Publico`, `Clientes`, `Finanzas`, `Proyectos`.
 
-## Alcance y evaluación
+**Todavía no está comprobado** el acceso efectivo con las identidades de dominio, la combinación de permisos SMB y NTFS, el aislamiento de Kali, la auditoría de eventos ni ningún acceso RDP desde Kali. La creación de recursos compartidos no demuestra por sí sola que sus permisos estén bien aplicados.
 
-Se conservarán todos los contenidos exigidos en los **seis apartados originales**: prevención y formación/cartel phishing/criptografía (15%); detección/auditoría/OSINT/ficha (20%); investigación/custodia/SHA-256/correo y archivo de prueba complementarios (20%); aislamiento/contención/recuperación/resiliencia (20%); notificación AEPD/CERT (15%); simulación de crisis (10%). Entrega PDF con portada, índice, capturas reales, herramientas, resultados, conclusiones y fuentes, acompañado de GitHub.
+## Requisitos del trabajo
 
-## Condición de evidencias
+Mantener los **seis apartados** del enunciado docente: prevención (15 %), detección (20 %), investigación (20 %), respuesta y recuperación (20 %), notificación (15 %), simulación (10 %). El análisis forense se adapta al vector RDP y sustituye el análisis de adjunto del escenario original, conforme al enfoque elegido para este caso. Se conserva el cartel general de phishing en prevención porque ese material sí forma parte del apartado 1.
 
-Las acciones descritas son **planificadas**, no realizadas. Cada informe debe marcar los resultados reales únicamente tras ejecución y verificación. Nunca inventar evidencias, capturas ni hashes.
+Documentación final redactada como trabajo terminado y clara, sin MAGERIT ni tareas añadidas que no aporten al ejercicio. **No inventar resultados**, capturas ni horas de pruebas no realizadas. Fuentes concentradas en `fuentes/`. El usuario revisará y subirá manualmente los archivos; el asistente no modificará GitHub ni cambiará estas decisiones sin permiso.
