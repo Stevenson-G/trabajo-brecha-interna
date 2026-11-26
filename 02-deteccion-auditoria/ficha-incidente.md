@@ -1,28 +1,18 @@
-# Ficha de registro del incidente — INC-2026-001
+# Ficha del incidente INC-2026-001
 
-**Empresa:** Nexora Solutions S.L.  
-**Naturaleza:** simulación académica de un incidente de ciberseguridad.
-
-| Campo | Información del caso |
+| Campo | Registro |
 |---|---|
-| Identificador | INC-2026-001 |
-| Detección | Actividad anómala de acceso remoto y consultas a recursos internos en el escenario planteado |
-| Fecha y hora | Se determinan a partir de los registros obtenidos en la simulación; no se asigna una hora ficticia como evidencia |
-| Clasificación | Credenciales comprometidas y acceso no autorizado por RDP |
-| Gravedad inicial | Alta |
-| Estación implicada | `NX-WS01` |
-| Servicio de archivos y autenticación | `NX-DC01`, mediante Active Directory y SMB |
+| Empresa | Nexora Solutions S.L. (ficticia) |
+| Tipo de incidente | Acceso no autorizado mediante credenciales de soporte y RDP |
+| Gravedad inicial | Alta, por el posible acceso a documentos internos |
 | Cuenta investigada | `soporte.externo` |
-| Posible impacto | Acceso a documentos internos, ejecución de tareas y alteración de archivos de prueba |
-| Datos utilizados | Exclusivamente documentos y cuentas ficticios |
-| Evidencias principales | Eventos de autenticación, tareas programadas, accesos SMB y tráfico capturado en el laboratorio |
-| Responsable | Coordinación de seguridad de Nexora Solutions (rol simulado) |
-| Estado del caso | Ejercicio de investigación y respuesta sobre infraestructura de pruebas |
+| Equipo de entrada | `NX-WS01` |
+| Servidor con registros y archivos | `NX-DC01` (AD, DNS y SMB) |
+| Origen simulado | `KALI-ATTACK`, dentro de la red aislada |
+| Fecha y hora del primer acceso comprobado | — |
+| Registros y capturas asociados | — |
+| Documentos efectivamente consultados | — |
+| Transferencia confirmada | — |
+| Medidas de contención y resultado | — |
 
-## Valoración inicial
-
-Se considera un incidente de gravedad alta porque la utilización no autorizada de credenciales puede permitir el acceso a información corporativa y la modificación de archivos. La mera existencia de comunicaciones con una dirección IP no confirma una fuga de datos: es necesario relacionarlas con las acciones realizadas y el contenido transferido.
-
-## Medidas de actuación
-
-Se establece el aislamiento del equipo afectado, la revisión y revocación de credenciales comprometidas, la comprobación de tareas programadas, la corrección de permisos sobre recursos compartidos y la restauración de archivos de prueba. La investigación preserva los registros necesarios para reconstruir la secuencia del incidente.
+La información fija describe el **caso propuesto**. Los campos sin completar requieren resultados reales; no se considera confirmada una extracción únicamente por existir conexiones de red.

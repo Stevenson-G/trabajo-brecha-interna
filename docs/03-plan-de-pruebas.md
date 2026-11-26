@@ -1,21 +1,26 @@
-# Plan de pruebas del incidente
+# Pruebas del laboratorio y relación con la entrega
 
-El laboratorio utiliza tres máquinas virtuales aisladas. El objetivo de cada prueba es obtener resultados verificables sobre el acceso no autorizado a Nexora Solutions y su resolución. Los resultados todavía no ejecutados no se presentan como evidencias.
+Se utilizan únicamente tres máquinas en redes aisladas. El objetivo de cada prueba es disponer de un **resultado comprobable y una captura útil**, no realizar configuraciones adicionales sin relación con el enunciado.
 
-| ID | Actividad | Resultado que se verificará | Situación |
+| Prueba | Acción concreta | Apartado que demuestra | Comprobación / captura |
 |---|---|---|---|
-| LAB-00 | Preparar VirtualBox, sistemas y redes | Configuración de los tres equipos y aislamiento | **Parcial**: Server y Windows 11 instalados; Kali pendiente de integrar |
-| LAB-01 | Dominio, usuarios y documentos de prueba | AD, DNS, unión al dominio, recursos SMB y permisos efectivos | **Parcial**: cuentas, dominio y compartidos creados; permisos sin probar desde cliente |
-| LAB-02 | Reconocimiento de NX-WS01 desde Kali | Servicios disponibles y alcance del escaneo | No realizado |
-| LAB-03 | Acceso RDP con cuenta ficticia | Inicio de sesión y evento de Windows correlacionado | No realizado |
-| LAB-04 | Reconocimiento de cuentas y recursos desde Windows 11 | Comandos y registros de consulta | No realizado |
-| LAB-05 | Tarea de mantenimiento con permisos inseguros | Elevación local benigna y comprobación de la causa | No realizado |
-| LAB-06 | Tarea programada de persistencia benigna | Alta, detección y posterior eliminación | No realizado |
-| LAB-07 | Acceso SMB con permisos incorrectos de prueba | Acceso permitido o denegado y registro del servidor | No realizado |
-| LAB-08 | Transferencia de documento ficticio a Kali | Archivo recibido, registros y comparación de hashes | No realizado |
-| LAB-09 | Cifrado reversible de una copia ficticia | Recuperación e integridad de los datos | No realizado |
-| LAB-10 | Contención del acceso | Cuenta bloqueada y cierre de la vía RDP | No realizado |
-| LAB-11 | Retirada de persistencia y corrección de permisos | Verificación de tareas y controles | No realizado |
-| LAB-12 | Recuperación y comprobaciones finales | Servicios legítimos restaurados e incidente documentado | No realizado |
+| LAB-00 / LAB-01 | Verificar equipos, dominio, DNS, cuentas y recursos compartidos | Contexto de los apartados 2 y 3 | Configuración de `NX-DC01` y `NX-WS01`; permisos SMB efectivos |
+| LAB-02 | Comprobar desde Kali qué puertos presenta Windows 11 | 2. Herramientas de detección | Resultado del reconocimiento autorizado |
+| LAB-03 | Acceder por RDP con `soporte.externo` | 2. Registros; 3. Investigación | Sesión y evento 4624 tipo 10 si está registrado |
+| LAB-04 / LAB-07 | Consultar usuarios, recursos SMB y acceso permitido/denegado | 2 y 3. Sistemas, registros y alcance | Accesos, permisos y eventos si se habilitó auditoría |
+| LAB-05 / LAB-06 | Reproducir tarea de mantenimiento insegura y persistencia benigna | 3. Acciones del atacante; 4. Eliminación | Tarea creada, identificada y posteriormente retirada |
+| LAB-08 | Transferir documento ficticio desde Windows a Kali | 3. Conexiones, integridad | Tráfico, archivo recibido y hashes |
+| LAB-09 | Cifrar y recuperar una **copia** ficticia de prueba | 4. Recuperación (demostración complementaria) | Archivo recuperado y hash comparado |
+| LAB-10 / LAB-11 | Aislar equipo, deshabilitar cuenta y corregir permisos | 4. Contención y erradicación | Repetición de pruebas antes/después |
+| LAB-12 | Validar los accesos autorizados y la integridad | 4. Recuperación | Funcionamiento de AD/SMB y documentos |
 
-Antes de introducir configuraciones débiles es necesario verificar los permisos normales SMB y NTFS, activar el registro de los eventos que se desean consultar y conservar una configuración recuperable. Todas las pruebas ofensivas quedan limitadas a los equipos y datos ficticios del entorno. No se utilizarán credenciales personales ni malware real.
+Para reducir trabajo, las fases LAB-05, LAB-06 y LAB-09 se documentan solo en la medida en que aporten evidencia directa al recorrido definido. **El enunciado no exige demostrar malware real, escalada de privilegios ni cifrado extorsivo.** El incidente simulado mantiene su historia, pero la entrega se concentra en los requisitos de evaluación.
+
+## Situación del entorno confirmada en el chat
+
+- `NX-DC01`: Windows Server 2025, Active Directory y DNS funcionando, cuatro cuentas creadas y cuatro recursos SMB compartidos.
+- `NX-WS01`: Windows 11 Pro unido a `ad.nexora.test`, con las IP de las dos redes configuradas y conectividad AD/DNS comprobada.
+- Kali: máquina existente, pero aún sin integrar ni verificar en `INT-EXT`.
+- Sin comprobación definitiva de permisos SMB desde `soporte.externo`; sin sesión RDP ofensiva, transferencia ni respuesta ejecutadas.
+
+No debe confundirse una configuración preparada con el resultado de una prueba. Las capturas de preparación ya compartidas por el autor no se consideran incorporadas a GitHub hasta que se guarden allí.

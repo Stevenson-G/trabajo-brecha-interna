@@ -1,7 +1,15 @@
-# Evidencias del laboratorio — pendientes
+# Evidencias del incidente INC-2026-001
 
-**No se han ejecutado prácticas.** Por ahora no existen resultados ni capturas reales.
+En esta carpeta se conservan las capturas y registros **obtenidos realmente** durante las pruebas. Las capturas compartidas por chat durante la instalación no figuran automáticamente en el repositorio.
 
-Cuando se trabaje en las VM, asignar a cada archivo un identificador `EV-001`, `EV-002`, etc., registrar fecha/hora con zona, origen, responsable, tamaño y SHA-256 cuando proceda. La cadena de custodia se mantiene en [`../03-investigacion-analisis/cadena-custodia.csv`](../03-investigacion-analisis/cadena-custodia.csv).
+Para cada evidencia se indica el apartado al que pertenece, el equipo, la fecha/hora, el comando o acción realizada y el resultado interpretado. Cuando se conserve un archivo de prueba, se calcula SHA-256 si es necesario demostrar integridad.
 
-No publicar credenciales, datos personales, volcados de memoria, malware ni trazas completas con secretos. Las evidencias sensibles permanecerán fuera de GitHub; se incluirán capturas saneadas y explicaciones verificables.
+| Evidencia prevista | Apartado |
+|---|---|
+| Política de contraseñas y protección del puesto | 1 |
+| RDP y registros de autenticación | 2 y 3 |
+| Accesos SMB y permisos | 2 y 3 |
+| Captura de transferencia y SHA-256 | 3 |
+| Bloqueo de acceso, retirada de tarea y restauración | 4 |
+
+No publicar contraseñas, tokens, datos reales, malware ni capturas con información sensible. Los originales o registros sensibles se conservarán fuera del repositorio público y se emplearán versiones saneadas para la entrega.

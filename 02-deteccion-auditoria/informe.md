@@ -1,68 +1,57 @@
 # 2. Detección y auditoría
 
-El incidente de Nexora Solutions S.L. comienza con un acceso por RDP mediante una cuenta de soporte utilizada sin autorización. Desde el equipo afectado se plantea el acceso a recursos compartidos y la ejecución de tareas no permitidas. La detección se basa en revisar los accesos, la actividad de Windows y las comunicaciones de red.
+## 2.1. Clasificación y gravedad
 
-## 2.1. Clasificación y gravedad del incidente
+El incidente simulado se clasifica como **compromiso de credenciales y acceso no autorizado**. La gravedad inicial se valora como **alta** porque la cuenta utilizada puede facilitar el acceso a archivos internos. Esta clasificación corresponde al riesgo previsto; el alcance de cada acción debe confirmarse con los registros.
 
-| Aspecto | Valoración |
+## 2.2. Sistemas y servicios investigados
+
+| Elemento | Motivo de revisión |
 |---|---|
-| Tipo de incidente | Compromiso de credenciales y acceso no autorizado |
-| Actividades asociadas | Uso indebido de privilegios, persistencia, acceso a archivos compartidos y posible extracción de información |
-| Confidencialidad | Potencialmente afectada por el acceso a documentos internos |
-| Integridad | En riesgo por las modificaciones y el cifrado de archivos simulados |
-| Disponibilidad | En riesgo si los documentos dejan de ser accesibles |
-| Gravedad inicial | **Alta**, por la posibilidad de afectar a cuentas, archivos y servicios corporativos |
+| `NX-WS01` | Inicio de sesión RDP, procesos, tareas y conexiones |
+| `NX-DC01` | Autenticación del dominio y accesos a carpetas SMB |
+| `soporte.externo` | Cuenta utilizada en la intrusión simulada |
+| Carpetas `Publico`, `Clientes`, `Finanzas` y `Proyectos` | Verificación de permisos y accesos indebidos |
 
-La clasificación como **alta** es una valoración inicial del escenario. El alcance real de cada acción se determina mediante los registros; una conexión sospechosa no demuestra por sí sola que se hayan extraído datos.
+Kali representa el origen autorizado de la prueba. El acceso a un recurso SMB **no demuestra un compromiso del controlador de dominio**.
 
-## 2.2. Sistemas y servicios afectados
+## 2.3. Herramientas y registros
 
-| Sistema o servicio | Motivo de revisión |
+| Herramienta o fuente | Qué se comprueba |
 |---|---|
-| `NX-WS01` (Windows 11) | Equipo al que se accede por RDP; sesiones, procesos, tareas programadas y conexiones |
-| `NX-DC01` (Windows Server) | Autenticaciones del dominio y accesos a carpetas SMB |
-| Cuenta `soporte.externo` | Identidad utilizada para el acceso remoto |
-| Recursos compartidos | Posibles accesos a documentos sin los permisos adecuados |
-| RDP, Active Directory y SMB | Servicios involucrados en el recorrido del incidente |
+| Visor de eventos / PowerShell | Evento 4624, tipo 10, para sesiones RDP; 4625 si hay intentos fallidos |
+| Auditoría de Windows Server | Eventos 5140/5145 de acceso SMB, cuando la auditoría esté habilitada |
+| Programador de tareas y registros de Windows | Creación y actividad de tareas no autorizadas |
+| Microsoft Defender | Alertas o estado de protección |
+| Firewall de Windows | Reglas y registros, si su registro está configurado |
+| Wireshark / tcpdump | Origen, destino y puertos de comunicaciones del laboratorio |
 
-`KALI-ATTACK` representa al atacante y al receptor de datos dentro del laboratorio; **no es otro equipo comprometido de Nexora Solutions**. Consultar una carpeta SMB tampoco demuestra que el controlador de dominio haya sido comprometido.
+La ausencia de un evento no prueba que una acción no haya ocurrido: primero debe comprobarse que la auditoría correspondiente estaba activada.
 
-## 2.3. Herramientas de detección y monitorización
+## 2.4. Comprobaciones prácticas de detección
 
-| Herramienta | Uso |
-|---|---|
-| Visor de eventos y PowerShell | Revisar inicios de sesión, tareas y actividad del sistema operativo |
-| Microsoft Defender | Consultar alertas y comprobaciones del antivirus |
-| Sysmon | Registrar procesos, conexiones y cambios relevantes en el equipo |
-| Firewall de Windows | Examinar reglas y conexiones bloqueadas o permitidas cuando el registro está habilitado |
-| Wireshark o tcpdump | Analizar el tráfico de la red de laboratorio |
-| Nmap | Identificar los puertos expuestos del equipo de prueba |
+**Prueba D-01. Inicio de sesión remoto.** Se examinarán los registros del equipo `NX-WS01` y se contrastará la sesión de `soporte.externo` con la conexión realizada desde Kali.
 
-## 2.4. Registros que se deben analizar
+**Prueba D-02. Acceso a carpetas.** Se comparará el acceso permitido a `Publico` con la respuesta ante una carpeta restringida y se revisarán los registros disponibles en `NX-DC01`.
 
-| Fuente | Registro o evento | Qué permite comprobar |
-|---|---|---|
-| Seguridad de Windows | **4624**, inicio de sesión tipo 10 | Sesión remota por RDP registrada correctamente |
-| Seguridad de Windows | **4625** | Intentos fallidos de inicio de sesión, si se producen |
-| Seguridad de Windows | **4698** | Creación de tareas programadas, cuando su auditoría está habilitada |
-| Windows Server | **5140 y 5145** | Acceso y comprobaciones de permisos en recursos compartidos, según la auditoría configurada |
-| Windows Server | **4663** | Acceso a archivos con la auditoría de objetos y permisos adecuada |
-| Sysmon | **1, 3 y 11** | Creación de procesos, conexiones de red y creación de archivos, según configuración |
-| Microsoft Defender | Historial de protección | Alertas relacionadas con software o actividad sospechosa |
-| Firewall y captura de red | Registros y paquetes | Origen, destino, puertos y volumen de comunicaciones |
+**Prueba D-03. Estado de protección.** Se comprobarán las configuraciones del firewall y el estado de Microsoft Defender.
 
-Para este caso son especialmente importantes una conexión RDP desde `172.16.50.10` hacia `172.16.50.20` por el puerto TCP 3389, los accesos SMB desde `NX-WS01` a `NX-DC01` por TCP 445 y la transferencia simulada de archivos desde Windows hacia Kali. Esas comunicaciones se interpretan junto con los registros del sistema y no de forma aislada.
+| Prueba | Resultado observado | Evidencia/captura | Interpretación |
+|---|---|---|---|
+| D-01 · Acceso RDP | — | — | — |
+| D-02 · Acceso SMB | — | — | — |
+| D-03 · Firewall y Defender | — | — | — |
 
-La ausencia de un evento no demuestra que la acción no haya ocurrido: es necesario comprobar antes que la auditoría correspondiente estaba activada.
+## 2.5. Investigación OSINT
 
-## 2.5. Investigación OSINT de direcciones IP y dominios
+El enunciado exige investigar direcciones IP y dominios mediante fuentes abiertas. Las direcciones `172.16.50.0/24` y `10.20.30.0/24` son privadas y pertenecen a nuestro laboratorio, por lo que no corresponde atribuirles reputación pública maliciosa.
 
-OSINT consiste en consultar información de fuentes abiertas para obtener contexto sobre una dirección IP o un dominio sospechoso. En una investigación pueden emplearse consultas DNS, WHOIS/RDAP y servicios de reputación como VirusTotal o AbuseIPDB, sin contactar con infraestructuras potencialmente maliciosas.
+Para cubrir esta actividad se documentará, **como demostración independiente**, una consulta DNS y una consulta de información pública/reputación de un indicador publicado por una fuente verificable. Se indicará su origen y no se afirmará que participó en el incidente ficticio.
 
-En este laboratorio, `172.16.50.10`, `172.16.50.20` y `10.20.30.10` son **direcciones privadas de prueba**, por lo que no tienen una reputación pública útil como indicadores de un atacante real. Su análisis corresponde a las capturas de red y a los registros internos. Para practicar OSINT público se utiliza, de manera independiente, un indicador publicado en una fuente abierta verificable, anotando su procedencia y la fecha de consulta.
-
-El resultado de una plataforma de reputación se utiliza como indicio, no como prueba definitiva de que una dirección sea maliciosa.
+| Indicador consultado y fuente | Herramienta | Resultado de la consulta | Captura/fecha |
+|---|---|---|---|
+| — | — | — | — |
 
 ## 2.6. Registro del incidente
 
-La clasificación, los activos relacionados y la gravedad inicial se recogen en la [ficha de incidente INC-2026-001](ficha-incidente.md). La identificación de cuentas, máquinas y comunicaciones sirve para decidir qué evidencias investigar y qué medidas de contención aplicar.
+La información del caso se recoge en la [ficha INC-2026-001](ficha-incidente.md), que se completará con las fechas y los resultados obtenidos en las pruebas.

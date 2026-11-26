@@ -1,32 +1,30 @@
 # 5. Notificación y organismos de respuesta
 
-Cuando se produce un incidente de ciberseguridad, la empresa debe informar a los responsables internos, valorar si existe una violación de datos personales y determinar qué organismos pueden ayudar en su gestión.
-
 ## 5.1. Comunicación interna
 
-El responsable de seguridad informa a dirección, al departamento de sistemas y, si puede haber datos personales afectados, al responsable de privacidad. La comunicación incluye una descripción de los hechos conocidos, sistemas implicados, medidas adoptadas y recomendaciones para los empleados.
+Ante indicios de acceso no autorizado, el responsable de seguridad informa a dirección y a administración de sistemas. La comunicación incluye los equipos afectados, las medidas adoptadas y qué información sigue sin confirmar. El [modelo de comunicación interna](comunicacion-interna.md) está adaptado al incidente INC-2026-001.
 
-El [modelo de comunicación interna](comunicacion-interna.md) comunica la investigación de un posible acceso no autorizado sin afirmar que se hayan robado datos antes de comprobarlo.
+## 5.2. Notificación de datos personales a la AEPD
 
-## 5.2. ¿Cuándo se informa a la AEPD?
+De acuerdo con el artículo 33 del RGPD, una brecha de datos personales debe notificarse a la autoridad competente, sin dilación indebida y, cuando sea posible, en un plazo de **72 horas desde que el responsable tiene constancia**, salvo que sea improbable que implique un riesgo para los derechos y libertades de las personas.
 
-La Agencia Española de Protección de Datos (AEPD) es la autoridad de control competente para muchas empresas españolas. Según el artículo 33 del Reglamento General de Protección de Datos (RGPD), una violación de seguridad de datos personales debe notificarse a la autoridad competente sin dilación indebida y, cuando sea posible, dentro de las **72 horas desde que el responsable tiene constancia**, salvo que sea improbable que suponga un riesgo para los derechos y libertades de las personas.
+Si la brecha supone probablemente un **alto riesgo**, también debe comunicarse a los afectados conforme al artículo 34, con las excepciones previstas en la norma.
 
-Si la violación puede causar un **alto riesgo** para las personas afectadas, el artículo 34 establece la comunicación a los interesados sin dilación indebida, con las condiciones y excepciones previstas en la norma. La empresa debe documentar las brechas de datos personales y las decisiones adoptadas, incluso cuando no procede notificar a la autoridad.
+En este laboratorio todos los documentos son ficticios: **no se produce una brecha real notificable**. En un incidente equivalente con datos reales se revisaría qué archivos se consultaron o copiaron y qué riesgo se generó antes de decidir la notificación. La valoración se recoge en [evaluación de brecha](evaluacion-brecha.md).
 
-En Nexora Solutions, el criterio dependería de si la intrusión hubiera afectado realmente a datos personales de clientes o empleados y del riesgo generado. **El laboratorio solo utiliza datos ficticios**, por lo que no constituye una brecha real que deba notificarse a la AEPD.
+## 5.3. Dos equipos CERT/CSIRT
 
-## 5.3. Organismos CERT/CSIRT
-
-Un CERT o CSIRT es un equipo especializado en la prevención, el análisis y la coordinación de la respuesta ante incidentes de seguridad informática.
-
-| Organismo | Función y utilidad para el caso |
+| Organismo | Función y utilidad para Nexora Solutions |
 |---|---|
-| **INCIBE-CERT** | Ofrece servicios de respuesta e información sobre incidentes para ciudadanos y empresas privadas dentro de su ámbito de actuación. Es la referencia principal que Nexora Solutions podría consultar. |
-| **CCN-CERT** | Equipo de respuesta vinculado al Centro Criptológico Nacional, con funciones especializadas en el ámbito público y otros sistemas de su competencia. Su papel dependería del contexto y de los servicios afectados. |
+| **INCIBE-CERT** | Información, orientación y apoyo en la respuesta a incidentes de empresas privadas, según su ámbito de actuación |
+| **CCN-CERT** | Coordinación y respuesta especializada en sistemas del sector público y otros de su competencia; su intervención dependería del ámbito afectado |
 
-La coordinación externa se realiza cuando el alcance o la gravedad lo justifican y se comparte únicamente la información necesaria, evitando divulgar datos personales o evidencias sensibles sin protección.
+Un CERT/CSIRT ayuda a coordinar la gestión técnica de incidentes, intercambiar información sobre amenazas y apoyar las medidas de respuesta.
 
-## 5.4. Registro de las comunicaciones
+## 5.4. Decisión de notificación del caso
 
-Para cada comunicación se documenta quién informa, a quién, cuándo, qué hechos se conocen y qué decisión se adopta. Esta trazabilidad permite justificar la gestión del incidente y corregir posibles fallos de coordinación.
+| Pregunta | Resultado de la valoración |
+|---|---|
+| ¿Los documentos del laboratorio contienen datos personales reales? | No |
+| ¿Se debe enviar una notificación real a la AEPD? | No, por tratarse de una simulación con datos ficticios |
+| ¿Qué ocurriría si se hubieran extraído datos personales reales? | Se evaluaría el riesgo y se aplicarían las obligaciones de los artículos 33 y 34 del RGPD |

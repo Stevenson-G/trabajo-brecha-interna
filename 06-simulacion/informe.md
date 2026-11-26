@@ -1,16 +1,22 @@
-# 6. Simulación de una reunión de respuesta
+# 6. Simulación de la reunión de respuesta
 
-La actividad representa una reunión del equipo de respuesta a incidentes de Nexora Solutions S.L. El ejercicio se desarrolla como una **simulación de mesa**: se asignan papeles a coordinación de seguridad, análisis técnico, administración de sistemas, dirección y privacidad, sin añadir equipos virtuales al laboratorio.
+La reunión reproduce la toma de decisiones ante el incidente INC-2026-001 de Nexora Solutions. Participan los roles de coordinación, analista, administración de sistemas, dirección y privacidad. La actividad es una simulación de mesa; no requiere máquinas adicionales.
 
-## Circunstancias y decisiones
+## Circunstancias introducidas y decisiones
 
-| Situación planteada | Decisión justificada |
+| Circunstancia del enunciado | Decisión y justificación |
 |---|---|
-| Se descubre otro equipo infectado | Ampliar el alcance de la investigación, aislarlo y comparar sus indicadores con los del primer equipo. En el ejercicio, ese segundo equipo es hipotético. |
-| Aparecen indicios de extracción de datos | Conservar los registros, comprobar qué archivos pudieron transferirse y valorar las obligaciones relativas a datos personales. |
-| El atacante conserva acceso | Mantener la contención, revisar las cuentas y eliminar el mecanismo de persistencia antes de recuperar los servicios. |
-| Dirección pide recuperación inmediata | Priorizar los servicios esenciales, pero restaurarlos solo cuando sea razonable confiar en que no volverán a comprometerse. |
+| Se descubre otro equipo infectado | Aislarlo y revisar si comparte cuentas o indicadores con `NX-WS01`, para evitar que el incidente continúe. El segundo equipo es hipotético. |
+| Aparecen indicios de extracción de datos | Preservar registros, identificar los documentos y comprobar si la transferencia se completó antes de afirmar que hubo fuga. |
+| El atacante mantiene acceso a la infraestructura | Revisar cuentas, sesiones y mecanismos de persistencia; mantener la contención hasta eliminar el acceso. |
+| Dirección solicita recuperar inmediatamente los servicios | Priorizar los servicios necesarios, pero restablecerlos solo cuando puedan funcionar sin reintroducir el riesgo. |
 
-Las decisiones se apoyan en los principios de contención, preservación de evidencias y recuperación segura. La presión por recuperar servicios no debe conducir a restablecer una conexión insegura.
+El [guion de la reunión](guion-reunion.md) desarrolla las intervenciones que justifican estas decisiones.
 
-El [guion de la simulación](guion-reunion.md) recoge las intervenciones de los participantes y la justificación de sus decisiones.
+## Registro de la actividad
+
+| Fecha de la simulación | Participantes o roles representados | Conclusión |
+|---|---|---|
+| — | — | — |
+
+Las decisiones descritas son respuestas propuestas ante las situaciones del ejercicio y no se presentan como incidentes adicionales ocurridos realmente en el laboratorio.

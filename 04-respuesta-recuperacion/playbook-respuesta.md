@@ -1,41 +1,17 @@
-# Apartado 4. Playbook de respuesta y recuperación (20 %)
+# Procedimiento técnico de respuesta a INC-2026-001
 
-## 4.1. Activación
+1. **Registrar:** anotar hora, cuenta, dirección de origen y registros que justifican la sospecha de acceso RDP.
+2. **Contener:** aislar `NX-WS01` con VirtualBox y comprobar que la conexión desde Kali deja de funcionar. Guardar información volátil antes si es posible sin prolongar la actividad no autorizada.
+3. **Revocar:** deshabilitar en `NX-DC01` la cuenta `soporte.externo`, restablecer sus credenciales y comprobar que no puede iniciar nuevas sesiones.
+4. **Eliminar:** retirar la tarea benigna de persistencia y corregir los permisos inseguros de mantenimiento y SMB.
+5. **Recuperar:** restaurar las copias de documentos ficticios, comprobar SHA-256 cuando corresponda y rehabilitar los servicios autorizados.
+6. **Verificar:** repetir el acceso RDP no autorizado y el acceso a carpetas restringidas; comprobar también que los usuarios legítimos conservan el acceso necesario.
 
-Activar al detectar acceso RDP anómalo, tarea no autorizada, actividad SMB extraña u otros indicadores con impacto significativo. Registrar evento, alcance, persona que decide y hora.
+| Medida | Comprobación antes | Comprobación después | Evidencia |
+|---|---|---|---|
+| Aislamiento y acceso RDP | — | — | — |
+| Cuenta `soporte.externo` | — | — | — |
+| Tarea simulada y permisos | — | — | — |
+| Archivos y acceso legítimo | — | — | — |
 
-## 4.2. Contención inicial
-
-1. Conservar la información volátil razonablemente disponible (conexiones, procesos, usuarios conectados), priorizando detener daño activo si es necesario.
-2. Aislar `NX-WS01` de `INT-EXT` e `INT-CORP` en VirtualBox **después de registrar el estado previo**, si la situación lo permite.
-3. Confirmar desde Kali que RDP ya no funciona y desde el servidor que el equipo cliente no mantiene acceso SMB.
-4. Deshabilitar/revocar la cuenta de acceso remoto simulada, invalidar sesiones y exigir credenciales nuevas.
-5. Aplicar reglas de firewall y restricciones de origen. Un cambio en la IP del atacante no equivale a erradicar persistencia.
-
-## 4.3. Erradicación
-
-- Revisar tareas programadas, procesos, servicios, permisos y credenciales.
-- Eliminar la tarea benigna de persistencia creada para la práctica.
-- Arreglar permisos excesivos de mantenimiento y ACL del recurso compartido.
-- Reducir exposición RDP y planificar acceso remoto mediante controles adecuados (MFA, bastión o VPN empresarial si corresponde).
-- Cuando no pueda garantizarse limpieza, reinstalar o restaurar desde una base validada.
-
-## 4.4. Recuperación
-
-- Recuperar los documentos ficticios desde una copia protegida previa, no desde archivos de origen incierto.
-- Verificar hashes o contenido esperado, disponibilidad de SMB, autenticación de AD y servicios básicos.
-- Devolver de manera gradual la conectividad al equipo; vigilar nuevos eventos anómalos.
-- Repetir prueba de acceso inicial y comprobar que ya no se permite; revisar que cuentas legítimas sí funcionan.
-
-## 4.5. Ciberresiliencia
-
-| Principio | Acción del proyecto |
-|---|---|
-| Anticipación | Mapa de riesgos, formación, auditoría y copias verificadas |
-| Resistencia | Mínimo privilegio, segmentación, Defender, logs y restricciones de acceso |
-| Recuperación | Playbook, aislamiento, copias limpias, restauración y verificación |
-| Evolución | Post-mortem, mejoras, nuevos controles y simulacros |
-
-## 4.6. Condiciones de cierre
-
-No declarar incidente resuelto hasta confirmar: ausencia de acceso RDP indebido, tarea eliminada, permisos corregidos, integridad/restauración validada, seguimiento de eventos y documentación de lecciones.
+No eliminar registros ni modificar documentos originales que deban conservarse como evidencias. La recuperación no se da por concluida hasta verificar sus resultados.

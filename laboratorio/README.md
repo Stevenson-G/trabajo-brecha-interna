@@ -1,24 +1,27 @@
-# Laboratorio de Operación Brecha Interna
+# Laboratorio de Nexora Solutions
 
-El entorno reproduce una intrusión controlada en la empresa ficticia Nexora Solutions S.L. Está compuesto por Kali Linux, Windows Server 2025 (`NX-DC01`) y Windows 11 Pro (`NX-WS01`).
+## Infraestructura
 
-## Infraestructura configurada
+| Máquina | Función | IP |
+|---|---|---|
+| `KALI-ATTACK` | Emulación autorizada del atacante | `172.16.50.10` prevista |
+| `NX-WS01` | Equipo Windows 11 Pro unido al dominio | `172.16.50.20` y `10.20.30.20` |
+| `NX-DC01` | Windows Server 2025, AD, DNS y SMB | `10.20.30.10` |
 
-El servidor `NX-DC01` tiene asignada la dirección `10.20.30.10/24`, actúa como controlador de dominio `ad.nexora.test` y dispone de DNS y recursos SMB. Windows 11 Pro `NX-WS01` pertenece al dominio y tiene interfaces `172.16.50.20/24` y `10.20.30.20/24`. Ambas redes carecen de puerta de enlace configurada.
+Redes internas: `INT-EXT` y `INT-CORP`; dominio `ad.nexora.test`. Kali no accede directamente a `NX-DC01`.
 
-En el dominio se han creado las OU `Nexora/Usuarios`, `Nexora/Grupos` y `Nexora/Equipos`; los grupos `GG-Soporte`, `GG-Desarrollo`, `GG-Administracion`, `GG-Direccion`; y los usuarios `soporte.externo`, `ana.soporte`, `maria.admin` y `svc-mantenimiento`. Los recursos compartidos `Publico`, `Clientes`, `Finanzas` y `Proyectos` contienen archivos de prueba sin datos reales.
+## Configuración realizada
 
-## Pruebas por completar en el laboratorio
+Se han instalado las dos máquinas Windows, creado el dominio, unido `NX-WS01`, creado las OU, grupos y usuarios de prueba y compartido cuatro carpetas: `Publico`, `Clientes`, `Finanzas` y `Proyectos`. La creación se verificó mediante comandos y capturas compartidos durante la preparación.
 
-1. Verificar acceso real a SMB con `soporte.externo` y comprobar permisos NTFS y del recurso compartido.
-2. Conectar Kali a `INT-EXT`, con IP `172.16.50.10/24`, y comprobar que no alcance directamente el servidor.
-3. Preparar RDP y activar la auditoría necesaria en Windows 11 y Server antes del ataque.
-4. Guardar una instantánea del entorno con una configuración conocida y segura.
-5. Ejecutar de forma controlada las fases del incidente y contrastar sus resultados con los registros.
-6. Bloquear el acceso no autorizado y comprobar la recuperación del servicio y los datos ficticios.
+## Comprobaciones necesarias para documentar el incidente
 
-La creación de usuarios, carpetas y compartidos **no prueba** todavía el funcionamiento correcto de sus permisos. No se presenta ninguna fase ofensiva como realizada hasta disponer de registros de ejecución.
+| Prueba | Qué se debe observar | Apartado |
+|---|---|---|
+| Permisos iniciales de `soporte.externo` | Lectura de `Publico` y denegación de carpetas restringidas | 2 y 3 |
+| Acceso RDP desde Kali | Sesión y evento de autenticación asociado | 2 y 3 |
+| Consultas SMB y tarea de prueba | Actividad y registros correspondientes | 3 |
+| Transferencia ficticia y hashes | Archivo recibido y comprobación de integridad | 3 |
+| Aislamiento, revocación y restauración | Diferencias comprobables antes/después | 4 |
 
-## Límites de seguridad
-
-No usar modo puente, cuentas personales ni datos reales. No habilitar comunicación directa Kali → DC. Desactivar portapapeles compartido y carpetas del anfitrión antes de ejecutar pruebas ofensivas. Mantener las contraseñas fuera de GitHub y ejecutar únicamente scripts benignos y reversibles en los equipos autorizados.
+**Situación actual:** los accesos SMB efectivos, la integración de Kali, la auditoría y la simulación RDP/transferencia/recuperación todavía no se han comprobado. La red vulnerable debe permanecer aislada, sin modo puente ni carpetas compartidas con el anfitrión. Desactivar el portapapeles bidireccional durante las pruebas ofensivas.
