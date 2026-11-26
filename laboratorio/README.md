@@ -11,6 +11,6 @@
 1. Desde `NX-WS01`, comprobar permisos SMB/NTFS de `soporte.externo` sobre `Publico` y `Clientes`. La creación del recurso compartido **no prueba el acceso efectivo**.
 2. Conectar Kali a `INT-EXT` y comprobar que alcanza Windows 11, **pero no** directamente el controlador de dominio.
 3. Preparar registros y la sesión RDP en `NX-WS01`; guardar la configuración inicial.
-4. Realizar las pruebas LAB-02 a LAB-08 de [`docs/03-plan-de-pruebas.md`](../docs/03-plan-de-pruebas.md) e incorporar evidencias reales.
+4. Realizar las pruebas P-02 a P-07 de [`docs/03-plan-de-pruebas.md`](../docs/03-plan-de-pruebas.md) e incorporar evidencias reales.
 
 **Límites:** redes internas aisladas sin puente ni reenvío IP; sin datos personales auténticos ni malware. Desactivar el portapapeles bidireccional antes de la simulación.

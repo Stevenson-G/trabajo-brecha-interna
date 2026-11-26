@@ -1,20 +1,19 @@
-# Plan mínimo de pruebas del laboratorio
+# Pruebas prácticas necesarias para el informe
 
-Cada prueba debe generar **una captura o un registro**, un resultado real y una interpretación breve. No se debe confundir el resultado esperado con el obtenido.
+El enunciado pide **capturas de pruebas prácticas, herramientas utilizadas y resultados obtenidos**. Se realizarán solo las pruebas que permitan demostrar detección, investigación o respuesta. Los resultados aún no obtenidos permanecerán vacíos.
 
-| ID | Actividad necesaria | Máquina(s) | Qué debe mostrarse | Informe |
+| Prueba | Actividad | Máquinas | Qué demuestra | Apartado |
 |---|---|---|---|---|
-| LAB-01 | Verificar conectividad, dominio y permisos SMB/NTFS iniciales | `NX-WS01`, `NX-DC01` | Acceso permitido/denegado y ACL | 2, 3 |
-| LAB-02 | Configurar auditoría y registrar acceso RDP con cuenta de prueba | Kali, `NX-WS01` | Conexión + evento 4624, tipo 10 | 2, 3 |
-| LAB-03 | Revisar Defender, firewall y actividad de red | Kali, `NX-WS01` | Estado y tráfico realmente visible | 2 |
-| LAB-04 | Revisar accesos SMB y una configuración intencionadamente excesiva | `NX-WS01`, `NX-DC01` | Comparación de permisos y accesos antes/después | 2, 3, 4 |
-| LAB-05 | Transferir un archivo **ficticio** desde el equipo afectado hacia Kali | Tres VM en la ruta prevista | Registro de conexión, copia y hashes | 3 |
-| LAB-06 | Preservar evidencias y reconstruir la cronología | `NX-WS01`, `NX-DC01`, Kali | Eventos, hashes, cadena de custodia | 3 |
-| LAB-07 | Aislar, bloquear la conexión, revocar la cuenta y corregir el acceso | `NX-WS01`, `NX-DC01`, Kali | Prueba fallida del acceso indebido | 4 |
-| LAB-08 | Restaurar y verificar funcionamiento legítimo | `NX-WS01`, `NX-DC01` | Servicio y documentos accesibles solo por usuarios autorizados | 4 |
+| P-01 | Comprobar acceso normal a recursos SMB y permisos efectivos | `NX-WS01`, `NX-DC01` | Recursos afectados y acceso autorizado | 2 y 3 |
+| P-02 | Registrar un inicio RDP desde Kali | Kali, `NX-WS01` | Detección y registros de autenticación | 2 y 3 |
+| P-03 | Revisar Defender, firewall y tráfico | Kali, `NX-WS01` | Herramientas y conexiones | 2 y 3 |
+| P-04 | Reproducir y corregir un permiso SMB excesivo sobre datos ficticios | `NX-DC01`, `NX-WS01` | Acceso indebido y medidas preventivas | 3 y 4 |
+| P-05 | Transferir un archivo ficticio autorizado y comparar hashes | `NX-WS01`, Kali | Análisis de conexiones y SHA-256 | 3 |
+| P-06 | Aislar el puesto y bloquear acceso/conexión comprometidos | `NX-WS01`, `NX-DC01` | Contención y revocación | 4 |
+| P-07 | Restablecer y verificar servicios | `NX-WS01`, `NX-DC01` | Recuperación y prevención de recurrencias | 4 |
 
-**Opcional si aporta evidencia y no retrasa la entrega:** una tarea programada benigna para observar persistencia y su retirada. **No es requisito del profesor** demostrar escalada de privilegios, desplegar ransomware ni cifrar archivos. No se requiere una cuarta VM.
+**No requiere laboratorio virtual:** el cartel, las normas y el plan de formación (apartado 1); la investigación OSINT y la ficha (apartado 2); la explicación de preservación y cadena de custodia, junto con el análisis complementario del correo/archivo (apartado 3); la explicación de ciberresiliencia (apartado 4); la notificación y los CERT (apartado 5); y la reunión simulada (apartado 6).
 
-**Aclaración técnica:** permisos de administrador local en `NX-WS01` no conceden por sí mismos acceso a carpetas del servidor restringidas por AD. Para LAB-04, la vulnerabilidad simulada sería un permiso **SMB/NTFS** excesivo que pueda demostrarse y corregirse de forma reversible.
+**No exigido:** crear una cronología CSV o una plantilla de custodia, desarrollar malware, añadir otras VM, demostrar escalada de privilegios o implantar persistencia. No se realizarán como actividades obligatorias.
 
-**Estado actual:** configurado Windows Server, dominio, Windows 11 Pro y cuatro compartidos. Falta confirmar permisos efectivos, integrar Kali y ejecutar LAB-02 a LAB-08. Toda actividad que todavía no se haya realizado debe aparecer como *pendiente* en los informes.
+**Estado real:** dominio, dos Windows y recursos SMB preparados; faltan validación de accesos, configuración de Kali y las pruebas anteriores.

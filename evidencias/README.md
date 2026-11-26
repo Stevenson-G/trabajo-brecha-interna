@@ -1,7 +1,7 @@
-# Evidencias obtenidas en el laboratorio
+# Evidencias de las pruebas realizadas
 
-Incluir **solo** capturas y registros realmente generados. Para cada evidencia: `ID`, equipo, fecha/hora, actividad, resultado, interpretación y referencia en el informe.
+Solo se incorporarán **capturas y registros realmente obtenidos** en el laboratorio y los resultados de las actividades de investigación solicitadas por el profesor.
 
-Nomenclatura sugerida: `EV-01_RDP_4624.png`, `EV-02_SMB_antes.png`, `EV-03_SMB_despues.png`, etc. Estos son ejemplos de nombre, **no archivos existentes**.
+Para cada imagen indicar en el informe: equipo, herramienta/comando, resultado observado y qué requisito demuestra. Los espacios vacíos de los informes no son resultados.
 
-Mantener contraseñas, tokens, volcados sensibles y archivos con información privada fuera de GitHub. Las capturas deben estar revisadas antes de publicarse. Si se necesita probar integridad, registrar SHA-256 y custodia.
+No publicar contraseñas, tokens ni datos personales en el repositorio.

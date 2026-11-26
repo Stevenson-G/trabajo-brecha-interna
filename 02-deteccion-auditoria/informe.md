@@ -1,45 +1,46 @@
 # 2. Detección y auditoría
 
-## 2.1. Clasificación, gravedad y alcance
+## 2.1. Clasificación del incidente y gravedad
 
-**Tipo:** uso no autorizado de credenciales y acceso remoto RDP. **Gravedad estimada:** alta *si se confirma acceso a información restringida o persistencia*. La gravedad definitiva depende de los resultados, no de la historia prevista.
+**Clasificación:** acceso remoto no autorizado mediante credenciales comprometidas y posible acceso indebido a documentos. **Gravedad inicial estimada:** alta si se confirma acceso a información restringida o permanencia del atacante. El alcance y la gravedad finales se revisarán con las pruebas, sin darlos por demostrados.
 
-| Activo | Qué se investiga |
-|---|---|
-| `NX-WS01` | Inicio RDP, procesos, sesiones, conexiones y tareas |
-| `NX-DC01` | Autenticación de dominio, permisos y recursos SMB |
-| `soporte.externo` | Inicios de sesión y alcance efectivo de su cuenta |
-| `KALI-ATTACK` | Origen autorizado de la simulación y tráfico registrado |
+## 2.2. Sistemas y servicios que podrían verse afectados
 
-## 2.2. Herramientas y registros a revisar
-
-| Fuente | Indicador que buscamos | Condición |
+| Sistema | Servicio afectado o investigado | Motivo |
 |---|---|---|
-| Seguridad de Windows en `NX-WS01` | Evento **4624, tipo de inicio 10**; 4625 para fallos | Revisar evento y cuenta; no basta contar eventos 4624 |
-| Seguridad de `NX-DC01` | Eventos **5140** (recurso SMB) y **5145** (comprobación detallada) | Debe estar activada la auditoría adecuada |
-| Microsoft Defender | Estado y alertas que existan realmente | No suponer detección de una acción benigna |
-| Firewall de Windows | Reglas, estado y registro de conexiones si se configuró | Guardar configuración previa |
-| Wireshark o tcpdump en Kali | Tráfico hacia Windows 11 y su transferencia simulada | Captura en la interfaz correcta |
+| `NX-WS01` | RDP y sesión de Windows | Punto previsto de acceso inicial |
+| `NX-DC01` | AD DS, autenticación y carpetas SMB | Validación de credenciales y autorización de archivos |
+| `KALI-ATTACK` | Conexión de prueba y captura de tráfico | Origen controlado de la simulación, no víctima confirmada |
 
-## 2.3. Pruebas y evidencias
+## 2.3. Herramientas de detección y registros que consultaría
 
-| ID | Actividad práctica | Qué registrar | Resultado real | Evidencia |
-|---|---|---|---|---|
-| D-01 | Abrir sesión RDP con `soporte.externo` desde Kali | Evento, cuenta, hora, tipo 10 y origen | — | — |
-| D-02 | Acceder a `Publico` y probar una carpeta restringida | Acceso permitido/denegado, ACL SMB/NTFS y eventos disponibles | — | — |
-| D-03 | Consultar Defender y firewall de `NX-WS01` | Configuración observada y alertas existentes | — | — |
-| D-04 | Capturar tráfico de prueba | IP origen/destino y puertos | — | — |
+| Herramienta / fuente | Registro o información | Para qué se consulta |
+|---|---|---|
+| Visor de eventos / PowerShell en `NX-WS01` | Seguridad: eventos 4624 (tipo 10 para RDP) y 4625 | Investigar inicio de sesión, usuario, horario y errores de autenticación |
+| Visor de eventos en `NX-DC01` | Seguridad: eventos de autenticación y acceso a SMB; 5140 y 5145 si su auditoría está habilitada | Relacionar una cuenta con el acceso a recursos compartidos |
+| Microsoft Defender | Alertas y estado de protección | Comprobar si existe alguna detección registrada; no presuponerla |
+| Firewall de Windows | Reglas y registros de conexiones, si se han habilitado | Revisar qué comunicaciones permite o bloquea |
+| Wireshark o tcpdump en Kali | Tráfico de red capturado en la interfaz de prueba | Contrastar IP, puerto, dirección y horario de las conexiones |
 
-**Importante:** un evento 5145 requiere auditoría detallada de uso compartido. Un resultado vacío puede indicar falta de configuración de auditoría, no ausencia de actividad.
+## 2.4. Pruebas de laboratorio y resultados
 
-## 2.4. OSINT sobre IP y dominio
+| Actividad | Herramienta o registro | Resultado observado | Captura |
+|---|---|---|---|
+| Comprobar conexión RDP y evento de inicio de sesión | `NX-WS01` · Seguridad | — | — |
+| Comparar acceso permitido y denegado a carpetas | `NX-WS01` / `NX-DC01` · SMB y NTFS | — | — |
+| Revisar antivirus y firewall | Windows / Defender | — | — |
+| Analizar tráfico de la conexión | Kali · Wireshark/tcpdump | — | — |
 
-Las IP `172.16.50.x` y `10.20.30.x` son privadas: no tienen reputación pública propia. Para satisfacer el requisito OSINT se analizará **por separado** un indicador público obtenido de una fuente contrastable; no se presentará como participante de este incidente ficticio.
+## 2.5. Investigación OSINT de IP y dominio sospechosos
 
-| Indicador y fuente pública | Consulta realizada | Resultado obtenido | Fecha/captura |
+El requisito de OSINT se resolverá con **indicadores públicos procedentes de un caso documentado**. Las direcciones del laboratorio (`172.16.50.0/24` y `10.20.30.0/24`) son privadas, por lo que consultar su reputación pública no demostraría nada sobre esta intrusión ficticia.
+
+| IP o dominio público investigado | Fuente / herramienta OSINT | Resultado y fecha de consulta | Evidencia |
 |---|---|---|---|
 | — | — | — | — |
 
-## 2.5. Ficha del incidente
+Se indicará expresamente que estos indicadores externos **no son conexiones reales de nuestro laboratorio**.
 
-Véase la [ficha INC-2026-001](ficha-incidente.md). Solo se rellenarán los hallazgos confirmados.
+## 2.6. Ficha de registro del incidente
+
+Se incluye la [ficha del incidente INC-2026-001](ficha-incidente.md), con los datos conocidos y campos pendientes de verificar. La ficha está exigida por el profesor; no es necesario elaborar un inventario CSV independiente.
