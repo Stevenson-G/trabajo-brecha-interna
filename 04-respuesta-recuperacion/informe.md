@@ -1,39 +1,27 @@
 # 4. Respuesta y recuperación
 
-La respuesta al incidente se dirige a detener el acceso por RDP, impedir nuevas consultas indebidas de documentos y recuperar el funcionamiento normal de Nexora Solutions.
+El objetivo es cortar el acceso indebido, conservar evidencias y restaurar el funcionamiento legítimo de `NX-WS01` y de los recursos SMB.
 
-## 4.1. Procedimiento aplicado al caso
+## 4.1. Procedimiento y prueba de eficacia
 
-| Actuación exigida | Medida en el laboratorio | Comprobación del resultado |
-|---|---|---|
-| Aislamiento | Desconectar `NX-WS01` de las redes internas mediante VirtualBox | Verificar que las conexiones dejan de funcionar |
-| Bloqueo de conexiones | Restringir RDP y el acceso no autorizado con el firewall o el aislamiento de la red | Repetir la prueba de conexión desde Kali |
-| Revocación de credenciales | Deshabilitar `soporte.externo` y sustituir sus credenciales | Comprobar que la cuenta no puede volver a acceder |
-| Eliminación de la amenaza | Retirar la tarea benigna de persistencia y corregir los permisos inseguros | Comprobar tareas y permisos de nuevo |
-| Recuperación | Restaurar archivos ficticios y permitir únicamente los accesos legítimos | Verificar archivos, permisos y servicios |
-| Prevención de recaídas | Limitar RDP, revisar permisos y conservar auditoría y copias de seguridad | Repetir las pruebas de acceso permitido/denegado |
+| Actuación exigida | Aplicación prevista en el laboratorio | Antes | Después | Evidencia |
+|---|---|---|---|---|
+| Aislar equipo | Desconectar temporalmente las interfaces de `NX-WS01` en VirtualBox | — | — | — |
+| Bloquear conexiones | Aplicar restricción de RDP/firewall y comprobar desde Kali | — | — | — |
+| Revocar credenciales | Deshabilitar/cambiar contraseña de `soporte.externo` en AD | — | — | — |
+| Eliminar amenaza | Retirar tarea simulada si se creó; corregir permisos SMB/NTFS vulnerables | — | — | — |
+| Recuperar servicios | Reconectar de forma controlada y validar acceso autorizado y archivos | — | — | — |
+| Prevenir repetición | Revisar RDP, permisos, auditoría y contraseñas | — | — | — |
 
-Antes de eliminar una tarea o cambiar permisos, se conservan los registros necesarios para explicar la actividad detectada. Todas las acciones afectan únicamente al laboratorio autorizado.
+**Precauciones:** deshabilitar una cuenta impide nuevos inicios según la aplicación de las políticas, pero **no garantiza cerrar una sesión RDP ya abierta**; revisar también las sesiones activas. El aislamiento de red interrumpe temporalmente servicios y conexiones, lo cual debe constar en la evaluación. Antes de borrar tareas o archivos de prueba, conservar lo necesario para explicar la actividad.
 
-## 4.2. Evidencias antes y después
+## 4.2. Ciberresiliencia
 
-| Verificación | Situación antes de la respuesta | Situación después | Capturas |
-|---|---|---|---|
-| Acceso RDP de `soporte.externo` | — | — | — |
-| Tarea programada no autorizada | — | — | — |
-| Acceso a documentación restringida | — | — | — |
-| Archivos ficticios e integridad | — | — | — |
-| Acceso normal de usuarios autorizados | — | — | — |
-
-Los resultados se consignarán tras ejecutar y verificar cada medida. El [procedimiento técnico](playbook-respuesta.md) contiene el orden de actuación.
-
-## 4.3. Ciberresiliencia
-
-| Principio solicitado | Aplicación al caso |
+| Principio | Aplicación comprobable |
 |---|---|
-| **Anticipación** | Formación, control de cuentas y revisión de permisos |
-| **Resistencia** | Restricciones RDP, firewall, protección del equipo y auditoría |
-| **Recuperación** | Copias de seguridad y restauración comprobada de documentos |
-| **Evolución** | Corregir los fallos detectados y repetir las comprobaciones |
+| Anticipación | Política de cuentas, mínimos privilegios, formación |
+| Resistencia | Firewall, restricciones RDP, auditoría |
+| Recuperación | Restablecimiento de archivos y servicios con comprobación |
+| Evolución | Corregir la causa y repetir las pruebas antes/después |
 
-La recuperación se considerará validada solo cuando el acceso indebido deje de funcionar y los servicios legítimos sigan disponibles.
+La respuesta se considerará completa únicamente si se comprueba que el acceso indebido ha cesado **y** los usuarios legítimos pueden seguir trabajando.

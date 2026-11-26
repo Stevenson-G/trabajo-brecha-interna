@@ -1,27 +1,16 @@
-# Laboratorio de Nexora Solutions
+# Laboratorio — estado real y próximos pasos
 
-## Infraestructura
-
-| Máquina | Función | IP |
+| VM | Red / IP | Estado conocido |
 |---|---|---|
-| `KALI-ATTACK` | Emulación autorizada del atacante | `172.16.50.10` prevista |
-| `NX-WS01` | Equipo Windows 11 Pro unido al dominio | `172.16.50.20` y `10.20.30.20` |
-| `NX-DC01` | Windows Server 2025, AD, DNS y SMB | `10.20.30.10` |
+| `NX-DC01` | `INT-CORP` · `10.20.30.10` | Windows Server 2025, AD/DNS, grupos, cuentas, documentos y cuatro compartidos SMB creados |
+| `NX-WS01` | `INT-EXT` · `172.16.50.20`; `INT-CORP` · `10.20.30.20` | Windows 11 Pro unido a `ad.nexora.test` |
+| `KALI-ATTACK` | `INT-EXT` · `172.16.50.10` prevista | Kali preexistente; red y IP pendientes de validar |
 
-Redes internas: `INT-EXT` y `INT-CORP`; dominio `ad.nexora.test`. Kali no accede directamente a `NX-DC01`.
+## Pendiente
 
-## Configuración realizada
+1. Desde `NX-WS01`, comprobar permisos SMB/NTFS de `soporte.externo` sobre `Publico` y `Clientes`. La creación del recurso compartido **no prueba el acceso efectivo**.
+2. Conectar Kali a `INT-EXT` y comprobar que alcanza Windows 11, **pero no** directamente el controlador de dominio.
+3. Preparar registros y la sesión RDP en `NX-WS01`; guardar la configuración inicial.
+4. Realizar las pruebas LAB-02 a LAB-08 de [`docs/03-plan-de-pruebas.md`](../docs/03-plan-de-pruebas.md) e incorporar evidencias reales.
 
-Se han instalado las dos máquinas Windows, creado el dominio, unido `NX-WS01`, creado las OU, grupos y usuarios de prueba y compartido cuatro carpetas: `Publico`, `Clientes`, `Finanzas` y `Proyectos`. La creación se verificó mediante comandos y capturas compartidos durante la preparación.
-
-## Comprobaciones necesarias para documentar el incidente
-
-| Prueba | Qué se debe observar | Apartado |
-|---|---|---|
-| Permisos iniciales de `soporte.externo` | Lectura de `Publico` y denegación de carpetas restringidas | 2 y 3 |
-| Acceso RDP desde Kali | Sesión y evento de autenticación asociado | 2 y 3 |
-| Consultas SMB y tarea de prueba | Actividad y registros correspondientes | 3 |
-| Transferencia ficticia y hashes | Archivo recibido y comprobación de integridad | 3 |
-| Aislamiento, revocación y restauración | Diferencias comprobables antes/después | 4 |
-
-**Situación actual:** los accesos SMB efectivos, la integración de Kali, la auditoría y la simulación RDP/transferencia/recuperación todavía no se han comprobado. La red vulnerable debe permanecer aislada, sin modo puente ni carpetas compartidas con el anfitrión. Desactivar el portapapeles bidireccional durante las pruebas ofensivas.
+**Límites:** redes internas aisladas sin puente ni reenvío IP; sin datos personales auténticos ni malware. Desactivar el portapapeles bidireccional antes de la simulación.

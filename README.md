@@ -1,35 +1,37 @@
 # Operación Brecha Interna
 
-**Trabajo práctico: Gestión de un incidente de ciberseguridad**  
-**Empresa ficticia:** Nexora Solutions S.L. (40 empleados)
+**Trabajo práctico de gestión de incidentes de ciberseguridad**  
+**Empresa ficticia:** Nexora Solutions S.L. · 40 empleados
 
-## Caso investigado
+## Incidente estudiado
 
-Se estudia un acceso no autorizado por RDP a un puesto Windows 11 mediante la cuenta `soporte.externo`. Desde el equipo afectado se investiga la consulta de recursos compartidos, el uso de tareas programadas y una transferencia controlada de documentos ficticios. El objetivo es **detectar el incidente, conservar evidencias, contenerlo y comprobar la recuperación**.
+Se simula que un tercero utiliza credenciales comprometidas de `soporte.externo` para acceder por RDP a `NX-WS01`. Desde esa sesión se investigan los recursos del dominio, los accesos a carpetas SMB y una posible transferencia de documentos ficticios. Después se realiza la contención, la revisión de evidencias y la recuperación del servicio.
 
-La historia toma como referencia general técnicas documentadas en incidentes reales, sin utilizar malware ni datos personales auténticos. No se considera comprometido el controlador de dominio por el simple hecho de acceder a un recurso compartido SMB.
+Es una **simulación autorizada**, basada de forma general en técnicas documentadas para BianLian. No se atribuye ningún ataque real a Nexora. El acceso a un archivo SMB alojado en `NX-DC01` no significa que se haya comprometido el controlador de dominio.
 
-## Entorno de pruebas
+## Laboratorio
 
-| Máquina | Función | Red e IP |
+| Equipo | Función | Dirección |
 |---|---|---|
-| `KALI-ATTACK` | Origen de la intrusión simulada | `INT-EXT`: `172.16.50.10` (configuración prevista) |
-| `NX-WS01` | Windows 11 Pro, puesto afectado | `INT-EXT`: `172.16.50.20`; `INT-CORP`: `10.20.30.20` |
-| `NX-DC01` | Windows Server 2025, AD, DNS y SMB | `INT-CORP`: `10.20.30.10` |
+| `KALI-ATTACK` | Origen simulado; red pendiente de verificar | `172.16.50.10` prevista |
+| `NX-WS01` | Windows 11 Pro, puesto afectado | `172.16.50.20` / `10.20.30.20` |
+| `NX-DC01` | Windows Server 2025, AD DS, DNS y SMB | `10.20.30.10` |
 
-Dominio: `ad.nexora.test`. Todo el entorno funciona en redes internas aisladas de VirtualBox.
+Redes internas VirtualBox: `INT-EXT` e `INT-CORP`. Dominio: `ad.nexora.test`. Kali no debe alcanzar directamente al servidor.
 
-## Apartados de la entrega
+## Desarrollo del trabajo
 
-| Apartado | Actividades realizadas o documentadas | Peso |
-|---|---|---:|
-| [1. Prevención](01-prevencion-concienciacion/informe.md) | Riesgos, normas, formación, cartel y criptografía | 15 % |
-| [2. Detección](02-deteccion-auditoria/informe.md) | Identificación del incidente, eventos, herramientas, OSINT y ficha | 20 % |
-| [3. Investigación](03-investigacion-analisis/informe.md) | Evidencias, análisis RDP/SMB, red, SHA-256 y custodia | 20 % |
-| [4. Respuesta](04-respuesta-recuperacion/informe.md) | Aislamiento, bloqueo, revocación, erradicación y recuperación | 20 % |
-| [5. Notificación](05-notificacion-cert/informe.md) | Comunicación, AEPD y CERT/CSIRT | 15 % |
-| [6. Simulación](06-simulacion/informe.md) | Reunión y decisiones ante las cuatro circunstancias propuestas | 10 % |
+1. [Prevención y concienciación](01-prevencion-concienciacion/informe.md)
+2. [Detección y auditoría](02-deteccion-auditoria/informe.md)
+3. [Investigación y análisis](03-investigacion-analisis/informe.md)
+4. [Respuesta y recuperación](04-respuesta-recuperacion/informe.md)
+5. [Notificación y CERT/CSIRT](05-notificacion-cert/informe.md)
+6. [Simulación de la reunión](06-simulacion/informe.md)
 
-La correspondencia exacta con el enunciado se encuentra en [`docs/04-matriz-cobertura.md`](docs/04-matriz-cobertura.md). La documentación técnica del entorno se guarda en `laboratorio/`, las capturas y resultados en `evidencias/` y **toda la bibliografía únicamente en `fuentes/`**.
+Las prácticas se organizan en [plan de pruebas](docs/03-plan-de-pruebas.md) y se relacionan con los requisitos del profesor en la [matriz de cobertura](docs/04-matriz-cobertura.md). Las capturas y resultados aún pendientes se añadirán a `evidencias/`. Bibliografía centralizada en [`fuentes/REFERENCIAS.md`](fuentes/REFERENCIAS.md).
 
-Las casillas sin resultados en las tablas de prácticas están reservadas para mediciones y capturas auténticas. No representan acciones ya verificadas. El documento final se entregará en PDF con portada, índice, resultados y conclusiones.
+**Estado:** infraestructura Windows y recursos SMB creados; todavía no están validados los permisos efectivos, la integración de Kali ni las pruebas de intrusión y respuesta. Las tablas vacías son espacios para **resultados reales, no pruebas ya ejecutadas**.
+
+**Cuestión pendiente de aprobación docente:** el enunciado pide investigar un correo y un archivo malicioso. Este trabajo propone estudiar en su lugar un inicio RDP con credenciales comprometidas. Se deja identificada la diferencia hasta que el profesor confirme que acepta la adaptación.
+
+**Entrega requerida:** PDF con portada, índice, seis apartados, capturas, herramientas/resultados, conclusiones y fuentes; publicado en GitHub según el enunciado.

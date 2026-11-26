@@ -1,4 +1,4 @@
-activo_id,nombre,tipo,so,red,ip,funcion,propietario,criticidad,estado
-A-001,KALI-ATTACK,VM,Kali Linux,INT-EXT,172.16.50.10,Pruebas ofensivas,Alumno,Media,No verificado
-A-002,NX-DC01,VM,Windows Server 2025 Evaluation,INT-CORP,10.20.30.10,AD DS DNS SMB,Empresa ficticia,Alta,No instalado
-A-003,NX-WS01,VM,Windows 11 Enterprise Evaluation,INT-EXT/INT-CORP,172.16.50.20 / 10.20.30.20,Estación de soporte,Empresa ficticia,Alta,No instalado
+﻿activo_id,nombre,tipo,so,red,ip,funcion,propietario,criticidad,estado
+A-001,KALI-ATTACK,VM,Kali Linux,INT-EXT,172.16.50.10 (prevista),Origen simulado del acceso,Laboratorio,Media,Instalada anteriormente; red e IP pendientes de verificar
+A-002,NX-DC01,VM,Windows Server 2025 Standard Evaluation,INT-CORP,10.20.30.10,AD DS; DNS; SMB,Empresa ficticia,Alta,"Instalado, dominio operativo, cuatro recursos SMB creados"
+A-003,NX-WS01,VM,Windows 11 Pro,INT-EXT / INT-CORP,172.16.50.20 / 10.20.30.20,Estación de soporte; RDP previsto,Empresa ficticia,Alta,Instalado y unido al dominio; RDP aún sin verificar

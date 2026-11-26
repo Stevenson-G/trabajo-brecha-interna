@@ -1,18 +1,19 @@
-# Ficha del incidente INC-2026-001
+# Ficha de incidente — INC-2026-001
 
-| Campo | Registro |
+| Campo | Información |
 |---|---|
-| Empresa | Nexora Solutions S.L. (ficticia) |
-| Tipo de incidente | Acceso no autorizado mediante credenciales de soporte y RDP |
-| Gravedad inicial | Alta, por el posible acceso a documentos internos |
-| Cuenta investigada | `soporte.externo` |
-| Equipo de entrada | `NX-WS01` |
-| Servidor con registros y archivos | `NX-DC01` (AD, DNS y SMB) |
-| Origen simulado | `KALI-ATTACK`, dentro de la red aislada |
-| Fecha y hora del primer acceso comprobado | — |
-| Registros y capturas asociados | — |
-| Documentos efectivamente consultados | — |
-| Transferencia confirmada | — |
-| Medidas de contención y resultado | — |
+| Empresa | Nexora Solutions S.L. — escenario ficticio |
+| Tipo | Acceso no autorizado mediante credenciales y RDP |
+| Gravedad inicial | Por determinar con evidencias; potencialmente alta |
+| Equipo investigado | `NX-WS01` |
+| Cuenta | `NEXORA\soporte.externo` |
+| Infraestructura de apoyo | `NX-DC01` (AD/DNS/SMB) |
+| Origen previsto | `KALI-ATTACK` (red interna autorizada) |
+| Fecha y hora del primer evento verificado | — |
+| Registros y capturas | — |
+| Accesos SMB confirmados | — |
+| Datos transferidos confirmados | — |
+| Medidas de contención verificadas | — |
+| Estado final del incidente | Pendiente de la simulación |
 
-La información fija describe el **caso propuesto**. Los campos sin completar requieren resultados reales; no se considera confirmada una extracción únicamente por existir conexiones de red.
+Las IP, fechas y efectos reales se incorporarán únicamente tras comprobarlos en el laboratorio.

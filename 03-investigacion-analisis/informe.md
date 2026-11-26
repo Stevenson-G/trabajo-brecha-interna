@@ -1,54 +1,49 @@
 # 3. Investigación y análisis
 
-La investigación se centra en el acceso inicial por RDP, las acciones realizadas desde `NX-WS01`, los accesos a recursos SMB y la posible transferencia de documentos ficticios. En esta adaptación del caso, el análisis de la sesión remota **sustituye al análisis del correo y del adjunto del escenario original**.
+Se investigará el acceso RDP a `NX-WS01`, la actividad de la cuenta `soporte.externo`, los recursos SMB y la transferencia ficticia de archivos. **Esta adaptación no cubre literalmente la investigación de correo y adjunto exigida en el enunciado original; requiere validación docente.**
 
-## 3.1. Evidencias y conservación
+## 3.1. Evidencias y preservación
 
-| Evidencia | Procedencia | Para qué sirve |
+| Evidencia | Origen | Qué permite comprobar |
 |---|---|---|
-| Registros de inicio de sesión | `NX-WS01` y `NX-DC01` | Identificar cuenta, hora y tipo de acceso |
-| Procesos y tareas programadas | `NX-WS01` | Comprobar acciones y posible persistencia |
-| Accesos SMB y permisos | `NX-DC01` | Determinar qué documentación pudo consultarse |
-| Captura de tráfico y registro del receptor | Windows 11 y Kali | Analizar las conexiones y la transferencia simulada |
-| Archivo original y copia | Windows y Kali | Verificar integridad con SHA-256 |
+| Inicio de sesión y autenticación | Seguridad de `NX-WS01` y `NX-DC01` | Quién accede y cuándo |
+| Procesos y tareas, si se usan | `NX-WS01` | Acciones dentro del equipo |
+| Permisos y registros de acceso SMB | `NX-DC01` | Acceso efectivo a documentación |
+| Captura de red y archivo recibido | Kali / `NX-WS01` | Comunicación y transferencia |
+| Hash SHA-256 | Original y copias de archivo | Coincidencia del contenido |
 
-Se anotará la hora y zona horaria de cada sistema, se conservarán los registros originales y el análisis se realizará sobre copias. Los movimientos de evidencias se documentan en la [cadena de custodia](cadena-custodia.csv).
+Para cada evidencia: anotar fecha, hora y zona horaria; guardar el original; calcular hash de la copia cuando proceda; registrar accesos y transferencias en [`cadena-custodia.csv`](cadena-custodia.csv). No modificar deliberadamente el original durante el análisis.
 
-## 3.2. Investigación de la intrusión
+## 3.2. Actividades prácticas
 
-**Prueba I-01. Acceso inicial.** Contrastar el registro del inicio de sesión RDP con la cuenta `soporte.externo`, la dirección de origen y la hora de la conexión.
-
-**Prueba I-02. Actividad dentro del equipo.** Identificar procesos, tareas y accesos a archivos relacionados con el recorrido simulado del atacante.
-
-**Prueba I-03. Conexiones y transferencia.** Comparar el tráfico RDP (TCP 3389), SMB (TCP 445) y la transferencia controlada de un documento ficticio desde Windows 11 hacia Kali. Una conexión por sí sola no demuestra que se hayan extraído datos.
-
-| Prueba | Registro o archivo examinado | Hallazgo observado | Evidencia/captura |
+| ID | Qué se hará | Resultado observado | Evidencia |
 |---|---|---|---|
-| I-01 · RDP | — | — | — |
-| I-02 · Actividad y SMB | — | — | — |
-| I-03 · Transferencia | — | — | — |
+| I-01 | Identificar la sesión RDP y contrastar usuario/origen/hora | — | — |
+| I-02 | Comparar permisos SMB con el acceso realmente conseguido | — | — |
+| I-03 | Examinar tareas y procesos del equipo, si se reproducen | — | — |
+| I-04 | Revisar conexiones RDP (3389), SMB (445) y transferencia ficticia | — | — |
+| I-05 | Calcular SHA-256 del archivo antes y después de transferirlo | — | — |
 
-## 3.3. Prueba SHA-256
+**Limitación técnica:** Kali no debe conectarse directamente a `NX-DC01`. Si el archivo original reside en el servidor, el recorrido previsto es **SMB hacia `NX-WS01` y después transferencia controlada hacia Kali**. Una elevación de privilegios local en `NX-WS01` no concede permisos de dominio adicionales en el servidor.
 
-El cálculo del hash permite comparar el contenido de un archivo original y su copia. En `NX-DC01`, con un archivo ficticio:
+## 3.3. SHA-256
+
+Para comprobar el documento original alojado en `NX-DC01`:
 
 ```powershell
-Get-FileHash -Path 'C:\Nexora\Datos\Clientes\clientes.txt' -Algorithm SHA256
+Get-FileHash 'C:\Nexora\Datos\Clientes\clientes.txt' -Algorithm SHA256
 ```
 
-En Kali se puede calcular el hash de la copia recibida:
+Cuando se haya copiado por el recorrido permitido hasta Kali:
 
 ```bash
 sha256sum clientes.txt
 ```
 
-| Archivo | SHA-256 obtenido | Coincidencia | Evidencia |
+| Archivo | SHA-256 observado | ¿Coincide? | Captura |
 |---|---|---|---|
-| Original en Windows | — | — | — |
-| Copia recibida en Kali | — | — | — |
+| Original en `NX-DC01` | — | — | — |
+| Copia intermedia en `NX-WS01` | — | — | — |
+| Archivo recibido en Kali | — | — | — |
 
-La coincidencia de hashes aporta una comprobación de integridad, pero no identifica por sí sola al autor de una acción.
-
-## 3.4. Reconstrucción del incidente
-
-Las acciones comprobadas se ordenarán por fecha y hora en la [línea temporal](linea-temporal.csv). Cada conclusión del análisis deberá apoyarse en un registro, archivo o captura real de las pruebas realizadas.
+Una coincidencia verifica el mismo contenido, no demuestra por sí sola quién lo copió. La cronología se registrará en [`linea-temporal.csv`](linea-temporal.csv).

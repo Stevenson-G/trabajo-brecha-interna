@@ -2,29 +2,26 @@
 
 ## 5.1. Comunicación interna
 
-Ante indicios de acceso no autorizado, el responsable de seguridad informa a dirección y a administración de sistemas. La comunicación incluye los equipos afectados, las medidas adoptadas y qué información sigue sin confirmar. El [modelo de comunicación interna](comunicacion-interna.md) está adaptado al incidente INC-2026-001.
+Se utilizará el [modelo de aviso interno](comunicacion-interna.md). Debe reflejar hechos confirmados, medidas adoptadas y cuestiones todavía investigadas, sin atribuir culpables ni fugas no demostradas.
 
-## 5.2. Notificación de datos personales a la AEPD
+## 5.2. ¿Cuándo se notificaría a la AEPD?
 
-De acuerdo con el artículo 33 del RGPD, una brecha de datos personales debe notificarse a la autoridad competente, sin dilación indebida y, cuando sea posible, en un plazo de **72 horas desde que el responsable tiene constancia**, salvo que sea improbable que implique un riesgo para los derechos y libertades de las personas.
+Si una brecha **real de datos personales** puede suponer riesgo para los derechos y libertades, el responsable debe notificarla a la autoridad competente, salvo que sea improbable ese riesgo. Debe hacerlo sin dilación indebida y, cuando sea posible, **dentro de 72 horas desde que tiene constancia** (art. 33 RGPD). Si es probable un **alto riesgo**, deberá informar además a las personas afectadas, salvo las excepciones legales (art. 34).
 
-Si la brecha supone probablemente un **alto riesgo**, también debe comunicarse a los afectados conforme al artículo 34, con las excepciones previstas en la norma.
-
-En este laboratorio todos los documentos son ficticios: **no se produce una brecha real notificable**. En un incidente equivalente con datos reales se revisaría qué archivos se consultaron o copiaron y qué riesgo se generó antes de decidir la notificación. La valoración se recoge en [evaluación de brecha](evaluacion-brecha.md).
-
-## 5.3. Dos equipos CERT/CSIRT
-
-| Organismo | Función y utilidad para Nexora Solutions |
+| Comprobación | Valoración del caso |
 |---|---|
-| **INCIBE-CERT** | Información, orientación y apoyo en la respuesta a incidentes de empresas privadas, según su ámbito de actuación |
-| **CCN-CERT** | Coordinación y respuesta especializada en sistemas del sector público y otros de su competencia; su intervención dependería del ámbito afectado |
+| ¿Hay datos personales auténticos en el laboratorio? | No; documentos simulados |
+| ¿Se ha producido una brecha real notificable? | No; no se enviará ninguna notificación a la AEPD |
+| ¿Qué se comprobaría en una empresa real? | Tipo de datos, acceso/copias confirmados, número de afectados y riesgo |
+| ¿Debe documentarse una brecha real aunque no se notifique? | Sí, con hechos, efectos y decisiones justificadas |
 
-Un CERT/CSIRT ayuda a coordinar la gestión técnica de incidentes, intercambiar información sobre amenazas y apoyar las medidas de respuesta.
+## 5.3. CERT/CSIRT
 
-## 5.4. Decisión de notificación del caso
+Un CERT/CSIRT recibe y analiza incidentes, proporciona orientación y puede coordinar medidas de respuesta, según su ámbito de actuación.
 
-| Pregunta | Resultado de la valoración |
+| Equipo investigado | Función / relación con Nexora |
 |---|---|
-| ¿Los documentos del laboratorio contienen datos personales reales? | No |
-| ¿Se debe enviar una notificación real a la AEPD? | No, por tratarse de una simulación con datos ficticios |
-| ¿Qué ocurriría si se hubieran extraído datos personales reales? | Se evaluaría el riesgo y se aplicarían las obligaciones de los artículos 33 y 34 del RGPD |
+| **INCIBE-CERT** | Referencia principal en España para incidentes en empresas privadas y ciudadanos dentro de su competencia |
+| **CCN-CERT** | CSIRT nacional especializado en Administraciones Públicas y sistemas de su ámbito; no es el contacto ordinario para una empresa privada ajena al sector público |
+
+La comunicación a un equipo de respuesta y la obligación de notificación a la AEPD son asuntos distintos. Los enlaces oficiales están en `fuentes/REFERENCIAS.md`.

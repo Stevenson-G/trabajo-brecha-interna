@@ -1,31 +1,21 @@
 # Arquitectura del laboratorio
 
-## Infraestructura
-
 ```mermaid
 flowchart LR
-    K["KALI-ATTACK<br/>172.16.50.10"] --- E["INT-EXT<br/>172.16.50.0/24"]
+    K["KALI-ATTACK<br/>172.16.50.10 prevista"] --- E["INT-EXT<br/>172.16.50.0/24"]
     E --- W["NX-WS01 · Windows 11 Pro<br/>172.16.50.20<br/>10.20.30.20"]
     W --- C["INT-CORP<br/>10.20.30.0/24"]
-    C --- D["NX-DC01 · Windows Server 2025<br/>10.20.30.10<br/>AD DS / DNS / SMB"]
+    C --- D["NX-DC01 · Windows Server 2025<br/>10.20.30.10<br/>AD / DNS / SMB"]
 ```
 
-El diagrama representa las interfaces conectadas a cada segmento, **no un encaminamiento automático**. Windows 11 tiene dos interfaces sin actuar como router; Kali no debe tener acceso directo a Windows Server.
+El diagrama muestra **interfaces conectadas a segmentos**, no una ruta de tráfico a través de Windows 11. El reenvío IP está prohibido; Kali no debe acceder directamente a `NX-DC01`.
 
-| Equipo | RAM | CPU | Disco | Función |
-|---|---:|---:|---:|---|
-| `KALI-ATTACK` | 4 GB previstos | 2 previstas | Existente | Equipo de pruebas |
-| `NX-DC01` | 4 GB | 2 | 50 GB dinámico | Controlador de dominio, DNS y SMB |
-| `NX-WS01` | 4 GB | 2 | 64 GB dinámico | Puesto Windows 11 Pro, objetivo de RDP |
+| VM | Recursos | Función | Estado |
+|---|---|---|---|
+| `KALI-ATTACK` | 4 GB RAM y 2 vCPU previstos; disco existente | Emulación del origen | Instalada anteriormente; integración pendiente |
+| `NX-WS01` | 4 GB RAM, 2 vCPU, 64 GB VDI | Windows 11 Pro | Unido al dominio |
+| `NX-DC01` | 4 GB RAM, 2 vCPU, 50 GB VDI | Windows Server 2025 Evaluation | AD/DNS y recursos SMB creados |
 
-## Identidad y servicios
+**Dominio:** `ad.nexora.test` (`NEXORA`). **Cuentas:** `soporte.externo`, `ana.soporte`, `maria.admin`, `svc-mantenimiento`. **Carpetas:** `Publico`, `Clientes`, `Finanzas`, `Proyectos`.
 
-- Dominio: `ad.nexora.test`; NetBIOS: `NEXORA`.
-- OU creadas: `Nexora/Usuarios`, `Nexora/Grupos` y `Nexora/Equipos`.
-- Grupos: `GG-Soporte`, `GG-Desarrollo`, `GG-Administracion`, `GG-Direccion`.
-- Usuarios: `soporte.externo`, `ana.soporte`, `maria.admin`, `svc-mantenimiento`.
-- Recursos compartidos: `Publico`, `Clientes`, `Finanzas`, `Proyectos`, con documentos totalmente ficticios.
-
-## Seguridad del entorno
-
-El laboratorio utiliza redes internas VirtualBox. No se habilita el modo puente ni el reenvío IP. Se desactivará el portapapeles bidireccional durante la simulación ofensiva. Los permisos normales SMB/NTFS deben probarse desde una cuenta de dominio antes de introducir la configuración vulnerable, y las opciones de auditoría deben estar activadas antes de producir los eventos que se desean analizar.
+**Pendiente de comprobar:** permisos SMB y NTFS efectivos, RDP, auditoría, configuración de Kali y ausencia de acceso directo Kali → servidor. No utilizar adaptador puente, carpetas compartidas con el anfitrión ni portapapeles bidireccional durante las pruebas ofensivas.

@@ -1,22 +1,16 @@
-# 6. Simulación de la reunión de respuesta
+# 6. Simulación de reunión del equipo de respuesta
 
-La reunión reproduce la toma de decisiones ante el incidente INC-2026-001 de Nexora Solutions. Participan los roles de coordinación, analista, administración de sistemas, dirección y privacidad. La actividad es una simulación de mesa; no requiere máquinas adicionales.
+**Modalidad:** ejercicio de mesa sobre `INC-2026-001` con roles de coordinación, análisis, sistemas, dirección y privacidad. El [guion de reunión](guion-reunion.md) contiene las intervenciones.
 
-## Circunstancias introducidas y decisiones
-
-| Circunstancia del enunciado | Decisión y justificación |
+| Circunstancia propuesta por el profesor | Decisión del equipo y justificación |
 |---|---|
-| Se descubre otro equipo infectado | Aislarlo y revisar si comparte cuentas o indicadores con `NX-WS01`, para evitar que el incidente continúe. El segundo equipo es hipotético. |
-| Aparecen indicios de extracción de datos | Preservar registros, identificar los documentos y comprobar si la transferencia se completó antes de afirmar que hubo fuga. |
-| El atacante mantiene acceso a la infraestructura | Revisar cuentas, sesiones y mecanismos de persistencia; mantener la contención hasta eliminar el acceso. |
-| Dirección solicita recuperar inmediatamente los servicios | Priorizar los servicios necesarios, pero restablecerlos solo cuando puedan funcionar sin reintroducir el riesgo. |
+| Se descubre otro equipo infectado | Aislarlo e investigar usuarios e indicadores comunes, sin dar por hecho que se ha infectado realmente una cuarta VM |
+| Hay indicios de extracción | Conservar tráfico y verificar archivo, origen, destino y hash antes de confirmar una filtración |
+| El atacante mantiene el acceso | Revisar sesiones activas, credenciales y tareas; mantener contención hasta comprobar su eliminación |
+| Dirección exige recuperar inmediatamente | Priorizar continuidad, pero restaurar solo servicios verificados para no reabrir el acceso |
 
-El [guion de la reunión](guion-reunion.md) desarrolla las intervenciones que justifican estas decisiones.
-
-## Registro de la actividad
-
-| Fecha de la simulación | Participantes o roles representados | Conclusión |
+| Fecha de la reunión | Roles representados | Decisión final / evidencia de la exposición |
 |---|---|---|
 | — | — | — |
 
-Las decisiones descritas son respuestas propuestas ante las situaciones del ejercicio y no se presentan como incidentes adicionales ocurridos realmente en el laboratorio.
+Las circunstancias adicionales son **supuestos de la reunión**, no sucesos técnicos confirmados en el laboratorio.

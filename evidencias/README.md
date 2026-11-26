@@ -1,15 +1,7 @@
-# Evidencias del incidente INC-2026-001
+# Evidencias obtenidas en el laboratorio
 
-En esta carpeta se conservan las capturas y registros **obtenidos realmente** durante las pruebas. Las capturas compartidas por chat durante la instalación no figuran automáticamente en el repositorio.
+Incluir **solo** capturas y registros realmente generados. Para cada evidencia: `ID`, equipo, fecha/hora, actividad, resultado, interpretación y referencia en el informe.
 
-Para cada evidencia se indica el apartado al que pertenece, el equipo, la fecha/hora, el comando o acción realizada y el resultado interpretado. Cuando se conserve un archivo de prueba, se calcula SHA-256 si es necesario demostrar integridad.
+Nomenclatura sugerida: `EV-01_RDP_4624.png`, `EV-02_SMB_antes.png`, `EV-03_SMB_despues.png`, etc. Estos son ejemplos de nombre, **no archivos existentes**.
 
-| Evidencia prevista | Apartado |
-|---|---|
-| Política de contraseñas y protección del puesto | 1 |
-| RDP y registros de autenticación | 2 y 3 |
-| Accesos SMB y permisos | 2 y 3 |
-| Captura de transferencia y SHA-256 | 3 |
-| Bloqueo de acceso, retirada de tarea y restauración | 4 |
-
-No publicar contraseñas, tokens, datos reales, malware ni capturas con información sensible. Los originales o registros sensibles se conservarán fuera del repositorio público y se emplearán versiones saneadas para la entrega.
+Mantener contraseñas, tokens, volcados sensibles y archivos con información privada fuera de GitHub. Las capturas deben estar revisadas antes de publicarse. Si se necesita probar integridad, registrar SHA-256 y custodia.
