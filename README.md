@@ -19,6 +19,6 @@ Trabajo práctico de **gestión de un incidente de ciberseguridad**. Empresa y a
 
 Las **seis evidencias E01–E06** se documentan mediante siete capturas originales. La prueba RDP tuvo lugar entre Kali (`172.16.50.10`) y Windows 11 (`172.16.50.20`), unido al dominio `ad.nexora.test` cuyo servidor `NX-DC01` utiliza `10.20.30.10`.
 
-La investigación OSINT y del correo se basa en una campaña pública **independiente** documentada por CERT Polska; no acredita phishing en Nexora. El caso RDP (40 empleados) es una **adaptación** del supuesto original del profesor (correo malicioso y ~100 empleados): conviene confirmar su aceptación.
+La investigación OSINT y del correo se basa en una campaña pública **independiente** documentada por CERT Polska, contrastando dos IP históricas y el uso de un dominio de seguimiento legítimo en una redirección; no acredita phishing en Nexora. El caso RDP (40 empleados) es una **adaptación** del supuesto original del profesor (correo malicioso y ~100 empleados): conviene confirmar su aceptación.
 
 **Autor:** _completar antes de entregar_. En caso de editar los Markdown, actualizar también `entrega/informe-final.pdf`.

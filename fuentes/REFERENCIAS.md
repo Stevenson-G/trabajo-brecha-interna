@@ -6,3 +6,4 @@
 4. **AEPD**, información sobre gestión y notificación de brechas de datos personales. https://www.aepd.es/
 5. **INCIBE-CERT**, servicios de respuesta a incidentes. https://www.incibe.es/incibe-cert
 6. **CCN-CERT**, equipo de respuesta del Centro Criptológico Nacional. https://www.ccn-cert.cni.es/
+7. **Adform Help**, *Learn About Site Tracking Privacy Information*. Identificación de `track.adform.net` como dominio oficial de seguimiento (EMEA). https://www.adformhelp.com/hc/en-us/articles/9740578281873-Learn-About-Site-Tracking-Privacy-Information

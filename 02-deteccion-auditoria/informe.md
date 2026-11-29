@@ -25,7 +25,7 @@ Esta clasificación expresa el **riesgo hipotético de un incidente real**, no e
 | Recursos compartidos | Posibles accesos a documentos sin los permisos adecuados |
 | RDP, Active Directory y SMB | Servicios involucrados en el recorrido del incidente |
 
-`KALI-ATTACK` representa al atacante y al receptor de datos dentro del laboratorio; **no es otro equipo comprometido de Nexora Solutions**. Consultar una carpeta SMB tampoco demuestra que el controlador de dominio haya sido comprometido.
+`KALI-ATTACK` representa el **origen controlado del acceso RDP**, no otro equipo comprometido de Nexora. **No se ha demostrado recepción o extracción de archivos hacia Kali**. Consultar una carpeta SMB tampoco demuestra que el controlador de dominio haya sido comprometido.
 
 ## 2.3. Herramientas de detección y monitorización
 
@@ -65,10 +65,13 @@ Se consultó **de forma pasiva** el informe público de CERT Polska «Malspam ca
 | `5.63.152.179` | CERT Polska lo incluyó como servidor desde el que se distribuían componentes maliciosos de PowerDash | **Indicador histórico** relacionado con una campaña de 2023; no se ha verificado que conserve ese uso hoy |
 | `95.163.240.184` | Identificado en el informe como servidor de mando y control (C2) | Indicador histórico de infraestructura C2 de esa campaña; no supone una conexión observada desde Nexora |
 | Puerto `8000` y ruta `/dash/post_data/` del segundo host | Descritos como punto de registro de equipos infectados en 2023 | Dato contextual del informe, **no** una URL consultada activamente |
+| `track.adform.net` | CERT Polska encontró este dominio de seguimiento dentro de una URL del documento malicioso que redirigía al servidor `5.63.152.179` | **Dominio legítimo de Adform**, utilizado en aquella campaña como intermediario de redirección; no se atribuye carácter malicioso al servicio ni relación con Nexora |
 
 **Método:** búsqueda de la fuente abierta, lectura de su apartado de indicadores de compromiso y contraste de la función de cada IP con la descripción técnica. No se visitaron esas IP ni se descargó código malicioso. La reputación y titularidad actuales de las direcciones quedan **sin verificar**; una atribución histórica no basta para considerar hostil a su propietario actual.
 
-No se ha identificado ningún **dominio sospechoso** en las capturas E01–E06. Por tanto, no se atribuye ninguno a Nexora: si apareciera uno se investigarían sus registros DNS y RDAP/WHOIS. Los indicadores anteriores son históricos y ajenos al laboratorio.
+**Contraste del dominio:** la publicación de CERT Polska recoge `track.adform.net` en una URL de redirección que terminaba en `5.63.152.179`. La [documentación oficial de Adform](https://www.adformhelp.com/hc/en-us/articles/9740578281873-Learn-About-Site-Tracking-Privacy-Information) confirma que `track.adform.net` es su dominio de seguimiento para EMEA. La señal sospechosa es **la redirección concreta hacia un servidor implicado en la campaña**, no la mera existencia del dominio legítimo. La consulta ha sido pasiva y documental: no se ha visitado la URL, efectuado un análisis DNS/RDAP propio ni comprobado la situación actual de las IP.
+
+No se ha identificado ningún **dominio sospechoso en Nexora** en las capturas E01–E06. Por tanto, los indicadores públicos anteriores son históricos y ajenos al laboratorio; si apareciera uno propio se contrastaría con DNS, RDAP/WHOIS y registros internos.
 
 ## 2.6. Registro del incidente
 

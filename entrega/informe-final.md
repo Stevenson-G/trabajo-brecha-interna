@@ -114,7 +114,7 @@ Esta clasificación expresa el **riesgo hipotético de un incidente real**, no e
 | Recursos compartidos | Posibles accesos a documentos sin los permisos adecuados |
 | RDP, Active Directory y SMB | Servicios involucrados en el recorrido del incidente |
 
-`KALI-ATTACK` representa al atacante y al receptor de datos dentro del laboratorio; **no es otro equipo comprometido de Nexora Solutions**. Consultar una carpeta SMB tampoco demuestra que el controlador de dominio haya sido comprometido.
+`KALI-ATTACK` representa el **origen controlado del acceso RDP**, no otro equipo comprometido de Nexora. **No se ha demostrado recepción o extracción de archivos hacia Kali**. Consultar una carpeta SMB tampoco demuestra que el controlador de dominio haya sido comprometido.
 
 ### 2.3. Herramientas de detección y monitorización
 
@@ -154,10 +154,13 @@ Se consultó **de forma pasiva** el informe público de CERT Polska «Malspam ca
 | `5.63.152.179` | CERT Polska lo incluyó como servidor desde el que se distribuían componentes maliciosos de PowerDash | **Indicador histórico** relacionado con una campaña de 2023; no se ha verificado que conserve ese uso hoy |
 | `95.163.240.184` | Identificado en el informe como servidor de mando y control (C2) | Indicador histórico de infraestructura C2 de esa campaña; no supone una conexión observada desde Nexora |
 | Puerto `8000` y ruta `/dash/post_data/` del segundo host | Descritos como punto de registro de equipos infectados en 2023 | Dato contextual del informe, **no** una URL consultada activamente |
+| `track.adform.net` | CERT Polska encontró este dominio de seguimiento dentro de una URL del documento malicioso que redirigía al servidor `5.63.152.179` | **Dominio legítimo de Adform**, utilizado en aquella campaña como intermediario de redirección; no se atribuye carácter malicioso al servicio ni relación con Nexora |
 
 **Método:** búsqueda de la fuente abierta, lectura de su apartado de indicadores de compromiso y contraste de la función de cada IP con la descripción técnica. No se visitaron esas IP ni se descargó código malicioso. La reputación y titularidad actuales de las direcciones quedan **sin verificar**; una atribución histórica no basta para considerar hostil a su propietario actual.
 
-No se ha identificado ningún **dominio sospechoso** en las capturas E01–E06. Por tanto, no se atribuye ninguno a Nexora: si apareciera uno se investigarían sus registros DNS y RDAP/WHOIS. Los indicadores anteriores son históricos y ajenos al laboratorio.
+**Contraste del dominio:** la publicación de CERT Polska recoge `track.adform.net` en una URL de redirección que terminaba en `5.63.152.179`. La [documentación oficial de Adform](https://www.adformhelp.com/hc/en-us/articles/9740578281873-Learn-About-Site-Tracking-Privacy-Information) confirma que `track.adform.net` es su dominio de seguimiento para EMEA. La señal sospechosa es **la redirección concreta hacia un servidor implicado en la campaña**, no la mera existencia del dominio legítimo. La consulta ha sido pasiva y documental: no se ha visitado la URL, efectuado un análisis DNS/RDAP propio ni comprobado la situación actual de las IP.
+
+No se ha identificado ningún **dominio sospechoso en Nexora** en las capturas E01–E06. Por tanto, los indicadores públicos anteriores son históricos y ajenos al laboratorio; si apareciera uno propio se contrastaría con DNS, RDAP/WHOIS y registros internos.
 
 ### 2.6. Registro del incidente
 
@@ -235,8 +238,9 @@ Para cubrir esta actividad del enunciado **sin convertir el phishing en el vecto
 | Remitente | CERT Polska indica que los mensajes se enviaban desde una **cuenta de correo comprometida** | Un remitente real o conocido no garantiza que el mensaje sea legítimo; no se dispone aquí de cabeceras completas para validar SPF/DKIM/DMARC |
 | Adjunto | `Zapytanie_ofertowe_2023_0118806.doc`, documento Word identificado en los indicadores de la campaña | Archivo asociado al intento de infección; no se ha descargado ni ejecutado |
 | SHA-256 | `d5c03af59492198d99889f5ec84f96129019ba933c5d8e3614866861c28ab4e6` | Huella **publicada por CERT Polska**, no calculada en nuestras máquinas |
-| Ejecución | El documento explota **CVE-2017-0199** y recupera una carga HTA; la cadena termina desplegando PowerDash | El riesgo consiste en ejecución de código, persistencia y comunicación remota, de acuerdo con el análisis externo |
+| Ejecución descrita | CERT Polska explica que el documento explota **CVE-2017-0199**, descarga una carga HTA y llega a PowerDash | El análisis externo identifica capacidad de ejecución, persistencia y comunicación remota; **no se reprodujo en Nexora** |
 | Servidores | Servidores `5.63.152.179` (descarga) y `95.163.240.184` (C2) según la publicación | Indicadores históricos para contrastar con registros, no direcciones de nuestro laboratorio |
+| Enlace del documento | `track.adform.net`, empleado para redirigir hacia `5.63.152.179` según CERT Polska | El servicio de seguimiento es legítimo; el riesgo radica en la redirección maliciosa documentada. No se ha abierto el enlace ni investigado un correo recibido en Nexora. |
 
 **Conclusión:** el correo intenta inducir la apertura de un documento que desencadena una cadena de ejecución maliciosa. La respuesta adecuada sería preservar el mensaje y sus cabeceras, aislar el adjunto sin abrirlo, comprobar su hash y buscar indicadores relacionados en los registros. En nuestro proyecto **no se manejó el adjunto original** ni hay evidencia de que Nexora recibiera ese mensaje. Si el profesor exige análisis directo de una muestra, este estudio documental sería insuficiente y haría falta una actividad adicional autorizada.
 
@@ -557,3 +561,4 @@ No borréis mensajes ni alteréis el equipo si sospecháis que puede contener ev
 4. **AEPD**, información sobre gestión y notificación de brechas de datos personales. https://www.aepd.es/
 5. **INCIBE-CERT**, servicios de respuesta a incidentes. https://www.incibe.es/incibe-cert
 6. **CCN-CERT**, equipo de respuesta del Centro Criptológico Nacional. https://www.ccn-cert.cni.es/
+7. **Adform Help**, *Learn About Site Tracking Privacy Information*. Identificación de `track.adform.net` como dominio oficial de seguimiento (EMEA). https://www.adformhelp.com/hc/en-us/articles/9740578281873-Learn-About-Site-Tracking-Privacy-Information
