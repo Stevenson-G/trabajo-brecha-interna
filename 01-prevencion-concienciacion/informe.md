@@ -1,6 +1,6 @@
 # 1. Prevención y concienciación
 
-Nexora Solutions S.L. es una empresa de servicios tecnológicos con 40 empleados. El incidente analizado consiste en el uso no autorizado de una cuenta de soporte para acceder por RDP a un equipo de la empresa. Una vez dentro, el atacante puede aprovechar permisos excesivos y acceder a documentación compartida.
+Nexora Solutions S.L. es una empresa de servicios tecnológicos con 40 empleados. El incidente analizado consiste en el uso no autorizado de una cuenta de soporte para acceder por RDP a un equipo de la empresa. En un escenario real, una vez dentro, un atacante **podría** aprovechar permisos excesivos y acceder a documentación compartida; **estas acciones no se demostraron** en E01–E06.
 
 Para disminuir la probabilidad y las consecuencias de un incidente similar, se establecen las siguientes medidas de prevención y formación.
 

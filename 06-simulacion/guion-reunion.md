@@ -16,7 +16,7 @@
 
 **Coordinación:** «Se ha comunicado un acceso no autorizado por RDP a una estación de soporte. Necesitamos delimitar el alcance y evitar que continúe la actividad».
 
-**Analista:** «La actividad que investigamos incluye sesiones remotas, tareas programadas y consultas a recursos compartidos. Debemos revisar los eventos y las capturas de red antes de afirmar que hubo extracción de información».
+**Analista:** «Hemos confirmado una sesión RDP, consultas de recursos y una conexión TCP. La existencia de tareas programadas maliciosas o una extracción de archivos es únicamente una hipótesis que aún requeriría pruebas».
 
 ### Situación 1. Aparece otro equipo infectado
 

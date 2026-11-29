@@ -61,9 +61,21 @@ La ausencia de un evento no demuestra que la acción no haya ocurrido: es necesa
 
 OSINT consiste en consultar información de fuentes abiertas para obtener contexto sobre una dirección IP o un dominio sospechoso. En una investigación pueden emplearse consultas DNS, WHOIS/RDAP y servicios de reputación como VirusTotal o AbuseIPDB, sin contactar con infraestructuras potencialmente maliciosas.
 
-En este laboratorio, `172.16.50.10`, `172.16.50.20` y `10.20.30.10` son **direcciones privadas de prueba**, por lo que no tienen una reputación pública útil como indicadores de un atacante real. Su análisis corresponde a las capturas de red y a los registros internos. Para practicar OSINT público se utiliza, de manera independiente, un indicador publicado en una fuente abierta verificable, anotando su procedencia y la fecha de consulta.
+En este laboratorio, `172.16.50.10`, `172.16.50.20` y `10.20.30.10` son **direcciones privadas de prueba**, por lo que no tienen una reputación pública útil como indicadores de un atacante real. Su análisis corresponde a las capturas de red y a los registros internos.
 
-El resultado de una plataforma de reputación se utiliza como indicio, no como prueba definitiva de que una dirección sea maliciosa.
+### Consulta OSINT complementaria (29/11/2026)
+
+Se consultó **de forma pasiva** el informe público de CERT Polska «Malspam campaign delivering PowerDash – a tiny PowerShell backdoor» (09/05/2023). Este caso **no está relacionado con Nexora**: se utiliza exclusivamente para cumplir la actividad académica de investigación de indicadores públicos. La fuente y su enlace se registran en `fuentes/REFERENCIAS.md`.
+
+| Indicador público | Resultado de la consulta en la fuente | Valoración |
+|---|---|---|
+| `5.63.152.179` | CERT Polska lo incluyó como servidor desde el que se distribuían componentes maliciosos de PowerDash | **Indicador histórico** relacionado con una campaña de 2023; no se ha verificado que conserve ese uso hoy |
+| `95.163.240.184` | Identificado en el informe como servidor de mando y control (C2) | Indicador histórico de infraestructura C2 de esa campaña; no supone una conexión observada desde Nexora |
+| Puerto `8000` y ruta `/dash/post_data/` del segundo host | Descritos como punto de registro de equipos infectados en 2023 | Dato contextual del informe, **no** una URL consultada activamente |
+
+**Método:** búsqueda de la fuente abierta, lectura de su apartado de indicadores de compromiso y contraste de la función de cada IP con la descripción técnica. No se visitaron esas IP ni se descargó código malicioso. La reputación y titularidad actuales de las direcciones quedan **sin verificar**; una atribución histórica no basta para considerar hostil a su propietario actual.
+
+Esta investigación cumple la parte documental de OSINT de una fuente pública, pero no debe confundirse con análisis de tráfico del laboratorio. El resultado de una plataforma de reputación se utiliza como indicio, no como prueba definitiva de que una dirección sea maliciosa.
 
 ## 2.6. Registro del incidente
 

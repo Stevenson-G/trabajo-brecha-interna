@@ -15,8 +15,8 @@ Activar al detectar acceso RDP anómalo, tarea no autorizada, actividad SMB extr
 ## 4.3. Erradicación
 
 - Revisar tareas programadas, procesos, servicios, permisos y credenciales.
-- Eliminar la tarea benigna de persistencia creada para la práctica.
-- Arreglar permisos excesivos de mantenimiento y ACL del recurso compartido.
+- Si se detecta una tarea o mecanismo de persistencia no autorizado, conservar primero los indicios relevantes y retirarlo de forma controlada. **No se ha demostrado persistencia en E01–E06.**
+- Corregir permisos de mantenimiento o de recursos SMB **si se confirma que son excesivos**. E01 demuestra que el acceso a `Clientes` ya estaba denegado para `soporte.externo`.
 - Reducir exposición RDP y planificar acceso remoto mediante controles adecuados (MFA, bastión o VPN empresarial si corresponde).
 - Cuando no pueda garantizarse limpieza, reinstalar o restaurar desde una base validada.
 
@@ -38,4 +38,4 @@ Activar al detectar acceso RDP anómalo, tarea no autorizada, actividad SMB extr
 
 ## 4.6. Condiciones de cierre
 
-No declarar incidente resuelto hasta confirmar: ausencia de acceso RDP indebido, tarea eliminada, permisos corregidos, integridad/restauración validada, seguimiento de eventos y documentación de lecciones.
+No declarar un incidente real resuelto hasta confirmar: ausencia de acceso RDP indebido, retirada de posibles mecanismos de persistencia **si existen**, corrección de permisos **si procede**, recuperación validada, seguimiento de eventos y lecciones aprendidas. **Estas comprobaciones son parte del plan de respuesta, no acciones acreditadas como ejecutadas en el laboratorio.**

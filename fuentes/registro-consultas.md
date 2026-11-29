@@ -4,6 +4,6 @@ Este registro se actualizará conforme se investiguen y utilicen fuentes durante
 
 | Fecha de consulta | Fuente y enlace | Tema o apartado | Uso realizado | Observaciones |
 |---|---|---|---|---|
-| Pendiente de registrar | [Temario docente](https://github.com/jesusninoc/ClasesMasterCiberseguridad) | Transversal | Fuente principal identificada | Documentar aquí las consultas que respaldarán afirmaciones concretas |
+| 29/11/2026 | [CERT Polska: campaña PowerDash](https://cert.pl/en/posts/2023/05/powerdash-malspam/) | 2.5 OSINT y 3.3 correo/archivo malicioso | Consulta pasiva del informe, mensajes, archivos e indicadores publicados | Hechos históricos de 2023; sin análisis de una muestra ni verificación de reputación actual |
 
-> **Nota:** la fila inicial indica una fuente seleccionada para el proyecto; no es evidencia de una prueba del laboratorio ni de que se hayan revisado todos sus archivos.
+> **Nota:** el temario docente se identifica como referencia del proyecto en `REFERENCIAS.md`; esta tabla recoge la consulta documental verificada. Los indicadores externos son independientes de las pruebas de Nexora.

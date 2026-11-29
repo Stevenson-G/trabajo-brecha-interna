@@ -38,3 +38,10 @@ Repositorio general: https://github.com/jesusninoc/ClasesMasterCiberseguridad
 - Texto oficial RGPD: https://eur-lex.europa.eu/eli/reg/2016/679/oj
 
 La normativa, compatibilidad de versiones y enlaces oficiales se verificarán antes de la entrega. No se reproducen literalmente grandes fragmentos de materiales de terceros.
+
+## Caso documental complementario verificado (29/11/2026)
+
+- **CERT Polska — Michał Praszmo (9 de mayo de 2023).** «Malspam campaign delivering PowerDash – a tiny PowerShell backdoor». https://cert.pl/en/posts/2023/05/powerdash-malspam/
+  - **Uso en el apartado 2.5:** consulta OSINT pasiva sobre las IP históricas `5.63.152.179` (entrega de cargas) y `95.163.240.184` (C2), tal y como aparecen en los indicadores de la fuente.
+  - **Uso en el apartado 3.3:** análisis documental del señuelo de correo, el adjunto Word `Zapytanie_ofertowe_2023_0118806.doc`, su SHA-256 publicado y su relación con CVE-2017-0199.
+  - **Límites:** no se descargaron archivos ni se visitó infraestructura maliciosa. Los indicadores se refieren a la campaña de 2023; **su uso o reputación actual no se ha comprobado**. No existe relación con el incidente simulado de Nexora.

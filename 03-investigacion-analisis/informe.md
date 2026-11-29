@@ -23,9 +23,20 @@ Cada evidencia recibe un identificador y se registra su origen, fecha y hora con
 
 ## 3.3. Análisis del correo y el adjunto sospechosos
 
-**Pendiente de resolver académicamente:** el enunciado original exige investigar un correo electrónico y un archivo malicioso, pero el vector inicial de nuestro caso es RDP. No se ha realizado ese análisis ni se presenta como completado. Si el docente acepta la adaptación al caso RDP, se conservará aquí la justificación; si exige la actividad literal, habrá que investigarla de forma separada y con material inocuo.
+### Análisis documental complementario: correo malicioso y archivo adjunto
 
-Si debe realizarse la actividad literal, se revisarían remitente, dominio, cabeceras, enlaces y características del adjunto, **sin ejecutar archivos desconocidos**. Aquí no se inventan hallazgos.
+Para cubrir esta actividad del enunciado **sin convertir el phishing en el vector de Nexora**, se investigó una campaña real publicada por CERT Polska el **09/05/2023**: «Malspam campaign delivering PowerDash – a tiny PowerShell backdoor». Se trata de **investigación documental de una muestra publicada por terceros**, no de análisis forense directo de un correo `.eml` ni de ejecución de un archivo malicioso. Su referencia está en `fuentes/REFERENCIAS.md`.
+
+| Elemento | Hallazgo verificable en el informe público | Interpretación |
+|---|---|---|
+| Correo | Solicita al destinatario un presupuesto en respuesta a una consulta adjunta | La supuesta petición comercial se utiliza como señuelo para abrir el documento |
+| Remitente | CERT Polska indica que los mensajes se enviaban desde una **cuenta de correo comprometida** | Un remitente real o conocido no garantiza que el mensaje sea legítimo; no se dispone aquí de cabeceras completas para validar SPF/DKIM/DMARC |
+| Adjunto | `Zapytanie_ofertowe_2023_0118806.doc`, documento Word identificado en los indicadores de la campaña | Archivo asociado al intento de infección; no se ha descargado ni ejecutado |
+| SHA-256 | `d5c03af59492198d99889f5ec84f96129019ba933c5d8e3614866861c28ab4e6` | Huella **publicada por CERT Polska**, no calculada en nuestras máquinas |
+| Ejecución | El documento explota **CVE-2017-0199** y recupera una carga HTA; la cadena termina desplegando PowerDash | El riesgo consiste en ejecución de código, persistencia y comunicación remota, de acuerdo con el análisis externo |
+| Servidores | Servidores `5.63.152.179` (descarga) y `95.163.240.184` (C2) según la publicación | Indicadores históricos para contrastar con registros, no direcciones de nuestro laboratorio |
+
+**Conclusión:** el correo intenta inducir la apertura de un documento que desencadena una cadena de ejecución maliciosa. La respuesta adecuada sería preservar el mensaje y sus cabeceras, aislar el adjunto sin abrirlo, comprobar su hash y buscar indicadores relacionados en los registros. En nuestro proyecto **no se manejó el adjunto original** ni hay evidencia de que Nexora recibiera ese mensaje. Si el profesor exige análisis directo de una muestra, este estudio documental sería insuficiente y haría falta una actividad adicional autorizada.
 
 ## 3.4. Análisis de las conexiones sospechosas
 

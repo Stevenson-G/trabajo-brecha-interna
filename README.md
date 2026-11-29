@@ -25,7 +25,7 @@ Las redes aisladas de VirtualBox son `INT-EXT` (`172.16.50.0/24`) e `INT-CORP` (
 |---|---|---:|
 | [1. Prevención y concienciación](01-prevencion-concienciacion/informe.md) | Riesgos, normas, formación, cartel y criptografía | 15 % |
 | [2. Detección y auditoría](02-deteccion-auditoria/informe.md) | Clasificación, registros, herramientas y OSINT | 20 % |
-| [3. Investigación y análisis](03-investigacion-analisis/informe.md) | Evidencias reales, análisis de conexión, custodia explicada y SHA-256; actividad de correo pendiente | 20 % |
+| [3. Investigación y análisis](03-investigacion-analisis/informe.md) | Evidencias reales, análisis de conexión, custodia explicada, SHA-256 y caso documental complementario de correo malicioso | 20 % |
 | [4. Respuesta y recuperación](04-respuesta-recuperacion/informe.md) | Contención, erradicación, restauración y ciberresiliencia | 20 % |
 | [5. Notificación y organismos](05-notificacion-cert/informe.md) | Comunicación, AEPD y CERT/CSIRT | 15 % |
 | [6. Simulación](06-simulacion/informe.md) | Reunión de respuesta y decisiones ante nuevos escenarios | 10 % |
@@ -36,8 +36,13 @@ Los materiales para empleados se incluyen en el apartado 1. La ficha de incident
 
 El caso empresarial es ficticio. Las conclusiones basadas en la actividad técnica del laboratorio deben respaldarse con capturas o registros obtenidos durante las pruebas. Las hipótesis del escenario no se presentan como resultados observados.
 
-El repositorio no incluye contraseñas reales, malware ni datos personales auténticos. Las capturas de las pruebas están en [`evidencias/`](evidencias/README.md) y deben revisarse antes de publicarlas. El documento PDF de entrega se organiza a partir de los seis apartados anteriores.
+El repositorio no incluye contraseñas reales, malware ni datos personales auténticos. Las capturas de las pruebas están en [`evidencias/`](evidencias/README.md) y deben revisarse antes de publicarlas. El **informe principal editable en Markdown** está en [`entrega/informe-final.md`](entrega/informe-final.md), con portada, seis apartados, conclusiones, anexos, fuentes y capturas enlazadas. Se conserva también la [exportación PDF](entrega/informe-final.pdf) como formato complementario para la entrega docente.
 
 ## Evidencias prácticas disponibles
 
 Las **seis evidencias E01–E06**, sus explicaciones y las indicaciones de qué señalar en cada captura están recogidas en [evidencias/README.md](evidencias/README.md). Las imágenes se muestran en los informes 2 y 3 mediante rutas relativas para que puedan verse en VS Code y en GitHub.
+
+
+## Cómo consultar y entregar
+
+Abre [`entrega/informe-final.md`](entrega/informe-final.md) en GitHub o VS Code (vista previa con `Ctrl + Shift + V`). El documento conserva las imágenes de `evidencias/` mediante rutas relativas. **Markdown es la fuente de edición**; si modificas el texto, vuelve a exportarlo a PDF cuando el profesor lo exija. Antes de enviar, completa autor/grupo y revisa las limitaciones del análisis documental.

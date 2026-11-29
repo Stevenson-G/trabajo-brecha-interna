@@ -6,7 +6,11 @@ Nexora Solutions S.L. es una empresa ficticia española de servicios tecnológic
 
 ## Incidente simulado
 
-Una cuenta ficticia de soporte ha sido comprometida por un atacante (las credenciales se entregan en el guion; **no se roba ni fuerza ninguna contraseña real**). El atacante entra por RDP, reconoce el equipo y los recursos del dominio, aprovecha una tarea de mantenimiento preparada con permisos excesivos para demostrar escalada **local** mediante una acción inocua, configura persistencia benigna y accede a información ficticia de clientes alojada en carpetas compartidas indebidamente permisivas. Posteriormente transfiere una selección de documentos ficticios a un servidor receptor en la VM de Kali y realiza una prueba reversible de cifrado de archivos de laboratorio.
+**Situación de partida:** se representa el uso no autorizado de la cuenta ficticia `soporte.externo`, cuyas credenciales se conocen como parte del guion del laboratorio; **no se ha robado ni forzado ninguna contraseña real**. Desde Kali se inicia una sesión RDP en `NX-WS01`, se enumeran usuarios y recursos SMB y se estudian los registros y las comunicaciones asociadas.
+
+**Fases planteadas en el guion, pero no acreditadas:** una posible escalada local mediante una tarea de mantenimiento insegura, persistencia benigna, acceso indebido a carpetas de clientes, transferencia simulada de archivos y cifrado reversible de documentos ficticios. Estas posibilidades se utilizan únicamente para razonar la detección, la respuesta y la recuperación. **No se realizaron ni se presentan como hechos demostrados.** La comprobación E01, de hecho, muestra que `soporte.externo` tenía acceso a `Publico`, pero no a `Clientes`.
+
+**Resultados técnicos demostrados:** E01–E06 documentan la configuración de permisos comprobada, acceso RDP desde Kali, evento 4624 de tipo 10, reconocimiento de usuarios y compartidos, conexión TCP 3389 y cálculo SHA-256. No se ha demostrado escalada, persistencia, exfiltración, cifrado malicioso ni compromiso administrativo del controlador de dominio.
 
 Las defensas observan accesos remotos anómalos, creación de tareas, modificaciones de archivos, conexiones y accesos SMB. La empresa carece de un procedimiento formal de incidentes.
 
@@ -19,7 +23,7 @@ El alumno actúa como responsable del equipo de respuesta y debe demostrar: iden
 - Debe existir evidencia real para afirmar éxito de cada fase.
 - La sospecha de exfiltración del relato no demuestra por sí sola una brecha de datos real.
 - Solo se usan datos inventados y máquinas controladas. El servidor AD no se compromete como Domain Admin.
-- La simulación de cifrado no usa malware ni se propaga.
+- Si se planteara una simulación de cifrado como ampliación autorizada, no usaría malware ni técnicas propagables; **no forma parte de las pruebas ejecutadas**.
 - Se mantiene la rúbrica de los seis apartados del profesor, incorporando las actividades adicionales del enunciado original como prácticas o material complementario cuando correspondan.
 
 ## Preguntas que responderá el informe

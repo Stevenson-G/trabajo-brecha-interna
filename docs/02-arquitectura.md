@@ -37,8 +37,8 @@ El consumo nominal simultáneo aproximado es de 12 GB de RAM; el resto queda par
 2. Instalar Windows Server con AD DS/DNS, Windows 11 y unión al dominio.
 3. Aplicar actualizaciones y crear línea base; activar auditoría antes de pruebas.
 4. Probar DNS, unión al dominio y SMB; comprobar que Kali **no puede** llegar al servidor.
-5. Crear snapshots limpios; introducir configuraciones débiles exclusivamente para las prácticas, en orden documentado.
-6. Aislar al terminar y recuperar desde la configuración segura.
+5. Conservar snapshots limpios y documentar los permisos existentes; **no crear debilidades nuevas** sin que el enunciado lo exija y el autor lo autorice.
+6. Mantener el entorno aislado y restaurar una configuración segura cuando finalicen las pruebas.
 
 ## Comprobaciones pendientes (no ejecutar fuera del laboratorio)
 

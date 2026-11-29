@@ -7,7 +7,7 @@
 - Título: **Operación Brecha Interna**.
 - Empresa ficticia: **Nexora Solutions S.L.**, sector servicios tecnológicos, **40 empleados**.
 - Trabajo individual y didáctico, con perspectivas Red Team / Blue Team y gestión de incidentes.
-- Incidente principal: compromiso de credenciales de acceso RDP; reconocimiento de dominio y SMB; escalada local controlada; persistencia benigna; acceso indebido por permisos excesivos; exfiltración de documentos ficticios; simulación inocua de cifrado de archivos y recuperación.
+- Incidente principal: uso simulado no autorizado de credenciales RDP y reconocimiento de dominio/SMB (**demostrados en E01–E06**). Escalada local, persistencia benigna, permisos excesivos, exfiltración de documentos ficticios, cifrado reversible y recuperación son **fases hipotéticas del guion**, no pruebas ejecutadas; no añadirlas sin autorización expresa del autor.
 - No reemplazar por phishing como incidente principal, SQL injection, tienda web, Active Directory comprometido a nivel de Domain Admin ni ransomware real.
 - La empresa ficticia carece al inicio de un procedimiento formal de respuesta; esa ausencia es un riesgo que se corregirá.
 
@@ -40,7 +40,7 @@
 
 ## Alcance y evaluación
 
-Se conservarán todos los contenidos exigidos en los **seis apartados originales**: prevención y formación/cartel phishing/criptografía (15%); detección/auditoría/OSINT/ficha (20%); investigación/custodia/SHA-256/correo y archivo de prueba complementarios (20%); aislamiento/contención/recuperación/resiliencia (20%); notificación AEPD/CERT (15%); simulación de crisis (10%). Entrega PDF con portada, índice, capturas reales, herramientas, resultados, conclusiones y fuentes, acompañado de GitHub.
+Se conservarán todos los contenidos exigidos en los **seis apartados originales**: prevención y formación/cartel phishing/criptografía (15%); detección/auditoría/OSINT/ficha (20%); investigación/custodia/SHA-256/correo y archivo de prueba complementarios (20%); aislamiento/contención/recuperación/resiliencia (20%); notificación AEPD/CERT (15%); simulación de crisis (10%). Documentación principal en Markdown, con portada, índice, capturas reales, herramientas, resultados, conclusiones y fuentes, acompañada del repositorio de GitHub. Para la entrega académica, exportar el Markdown a PDF si así lo exige el profesor.
 
 ## Condición de evidencias
 

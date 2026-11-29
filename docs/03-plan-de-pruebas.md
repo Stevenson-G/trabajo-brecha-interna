@@ -10,9 +10,10 @@ Esta tabla identifica **únicamente las actividades ya verificadas con capturas*
 | E04 | Enumeración de usuarios y recursos compartidos | `evidencias/E04_reconocimiento_AD_SMB.png` | Realizada |
 | E05 | Conexión TCP 3389 establecida | `evidencias/E05_conexion_RDP.png` | Realizada |
 | E06 | SHA-256 de `aviso.txt` | `evidencias/E06_hash_SHA256.png` | Realizada |
-| — | Completar requisitos documentales pendientes del enunciado | Informes 1–6 | Pendiente de revisión |
-| — | Diseñar y, si procede, comprobar la respuesta/recuperación | Apartado 4 | Pendiente |
+| — | Consulta OSINT pública independiente del laboratorio | Apartado 2.5 y `fuentes/registro-consultas.md` | Documentada con fuente CERT Polska de 2023 |
+| — | Diseñar aislamiento, contención y recuperación | Apartado 4 | Procedimiento redactado; **no ejecutado** |
+| — | Analizar correo y archivo sospechoso | Apartado 3.3 | Investigación documental; **sin examen directo** de una muestra |
 
-La investigación OSINT pública no puede atribuir reputación externa a IP privadas del laboratorio. La actividad de correo y archivo malicioso figura en el enunciado original y **requiere aceptación docente si se sustituye por RDP**.
+La investigación OSINT pública no puede atribuir reputación externa a IP privadas del laboratorio. El correo/archivo malicioso figura en el enunciado original: se incluye un caso documental separado, pero **si el docente exige inspeccionar la muestra original, esa actividad sigue pendiente**. El RDP no sustituye automáticamente este requisito.
 
 Se deben conservar las imágenes originales; cualquier anotación posterior se hará sobre una copia, sin alterar los resultados visibles.

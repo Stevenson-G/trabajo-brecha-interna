@@ -12,7 +12,7 @@
 4. No inventar datos ni sustituir pruebas reales por pantallas simuladas.
 5. Diferenciar claramente lo ya ejecutado de lo pendiente.
 6. No exponer información personal, secretos o laboratorio vulnerable a terceros.
-7. Finalizar con PDF académico completo y fuentes, más un GitHub limpio y reproducible.
+7. Mantener como fuente principal el Markdown académico completo y sus fuentes; exportar a PDF si la entrega lo exige, conservando un GitHub limpio y reproducible.
 
 **Nota:** este archivo proporciona continuidad documental. No puede garantizar que un chat nuevo retenga automáticamente todo el contexto: adjuntarlo o enlazarlo siempre que se reanude el proyecto.
 
