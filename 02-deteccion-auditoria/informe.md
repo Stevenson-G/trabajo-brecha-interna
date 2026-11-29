@@ -1,6 +1,6 @@
 # 2. Detección y auditoría
 
-El incidente de Nexora Solutions S.L. comienza con un acceso por RDP mediante una cuenta de soporte utilizada sin autorización. Desde el equipo afectado se plantea el acceso a recursos compartidos y la ejecución de tareas no permitidas. La detección se basa en revisar los accesos, la actividad de Windows y las comunicaciones de red.
+El incidente simulado parte del uso no autorizado de una cuenta de soporte por RDP. Su investigación revisa sesiones de Windows, recursos SMB y conexiones de red; la ejecución de tareas no autorizadas solo es una hipótesis del escenario.
 
 ## 2.1. Clasificación y gravedad del incidente
 
@@ -29,33 +29,26 @@ Esta clasificación expresa el **riesgo hipotético de un incidente real**, no e
 
 ## 2.3. Herramientas de detección y monitorización
 
-En las capturas aportadas se han utilizado PowerShell, el Visor de eventos, CMD y FreeRDP. El resto de herramientas se enumeran como **opciones de monitorización**, no como herramientas ya ejecutadas:
-
-| Herramienta | Uso |
+| Herramienta | Aplicación al incidente |
 |---|---|
-| Visor de eventos y PowerShell | Revisar inicios de sesión, tareas y actividad del sistema operativo |
-| Microsoft Defender | Consultar alertas y comprobaciones del antivirus |
-| Sysmon | Registrar procesos, conexiones y cambios relevantes en el equipo |
-| Firewall de Windows | Examinar reglas y conexiones bloqueadas o permitidas cuando el registro está habilitado |
-| Wireshark o tcpdump | Analizar el tráfico de la red de laboratorio |
-| Nmap | Identificar los puertos expuestos del equipo de prueba |
+| Visor de eventos y PowerShell | Consultar los accesos RDP y registros de Windows; se utilizó `Get-WinEvent` en E03. |
+| Microsoft Defender | Revisar posibles alertas de malware y su historial de protección. |
+| Firewall de Windows | Examinar accesos RDP permitidos o bloqueados y los registros si estaban habilitados. |
+| Wireshark o tcpdump | Analizar el tráfico de red y verificar IP, puertos y tiempos. |
+
+Defender, los registros del firewall y las capturas de tráfico se proponen como fuentes de investigación; **no se presentan como pruebas ejecutadas**.
 
 ## 2.4. Registros que se deben analizar
 
-| Fuente | Registro o evento | Qué permite comprobar |
+| Fuente | Registro | Utilidad |
 |---|---|---|
-| Seguridad de Windows | **4624**, inicio de sesión tipo 10 | Sesión remota por RDP registrada correctamente |
-| Seguridad de Windows | **4625** | Intentos fallidos de inicio de sesión, si se producen |
-| Seguridad de Windows | **4698** | Creación de tareas programadas, cuando su auditoría está habilitada |
-| Windows Server | **5140 y 5145** | Acceso y comprobaciones de permisos en recursos compartidos, según la auditoría configurada |
-| Windows Server | **4663** | Acceso a archivos con la auditoría de objetos y permisos adecuada |
-| Sysmon | **1, 3 y 11** | Creación de procesos, conexiones de red y creación de archivos, según configuración |
-| Microsoft Defender | Historial de protección | Alertas relacionadas con software o actividad sospechosa |
-| Firewall y captura de red | Registros y paquetes | Origen, destino, puertos y volumen de comunicaciones |
+| Seguridad de Windows | Evento **4624**, tipo 10 | Inicio de sesión RDP; se acreditó en E03. |
+| Seguridad de Windows | Evento **4625** | Intentos fallidos, si existieran. |
+| Auditoría del servidor | Eventos **5140 y 5145**, si está habilitada | Accesos y comprobaciones sobre recursos SMB. |
+| Microsoft Defender | Historial de protección | Alertas del antivirus, si se produjeron. |
+| Firewall y red | Registros del firewall, captura de paquetes y conexión E05 | IP de origen y destino, puerto y estado de la comunicación. |
 
-En el laboratorio se ha observado una sesión RDP desde `172.16.50.10` hacia `172.16.50.20` por TCP 3389 y se han consultado recursos SMB de `NX-DC01`. **No se ha demostrado una transferencia de documentos hacia Kali.** Estas comunicaciones se interpretan junto con los registros, no de forma aislada.
-
-La ausencia de un evento no demuestra que la acción no haya ocurrido: es necesario comprobar antes que la auditoría correspondiente estaba activada.
+En E05 se documentó una conexión RDP TCP 3389 desde `172.16.50.10` hasta `172.16.50.20`. No demuestra una transferencia de documentos ni una infección. La ausencia de registros solo es interpretable después de comprobar que su auditoría estaba habilitada.
 
 ## 2.5. Investigación OSINT de direcciones IP y dominios
 
@@ -75,7 +68,7 @@ Se consultó **de forma pasiva** el informe público de CERT Polska «Malspam ca
 
 **Método:** búsqueda de la fuente abierta, lectura de su apartado de indicadores de compromiso y contraste de la función de cada IP con la descripción técnica. No se visitaron esas IP ni se descargó código malicioso. La reputación y titularidad actuales de las direcciones quedan **sin verificar**; una atribución histórica no basta para considerar hostil a su propietario actual.
 
-Esta investigación cumple la parte documental de OSINT de una fuente pública, pero no debe confundirse con análisis de tráfico del laboratorio. El resultado de una plataforma de reputación se utiliza como indicio, no como prueba definitiva de que una dirección sea maliciosa.
+No se ha identificado ningún **dominio sospechoso** en las capturas E01–E06. Por tanto, no se atribuye ninguno a Nexora: si apareciera uno se investigarían sus registros DNS y RDAP/WHOIS. Los indicadores anteriores son históricos y ajenos al laboratorio.
 
 ## 2.6. Registro del incidente
 

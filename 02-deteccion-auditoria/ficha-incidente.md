@@ -25,4 +25,4 @@ En un incidente empresarial real, el uso indebido de credenciales podría justif
 
 ## Medidas de actuación
 
-Se establece el aislamiento del equipo afectado, la revisión y revocación de credenciales comprometidas, la comprobación de tareas programadas, la corrección de permisos sobre recursos compartidos y la restauración de archivos de prueba. La investigación preserva los registros necesarios para reconstruir la secuencia del incidente.
+Se **propone** aislar el equipo afectado, revocar credenciales, revisar posibles tareas no autorizadas y recuperar desde copia fiable únicamente si se detectan alteraciones. Se conservarían los registros relevantes. **Estas medidas no se han ejecutado durante la simulación E01–E06.**

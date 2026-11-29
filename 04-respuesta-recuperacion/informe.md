@@ -4,16 +4,18 @@ La respuesta ante el incidente tiene como objetivos detener el acceso no autoriz
 
 ## 4.1. Procedimiento de actuación
 
-| Medida | Actuación | Comprobación |
-|---|---|---|
-| Aislamiento | Separar `NX-WS01` de las redes del laboratorio una vez preservada la información crítica, si la situación lo permite | El equipo deja de mantener conexiones no autorizadas |
-| Bloqueo de conexiones | Restringir RDP y las comunicaciones no justificadas mediante reglas de acceso | El acceso desde Kali deja de estar permitido |
-| Revocación de credenciales | Deshabilitar o cambiar las credenciales comprometidas y revisar sesiones y permisos | Las credenciales anteriores ya no permiten acceder |
-| Eliminación de la amenaza | Retirar las tareas no autorizadas y corregir permisos inseguros | No se reproduce la actividad anómala |
-| Recuperación | Restaurar los archivos ficticios desde copias fiables y comprobar los servicios de dominio y archivos | Los documentos recuperados conservan su contenido y los accesos legítimos funcionan |
-| Prevención de recaídas | Mantener acceso remoto restringido, cuentas con permisos mínimos, actualizaciones y registros | La misma vía de acceso queda bloqueada o protegida |
+Las medidas siguientes son un **plan propuesto**, no tareas ejecutadas durante E01–E06.
 
-El aislamiento debe priorizar detener la actividad dañina. La conservación de evidencias no justifica permitir que continúe un ataque activo.
+| Fase exigida | Actuación y verificación |
+|---|---|
+| **Aislamiento** | Registrar los datos volátiles disponibles y aislar `NX-WS01` de las redes del laboratorio si se confirma actividad dañina; comprobar que cesan las conexiones no autorizadas. |
+| **Bloqueo de conexiones** | Restringir RDP y las comunicaciones no justificadas en firewall y reglas de acceso; verificar que el origen sospechoso no conecta. |
+| **Revocación de credenciales** | Deshabilitar o restablecer la cuenta comprometida, invalidar sesiones y revisar privilegios; comprobar que las credenciales anteriores ya no funcionan. |
+| **Eliminación de la amenaza** | Revisar procesos, servicios y tareas programadas; eliminar mecanismos maliciosos **solo si se identifican**. Corregir permisos excesivos **solo si se confirman**; E01 mostró denegación correcta a `Clientes`. |
+| **Recuperación** | Restaurar desde copia fiable si se encuentran archivos alterados, comprobar AD y SMB y reincorporar el equipo gradualmente. |
+| **Prevención de nuevos incidentes** | Exigir acceso remoto controlado, MFA donde proceda, mínimo privilegio, actualizaciones, copias y seguimiento de registros. |
+
+**Criterio de cierre:** permitir el servicio normal únicamente tras verificar que cesó el acceso indebido, que la causa se corrigió y que el acceso legítimo continúa funcionando. Ante un ataque activo, detener el daño tiene prioridad frente a conservar toda la información volátil.
 
 ## 4.2. Ciberresiliencia
 
@@ -25,5 +27,3 @@ El aislamiento debe priorizar detener la actividad dañina. La conservación de 
 | **Evolución** | Revisión de los errores que permitieron el ataque y mejora de las medidas de seguridad |
 
 La vuelta a la actividad normal debe ser gradual: primero se verifica que el mecanismo de acceso no autorizado ha sido eliminado y después se restablecen las conexiones y servicios necesarios.
-
-El [procedimiento detallado de respuesta](playbook-respuesta.md) recoge el orden de las actuaciones técnicas.

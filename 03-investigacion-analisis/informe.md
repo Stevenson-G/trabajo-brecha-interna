@@ -17,13 +17,9 @@ La adquisición de datos volátiles, como conexiones y procesos, se prioriza cua
 
 ## 3.2. Integridad y cadena de custodia
 
-Cada evidencia recibe un identificador y se registra su origen, fecha y hora con zona horaria, persona que la recoge y operaciones realizadas. Se conserva una copia original protegida y se calcula su hash SHA-256 para verificar que no cambia durante el traslado o el análisis.
-
-**Cómo se documentaría la cadena de custodia:** anotaríamos, para cada evidencia, su identificador, origen, fecha y hora de recogida, persona responsable, método utilizado, ubicación de la copia protegida, hash SHA-256 y cualquier transferencia de custodia (a quién, cuándo y con qué motivo). El profesor solicita **explicar el procedimiento**, por lo que no se presenta un registro de custodia cumplimentado. Solo publicamos capturas de prueba revisadas, sin secretos ni datos personales reales.
+Se recopilarían registros y archivos sin alterar los originales y se analizarían copias. Para cada evidencia se documentarían **identificador, equipo de origen, fecha y hora, responsable, método de obtención, ubicación protegida y hash SHA-256**. En cada transferencia se anotarían persona que entrega y recibe, momento y motivo, y se comprobaría nuevamente el hash. Aquí se **explica** la cadena de custodia; no se afirma que se haya implantado formalmente ni se añade un registro innecesario.
 
 ## 3.3. Análisis del correo y el adjunto sospechosos
-
-### Análisis documental complementario: correo malicioso y archivo adjunto
 
 Para cubrir esta actividad del enunciado **sin convertir el phishing en el vector de Nexora**, se investigó una campaña real publicada por CERT Polska el **09/05/2023**: «Malspam campaign delivering PowerDash – a tiny PowerShell backdoor». Se trata de **investigación documental de una muestra publicada por terceros**, no de análisis forense directo de un correo `.eml` ni de ejecución de un archivo malicioso. Su referencia está en `fuentes/REFERENCIAS.md`.
 
@@ -56,12 +52,7 @@ Get-FileHash -Path "\\NX-DC01\Publico\aviso.txt" -Algorithm SHA256 | Format-List
 
 Se obtuvo un hash del archivo ficticio sin modificarlo. La captura E06 incluye el valor devuelto. El cálculo establece una referencia de comparación, pero no verifica por sí solo la integridad del archivo antes de esa medición.
 
-## 3.6. Reconstrucción del incidente
-
-Los hechos **observados** son la autenticación RDP, la enumeración de usuarios y recursos, la conexión TCP y el cálculo de hash, documentados en E02–E06. Una investigación real registraría su cronología con las horas de las fuentes correspondientes. No se atribuyen ejecuciones de tareas ni transferencias de archivos sin pruebas.
-
-
-## 3.7. Capturas de investigación
+## 3.6. Capturas de investigación
 
 ### E04 — Reconocimiento de cuentas y recursos compartidos
 

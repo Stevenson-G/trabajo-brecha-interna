@@ -26,7 +26,3 @@ Un CERT o CSIRT es un equipo especializado en la prevención, el análisis y la 
 | **CCN-CERT** | Equipo de respuesta vinculado al Centro Criptológico Nacional, con funciones especializadas en el ámbito público y otros sistemas de su competencia. Su papel dependería del contexto y de los servicios afectados. |
 
 La coordinación externa se realiza cuando el alcance o la gravedad lo justifican y se comparte únicamente la información necesaria, evitando divulgar datos personales o evidencias sensibles sin protección.
-
-## 5.4. Registro de las comunicaciones
-
-Para cada comunicación se documenta quién informa, a quién, cuándo, qué hechos se conocen y qué decisión se adopta. Esta trazabilidad permite justificar la gestión del incidente y corregir posibles fallos de coordinación.

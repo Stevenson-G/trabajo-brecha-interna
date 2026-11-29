@@ -50,7 +50,7 @@ Se incluyen dos materiales dirigidos a los empleados:
 
 Aunque el acceso inicial del caso se produce por RDP, el phishing se trata como amenaza habitual y como parte de las actividades de concienciación de la empresa.
 
-## 1.5. Conceptos básicos de criptografía
+## 1.5. Utilidad de los mecanismos criptográficos
 
 | Concepto | Utilidad en la empresa |
 |---|---|
@@ -61,9 +61,3 @@ Aunque el acceso inicial del caso se produce por RDP, el phishing se trata como 
 | **Firma electrónica** | Permite firmar documentos; una firma digital criptográfica también permite verificar su integridad. |
 | **PKI** | Es la infraestructura utilizada para emitir, administrar y revocar certificados digitales. |
 | **Diffie-Hellman** | Permite acordar un secreto compartido utilizado para establecer claves de comunicación segura; requiere autenticación para evitar suplantaciones. |
-
-El cifrado ayuda a proteger la confidencialidad de los documentos. Las funciones hash facilitan la comprobación de integridad, especialmente durante una investigación de seguridad. Los certificados y las firmas digitales permiten verificar identidades y autenticidad cuando se utilizan correctamente.
-
-## 1.6. Conclusión
-
-La protección de credenciales, el control del acceso remoto, la limitación de permisos y la formación de los empleados reducen las oportunidades de ataque. Estas medidas también ayudan a que una intrusión tenga menor alcance y pueda detectarse antes.
