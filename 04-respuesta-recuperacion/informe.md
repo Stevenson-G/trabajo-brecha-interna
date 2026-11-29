@@ -1,27 +1,29 @@
 # 4. Respuesta y recuperación
 
-El objetivo es cortar el acceso indebido, conservar evidencias y restaurar el funcionamiento legítimo de `NX-WS01` y de los recursos SMB.
+La respuesta ante el incidente tiene como objetivos detener el acceso no autorizado, proteger la información, eliminar los mecanismos utilizados por el atacante y restablecer los servicios de Nexora Solutions S.L.
 
-## 4.1. Procedimiento y prueba de eficacia
+## 4.1. Procedimiento de actuación
 
-| Actuación exigida | Aplicación prevista en el laboratorio | Antes | Después | Evidencia |
-|---|---|---|---|---|
-| Aislar equipo | Desconectar temporalmente las interfaces de `NX-WS01` en VirtualBox | — | — | — |
-| Bloquear conexiones | Aplicar restricción de RDP/firewall y comprobar desde Kali | — | — | — |
-| Revocar credenciales | Deshabilitar/cambiar contraseña de `soporte.externo` en AD | — | — | — |
-| Eliminar amenaza | Retirar tarea simulada si se creó; corregir permisos SMB/NTFS vulnerables | — | — | — |
-| Recuperar servicios | Reconectar de forma controlada y validar acceso autorizado y archivos | — | — | — |
-| Prevenir repetición | Revisar RDP, permisos, auditoría y contraseñas | — | — | — |
+| Medida | Actuación | Comprobación |
+|---|---|---|
+| Aislamiento | Separar `NX-WS01` de las redes del laboratorio una vez preservada la información crítica, si la situación lo permite | El equipo deja de mantener conexiones no autorizadas |
+| Bloqueo de conexiones | Restringir RDP y las comunicaciones no justificadas mediante reglas de acceso | El acceso desde Kali deja de estar permitido |
+| Revocación de credenciales | Deshabilitar o cambiar las credenciales comprometidas y revisar sesiones y permisos | Las credenciales anteriores ya no permiten acceder |
+| Eliminación de la amenaza | Retirar las tareas no autorizadas y corregir permisos inseguros | No se reproduce la actividad anómala |
+| Recuperación | Restaurar los archivos ficticios desde copias fiables y comprobar los servicios de dominio y archivos | Los documentos recuperados conservan su contenido y los accesos legítimos funcionan |
+| Prevención de recaídas | Mantener acceso remoto restringido, cuentas con permisos mínimos, actualizaciones y registros | La misma vía de acceso queda bloqueada o protegida |
 
-**Precauciones:** deshabilitar una cuenta impide nuevos inicios según la aplicación de las políticas, pero **no garantiza cerrar una sesión RDP ya abierta**; revisar también las sesiones activas. El aislamiento de red interrumpe temporalmente servicios y conexiones, lo cual debe constar en la evaluación. Antes de borrar tareas o archivos de prueba, conservar lo necesario para explicar la actividad.
+El aislamiento debe priorizar detener la actividad dañina. La conservación de evidencias no justifica permitir que continúe un ataque activo.
 
 ## 4.2. Ciberresiliencia
 
-| Principio | Aplicación comprobable |
+| Principio | Aplicación al caso |
 |---|---|
-| Anticipación | Política de cuentas, mínimos privilegios, formación |
-| Resistencia | Firewall, restricciones RDP, auditoría |
-| Recuperación | Restablecimiento de archivos y servicios con comprobación |
-| Evolución | Corregir la causa y repetir las pruebas antes/después |
+| **Anticipación** | Formación, contraseñas protegidas, control de RDP y copias de seguridad |
+| **Resistencia** | Firewall, segmentación, antivirus, auditoría y permisos mínimos |
+| **Recuperación** | Restauración de documentos y servicios desde un estado fiable |
+| **Evolución** | Revisión de los errores que permitieron el ataque y mejora de las medidas de seguridad |
 
-La respuesta se considerará completa únicamente si se comprueba que el acceso indebido ha cesado **y** los usuarios legítimos pueden seguir trabajando.
+La vuelta a la actividad normal debe ser gradual: primero se verifica que el mecanismo de acceso no autorizado ha sido eliminado y después se restablecen las conexiones y servicios necesarios.
+
+El [procedimiento detallado de respuesta](playbook-respuesta.md) recoge el orden de las actuaciones técnicas.

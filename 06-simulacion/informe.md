@@ -1,16 +1,16 @@
-# 6. Simulación de reunión del equipo de respuesta
+# 6. Simulación de una reunión de respuesta
 
-**Modalidad:** ejercicio de mesa sobre `INC-2026-001` con roles de coordinación, análisis, sistemas, dirección y privacidad. El [guion de reunión](guion-reunion.md) contiene las intervenciones.
+La actividad representa una reunión del equipo de respuesta a incidentes de Nexora Solutions S.L. El ejercicio se desarrolla como una **simulación de mesa**: se asignan papeles a coordinación de seguridad, análisis técnico, administración de sistemas, dirección y privacidad, sin añadir equipos virtuales al laboratorio.
 
-| Circunstancia propuesta por el profesor | Decisión del equipo y justificación |
+## Circunstancias y decisiones
+
+| Situación planteada | Decisión justificada |
 |---|---|
-| Se descubre otro equipo infectado | Aislarlo e investigar usuarios e indicadores comunes, sin dar por hecho que se ha infectado realmente una cuarta VM |
-| Hay indicios de extracción | Conservar tráfico y verificar archivo, origen, destino y hash antes de confirmar una filtración |
-| El atacante mantiene el acceso | Revisar sesiones activas, credenciales y tareas; mantener contención hasta comprobar su eliminación |
-| Dirección exige recuperar inmediatamente | Priorizar continuidad, pero restaurar solo servicios verificados para no reabrir el acceso |
+| Se descubre otro equipo infectado | Ampliar el alcance de la investigación, aislarlo y comparar sus indicadores con los del primer equipo. En el ejercicio, ese segundo equipo es hipotético. |
+| Aparecen indicios de extracción de datos | Conservar los registros, comprobar qué archivos pudieron transferirse y valorar las obligaciones relativas a datos personales. |
+| El atacante conserva acceso | Mantener la contención, revisar las cuentas y eliminar el mecanismo de persistencia antes de recuperar los servicios. |
+| Dirección pide recuperación inmediata | Priorizar los servicios esenciales, pero restaurarlos solo cuando sea razonable confiar en que no volverán a comprometerse. |
 
-| Fecha de la reunión | Roles representados | Decisión final / evidencia de la exposición |
-|---|---|---|
-| — | — | — |
+Las decisiones se apoyan en los principios de contención, preservación de evidencias y recuperación segura. La presión por recuperar servicios no debe conducir a restablecer una conexión insegura.
 
-Las circunstancias adicionales son **supuestos de la reunión**, no sucesos técnicos confirmados en el laboratorio.
+El [guion de la simulación](guion-reunion.md) recoge las intervenciones de los participantes y la justificación de sus decisiones.

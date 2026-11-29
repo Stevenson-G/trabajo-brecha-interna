@@ -1,16 +1,26 @@
-# Laboratorio — estado real y próximos pasos
+# Estado y guía del laboratorio
 
-| VM | Red / IP | Estado conocido |
-|---|---|---|
-| `NX-DC01` | `INT-CORP` · `10.20.30.10` | Windows Server 2025, AD/DNS, grupos, cuentas, documentos y cuatro compartidos SMB creados |
-| `NX-WS01` | `INT-EXT` · `172.16.50.20`; `INT-CORP` · `10.20.30.20` | Windows 11 Pro unido a `ad.nexora.test` |
-| `KALI-ATTACK` | `INT-EXT` · `172.16.50.10` prevista | Kali preexistente; red y IP pendientes de validar |
+El laboratorio ya se ha utilizado para obtener las evidencias E01–E06. Las instrucciones siguientes describen la preparación realizada y comprobaciones futuras, **no tareas pendientes de instalación**.
 
-## Pendiente
+## Lista de instalación
 
-1. Desde `NX-WS01`, comprobar permisos SMB/NTFS de `soporte.externo` sobre `Publico` y `Clientes`. La creación del recurso compartido **no prueba el acceso efectivo**.
-2. Conectar Kali a `INT-EXT` y comprobar que alcanza Windows 11, **pero no** directamente el controlador de dominio.
-3. Preparar registros y la sesión RDP en `NX-WS01`; guardar la configuración inicial.
-4. Realizar las pruebas P-02 a P-07 de [`docs/03-plan-de-pruebas.md`](../docs/03-plan-de-pruebas.md) e incorporar evidencias reales.
+1. Verificar el SO y versión exacta de Kali ya instalado, configuración de red y espacio del disco anfitrión.
+2. Crear `NX-DC01` con Windows Server 2025 Evaluation Standard Desktop Experience.
+3. Crear `NX-WS01` con Windows 11 Pro.
+4. Definir dos redes internas VirtualBox: `INT-EXT` y `INT-CORP`; asignar IP fijas indicadas en `docs/00-parametros-fijos.md`.
+5. Instalar roles AD DS/DNS y crear `ad.nexora.test`; unir Windows 11.
+6. Crear cuentas, grupos y carpetas de prueba; probar acceso legítimo antes de añadir ACL insegura.
+7. Activar auditoría avanzada y Sysmon; comprobar eventos de ejemplo.
+8. Guardar, cuando sea conveniente, una instantánea del estado seguro. No introducir configuraciones vulnerables si no lo exige el enunciado o el autor no lo aprueba.
 
-**Límites:** redes internas aisladas sin puente ni reenvío IP; sin datos personales auténticos ni malware. Desactivar el portapapeles bidireccional antes de la simulación.
+## Reglas básicas
+
+- Prohibido modo puente o exponer servicios RDP/SMB al exterior.
+- Si se necesita NAT temporal para actualizar, retirarlo antes de dejar sistemas deliberadamente inseguros.
+- No habilitar reenvío IP ni rutas adicionales entre Kali y el DC.
+- No copiar credenciales de tu equipo personal ni datos reales.
+- Documentar todos los cambios, snapshots y pruebas de conectividad.
+
+## Versiones de software
+
+Las ediciones están fijadas por especificación; el número exacto de build de las ISO descargadas y la versión actual de Kali se registrarán tras inspeccionar los medios instalados. No asumir versiones que no hayan sido verificadas.

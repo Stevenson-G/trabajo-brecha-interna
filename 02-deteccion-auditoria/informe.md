@@ -1,46 +1,109 @@
 # 2. Detección y auditoría
 
-## 2.1. Clasificación del incidente y gravedad
+El incidente de Nexora Solutions S.L. comienza con un acceso por RDP mediante una cuenta de soporte utilizada sin autorización. Desde el equipo afectado se plantea el acceso a recursos compartidos y la ejecución de tareas no permitidas. La detección se basa en revisar los accesos, la actividad de Windows y las comunicaciones de red.
 
-**Clasificación:** acceso remoto no autorizado mediante credenciales comprometidas y posible acceso indebido a documentos. **Gravedad inicial estimada:** alta si se confirma acceso a información restringida o permanencia del atacante. El alcance y la gravedad finales se revisarán con las pruebas, sin darlos por demostrados.
+## 2.1. Clasificación y gravedad del incidente
 
-## 2.2. Sistemas y servicios que podrían verse afectados
+| Aspecto | Valoración |
+|---|---|
+| Tipo de incidente | Compromiso de credenciales y acceso no autorizado |
+| Actividades observadas | Acceso RDP, reconocimiento del dominio y consulta de recursos SMB; **no se ha demostrado extracción de información** |
+| Confidencialidad | Exposición potencial; el acceso a `Clientes` resultó denegado en las pruebas |
+| Integridad | Sin modificaciones maliciosas demostradas en las pruebas disponibles |
+| Disponibilidad | Sin impacto observado en los servicios durante las pruebas |
+| Gravedad inicial | **Alta si fuese un acceso externo real**, por el potencial compromiso de credenciales; en el laboratorio es una simulación controlada |
 
-| Sistema | Servicio afectado o investigado | Motivo |
+Esta clasificación expresa el **riesgo hipotético de un incidente real**, no el impacto de la práctica. En el laboratorio se han verificado la sesión RDP, el reconocimiento y una conexión TCP; no hay pruebas de exfiltración, persistencia o escalada de privilegios.
+
+## 2.2. Sistemas y servicios afectados
+
+| Sistema o servicio | Motivo de revisión |
+|---|---|
+| `NX-WS01` (Windows 11) | Equipo al que se accede por RDP; sesiones, procesos, tareas programadas y conexiones |
+| `NX-DC01` (Windows Server) | Autenticaciones del dominio y accesos a carpetas SMB |
+| Cuenta `soporte.externo` | Identidad utilizada para el acceso remoto |
+| Recursos compartidos | Posibles accesos a documentos sin los permisos adecuados |
+| RDP, Active Directory y SMB | Servicios involucrados en el recorrido del incidente |
+
+`KALI-ATTACK` representa al atacante y al receptor de datos dentro del laboratorio; **no es otro equipo comprometido de Nexora Solutions**. Consultar una carpeta SMB tampoco demuestra que el controlador de dominio haya sido comprometido.
+
+## 2.3. Herramientas de detección y monitorización
+
+En las capturas aportadas se han utilizado PowerShell, el Visor de eventos, CMD y FreeRDP. El resto de herramientas se enumeran como **opciones de monitorización**, no como herramientas ya ejecutadas:
+
+| Herramienta | Uso |
+|---|---|
+| Visor de eventos y PowerShell | Revisar inicios de sesión, tareas y actividad del sistema operativo |
+| Microsoft Defender | Consultar alertas y comprobaciones del antivirus |
+| Sysmon | Registrar procesos, conexiones y cambios relevantes en el equipo |
+| Firewall de Windows | Examinar reglas y conexiones bloqueadas o permitidas cuando el registro está habilitado |
+| Wireshark o tcpdump | Analizar el tráfico de la red de laboratorio |
+| Nmap | Identificar los puertos expuestos del equipo de prueba |
+
+## 2.4. Registros que se deben analizar
+
+| Fuente | Registro o evento | Qué permite comprobar |
 |---|---|---|
-| `NX-WS01` | RDP y sesión de Windows | Punto previsto de acceso inicial |
-| `NX-DC01` | AD DS, autenticación y carpetas SMB | Validación de credenciales y autorización de archivos |
-| `KALI-ATTACK` | Conexión de prueba y captura de tráfico | Origen controlado de la simulación, no víctima confirmada |
+| Seguridad de Windows | **4624**, inicio de sesión tipo 10 | Sesión remota por RDP registrada correctamente |
+| Seguridad de Windows | **4625** | Intentos fallidos de inicio de sesión, si se producen |
+| Seguridad de Windows | **4698** | Creación de tareas programadas, cuando su auditoría está habilitada |
+| Windows Server | **5140 y 5145** | Acceso y comprobaciones de permisos en recursos compartidos, según la auditoría configurada |
+| Windows Server | **4663** | Acceso a archivos con la auditoría de objetos y permisos adecuada |
+| Sysmon | **1, 3 y 11** | Creación de procesos, conexiones de red y creación de archivos, según configuración |
+| Microsoft Defender | Historial de protección | Alertas relacionadas con software o actividad sospechosa |
+| Firewall y captura de red | Registros y paquetes | Origen, destino, puertos y volumen de comunicaciones |
 
-## 2.3. Herramientas de detección y registros que consultaría
+En el laboratorio se ha observado una sesión RDP desde `172.16.50.10` hacia `172.16.50.20` por TCP 3389 y se han consultado recursos SMB de `NX-DC01`. **No se ha demostrado una transferencia de documentos hacia Kali.** Estas comunicaciones se interpretan junto con los registros, no de forma aislada.
 
-| Herramienta / fuente | Registro o información | Para qué se consulta |
-|---|---|---|
-| Visor de eventos / PowerShell en `NX-WS01` | Seguridad: eventos 4624 (tipo 10 para RDP) y 4625 | Investigar inicio de sesión, usuario, horario y errores de autenticación |
-| Visor de eventos en `NX-DC01` | Seguridad: eventos de autenticación y acceso a SMB; 5140 y 5145 si su auditoría está habilitada | Relacionar una cuenta con el acceso a recursos compartidos |
-| Microsoft Defender | Alertas y estado de protección | Comprobar si existe alguna detección registrada; no presuponerla |
-| Firewall de Windows | Reglas y registros de conexiones, si se han habilitado | Revisar qué comunicaciones permite o bloquea |
-| Wireshark o tcpdump en Kali | Tráfico de red capturado en la interfaz de prueba | Contrastar IP, puerto, dirección y horario de las conexiones |
+La ausencia de un evento no demuestra que la acción no haya ocurrido: es necesario comprobar antes que la auditoría correspondiente estaba activada.
 
-## 2.4. Pruebas de laboratorio y resultados
+## 2.5. Investigación OSINT de direcciones IP y dominios
 
-| Actividad | Herramienta o registro | Resultado observado | Captura |
-|---|---|---|---|
-| Comprobar conexión RDP y evento de inicio de sesión | `NX-WS01` · Seguridad | — | — |
-| Comparar acceso permitido y denegado a carpetas | `NX-WS01` / `NX-DC01` · SMB y NTFS | — | — |
-| Revisar antivirus y firewall | Windows / Defender | — | — |
-| Analizar tráfico de la conexión | Kali · Wireshark/tcpdump | — | — |
+OSINT consiste en consultar información de fuentes abiertas para obtener contexto sobre una dirección IP o un dominio sospechoso. En una investigación pueden emplearse consultas DNS, WHOIS/RDAP y servicios de reputación como VirusTotal o AbuseIPDB, sin contactar con infraestructuras potencialmente maliciosas.
 
-## 2.5. Investigación OSINT de IP y dominio sospechosos
+En este laboratorio, `172.16.50.10`, `172.16.50.20` y `10.20.30.10` son **direcciones privadas de prueba**, por lo que no tienen una reputación pública útil como indicadores de un atacante real. Su análisis corresponde a las capturas de red y a los registros internos. Para practicar OSINT público se utiliza, de manera independiente, un indicador publicado en una fuente abierta verificable, anotando su procedencia y la fecha de consulta.
 
-El requisito de OSINT se resolverá con **indicadores públicos procedentes de un caso documentado**. Las direcciones del laboratorio (`172.16.50.0/24` y `10.20.30.0/24`) son privadas, por lo que consultar su reputación pública no demostraría nada sobre esta intrusión ficticia.
+El resultado de una plataforma de reputación se utiliza como indicio, no como prueba definitiva de que una dirección sea maliciosa.
 
-| IP o dominio público investigado | Fuente / herramienta OSINT | Resultado y fecha de consulta | Evidencia |
-|---|---|---|---|
-| — | — | — | — |
+## 2.6. Registro del incidente
 
-Se indicará expresamente que estos indicadores externos **no son conexiones reales de nuestro laboratorio**.
+La clasificación, los activos relacionados y la gravedad inicial se recogen en la [ficha de incidente INC-2026-001](ficha-incidente.md). La identificación de cuentas, máquinas y comunicaciones sirve para decidir qué evidencias investigar y qué medidas de contención aplicar.
 
-## 2.6. Ficha de registro del incidente
 
-Se incluye la [ficha del incidente INC-2026-001](ficha-incidente.md), con los datos conocidos y campos pendientes de verificar. La ficha está exigida por el profesor; no es necesario elaborar un inventario CSV independiente.
+## 2.7. Evidencias del laboratorio
+
+Las siguientes capturas corresponden al entorno autorizado. Solo se describen resultados que aparecen en ellas.
+
+### E01 — Comprobación de permisos SMB
+
+![E01. Cuenta soporte.externo, acceso a Publico y denegación de Clientes](../evidencias/E01_permisos_SMB.png)
+
+**Procedimiento:** en Windows 11 se ejecutó CMD con las credenciales de `NEXORA\soporte.externo` y se consultaron dos recursos compartidos de `NX-DC01`.
+
+**Resultado e interpretación:** se pudo listar `\\NX-DC01\Publico` y ver `aviso.txt`, mientras que `\\NX-DC01\Clientes` respondió «Acceso denegado». Esto demuestra que la cuenta tenía acceso al recurso público, pero no a la información de clientes en la situación comprobada.
+
+### E02 — Acceso RDP desde Kali
+
+![E02a. Inicio de la conexión FreeRDP desde Kali](../evidencias/E02a_inicio_RDP.jpeg)
+
+![E02b. Sesión de Windows 11 desde Kali con identidad y equipo comprobados](../evidencias/E02b_sesion_RDP.jpeg)
+
+**Procedimiento:** se utilizó FreeRDP desde Kali Linux para conectar con `172.16.50.20` (NX-WS01) empleando `NEXORA\soporte.externo`. En la sesión remota se ejecutaron `whoami` y `hostname`.
+
+**Resultado e interpretación:** `whoami` devolvió `nexora\soporte.externo` y `hostname` devolvió `NX-WS01`. La segunda captura confirma la sesión establecida; la primera únicamente documenta su inicio. La utilización de credenciales comprometidas forma parte de la **simulación**, no de un robo real de contraseñas.
+
+### E03 — Registro de inicio de sesión RDP
+
+![E03. Evento 4624 de tipo 10 asociado a soporte.externo](../evidencias/E03_evento_4624.png)
+
+**Procedimiento:** se consultó el registro Seguridad de NX-WS01 mediante `Get-WinEvent` y se seleccionó el evento 4624 con ID de registro `6449`.
+
+**Resultado e interpretación:** el registro corresponde al **29/11/2026 a las 14:08:52**, cuenta `soporte.externo`, tipo de inicio **10 (RemoteInteractive)** e IP de origen `172.16.50.10`. Esto confirma que Windows registró un inicio de sesión remoto desde la dirección asignada a Kali.
+
+### E05 — Análisis de conexión RDP
+
+![E05. Conexión TCP RDP establecida identificada con netstat](../evidencias/E05_conexion_RDP.png)
+
+**Procedimiento:** dentro de NX-WS01 se ejecutó `netstat -ano -p tcp | findstr ":3389"` durante la conexión remota.
+
+**Resultado e interpretación:** aparece `172.16.50.20:3389` conectado a `172.16.50.10:35576`, con estado **ESTABLISHED** y PID `7608`. La línea `0.0.0.0:3389 LISTENING` indica que el equipo escucha en ese puerto. Esta evidencia muestra una conexión TCP activa y complementa E03; no demuestra por sí sola un comportamiento malicioso fuera de la simulación.

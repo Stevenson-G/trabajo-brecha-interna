@@ -1,68 +1,71 @@
 # 3. Investigación y análisis
 
-**Caso:** posible acceso no autorizado mediante RDP a `NX-WS01` con la cuenta `soporte.externo`. Las actividades pendientes no se presentan como realizadas.
+La investigación del incidente **simulado** busca documentar el acceso RDP a `NX-WS01`, los recursos que pudieron enumerarse y los registros disponibles. No se ha demostrado transferencia de información ni modificación maliciosa de archivos.
 
-## 3.1. Evidencias que sería necesario recopilar
+## 3.1. Evidencias necesarias
 
-| Evidencia necesaria | Procedencia | Utilidad para la investigación |
+| Evidencia | Origen | Utilidad |
 |---|---|---|
-| Registros de autenticación y sesiones RDP | `NX-WS01` y `NX-DC01` | Determinar cuenta, fecha, origen y tipo de acceso |
-| Registros y permisos de las carpetas SMB | `NX-DC01` | Comprobar qué recurso se consultó y si existían permisos inadecuados |
-| Registros de firewall y captura de tráfico | Windows y Kali | Analizar conexiones, direcciones, protocolos y horarios |
-| Información de procesos y tareas, si existen | `NX-WS01` | Identificar actividades o persistencia sospechosas |
-| Copia del archivo ficticio investigado | Windows y Kali | Comparar contenido mediante SHA-256 |
+| Eventos de inicio de sesión | `NX-WS01` y `NX-DC01` | Identificar cuentas, horas y tipos de acceso |
+| Actividad de procesos y tareas | Windows y Sysmon | Reconocer ejecuciones no autorizadas y persistencia |
+| Accesos a recursos compartidos | `NX-DC01` | Determinar carpetas y cuentas utilizadas |
+| Captura de red | Wireshark o tcpdump | Examinar direcciones, protocolos y transferencias |
+| Archivos ficticios originales y recuperados | Carpeta de pruebas | Comparar contenido e integridad |
+| Configuración del equipo | Cuentas, permisos y firewall | Identificar qué debilidad permitió el incidente |
 
-## 3.2. Cómo preservaría la integridad
+La adquisición de datos volátiles, como conexiones y procesos, se prioriza cuando es posible hacerlo sin aumentar el daño. Los archivos y registros originales se preservan y el análisis se efectúa sobre copias.
 
-Primero identificaría y anotaría el origen, la fecha y la hora de cada evidencia. Exportaría los registros y trabajaría sobre **copias**, evitando modificar los originales. Guardaría las copias en una ubicación con acceso restringido y calcularía su **SHA-256** para poder comprobar posteriormente si han cambiado. Si necesitara trasladar una evidencia, conservaría el archivo sin modificar y comprobaría de nuevo el hash. Una captura de pantalla ayuda a explicar una prueba, pero no sustituye al registro original cuando este puede conservarse.
+## 3.2. Integridad y cadena de custodia
 
-## 3.3. Cómo documentaría la cadena de custodia
+Cada evidencia recibe un identificador y se registra su origen, fecha y hora con zona horaria, persona que la recoge y operaciones realizadas. Se conserva una copia original protegida y se calcula su hash SHA-256 para verificar que no cambia durante el traslado o el análisis.
 
-A cada evidencia le asignaría un identificador, por ejemplo `EV-01`, y anotaría **qué se recogió, de qué equipo procede, quién lo obtuvo, cuándo y cómo se extrajo**. También registraría su ubicación de almacenamiento, el tamaño y el hash SHA-256 cuando corresponda. Cada vez que la evidencia cambiase de responsable o ubicación, dejaría constancia de **quién la entrega, quién la recibe, la fecha, la hora y el motivo**. Antes y después del traslado comprobaría su integridad. Así podría justificarse su recorrido desde la obtención hasta el análisis o la presentación.
+**Cómo se documentaría la cadena de custodia:** anotaríamos, para cada evidencia, su identificador, origen, fecha y hora de recogida, persona responsable, método utilizado, ubicación de la copia protegida, hash SHA-256 y cualquier transferencia de custodia (a quién, cuándo y con qué motivo). El profesor solicita **explicar el procedimiento**, por lo que no se presenta un registro de custodia cumplimentado. Solo publicamos capturas de prueba revisadas, sin secretos ni datos personales reales.
 
-**El enunciado pide explicar este procedimiento, no confeccionar un registro de custodia real.** Por ello no se incluye una plantilla CSV adicional.
+## 3.3. Análisis del correo y el adjunto sospechosos
 
-## 3.4. Investigación del correo electrónico y archivo malicioso
+**Pendiente de resolver académicamente:** el enunciado original exige investigar un correo electrónico y un archivo malicioso, pero el vector inicial de nuestro caso es RDP. No se ha realizado ese análisis ni se presenta como completado. Si el docente acepta la adaptación al caso RDP, se conservará aquí la justificación; si exige la actividad literal, habrá que investigarla de forma separada y con material inocuo.
 
-El enunciado exige esta actividad expresamente, aunque el **vector de entrada de nuestro incidente sea RDP**. Para cumplirlo sin modificar la historia del ataque, se documentará **como comprobación complementaria e independiente** un mensaje sospechoso y el informe público de análisis de un archivo malicioso. No se ejecutará ni descargará malware al laboratorio.
+Si debe realizarse la actividad literal, se revisarían remitente, dominio, cabeceras, enlaces y características del adjunto, **sin ejecutar archivos desconocidos**. Aquí no se inventan hallazgos.
 
-Se examinarán el remitente, las cabeceras, los enlaces o indicadores del correo y la identificación/hash del archivo reportado. Se distinguirá qué datos provienen del mensaje y cuáles de fuentes públicas. **Pendiente:** elegir un caso documentado, efectuar la investigación y adjuntar resultados. No se afirmará que ese correo causó la intrusión de Nexora.
+## 3.4. Análisis de las conexiones sospechosas
 
-| Comprobación requerida | Resultado de la investigación | Fuente o evidencia |
-|---|---|---|
-| Remitente, cabeceras y posibles suplantaciones del correo | Pendiente | — |
-| Archivo señalado como malicioso: nombre, hash y comportamiento documentado | Pendiente | — |
-| Valoración conjunta del correo y del archivo | Pendiente | — |
+Se ha observado la sesión RDP entre Kali y Windows 11 mediante E03 y E05, y la enumeración de recursos SMB mediante E04. No existe todavía evidencia de exfiltración. Se comparan direcciones, puertos, hora y registros obtenidos para distinguir lo observado de lo hipotético.
 
-## 3.5. Análisis de conexiones sospechosas
+Una conexión a TCP 3389 puede corresponder a RDP, y otra a TCP 445 puede corresponder a SMB; por sí solas no demuestran un compromiso. Para valorar una posible extracción se contrasta la captura con el registro del receptor y los archivos transferidos.
 
-En la prueba autorizada se compararán **origen, destino, puerto, protocolo y hora** de las conexiones con los eventos del sistema. Se investigarán RDP (`3389/TCP`), SMB (`445/TCP`) y, si se realiza, la transferencia controlada de un archivo ficticio. La presencia de una conexión no basta por sí sola para demostrar exfiltración: hay que contrastarla con el archivo y el resto de registros.
+## 3.5. Cálculo y utilidad de SHA-256
 
-| Actividad de laboratorio | Conexión / registro identificado | Resultado observado | Captura |
-|---|---|---|---|
-| Inicio de sesión RDP desde Kali hacia `NX-WS01` | — | — | — |
-| Consulta de recursos SMB desde `NX-WS01` hacia `NX-DC01` | — | — | — |
-| Transferencia de archivo ficticio desde `NX-WS01` hacia Kali | — | — | — |
+SHA-256 genera un resumen de 256 bits que permite comparar el contenido de dos archivos. Si cambia un archivo, su hash será, con una probabilidad extremadamente alta, diferente. En análisis forense se utiliza para comprobar que una copia mantiene la misma información que el original.
 
-## 3.6. Cálculo de SHA-256 y su utilidad
-
-En `NX-DC01` se calculará el SHA-256 de un archivo de prueba:
+**Comando utilizado en la prueba:**
 
 ```powershell
-Get-FileHash 'C:\Nexora\Datos\Clientes\clientes.txt' -Algorithm SHA256
+Get-FileHash -Path "\\NX-DC01\Publico\aviso.txt" -Algorithm SHA256 | Format-List
 ```
 
-En Kali, **si se ha recibido una copia autorizada del mismo archivo**, se comprobará con:
+Se obtuvo un hash del archivo ficticio sin modificarlo. La captura E06 incluye el valor devuelto. El cálculo establece una referencia de comparación, pero no verifica por sí solo la integridad del archivo antes de esa medición.
 
-```bash
-sha256sum clientes.txt
-```
+## 3.6. Reconstrucción del incidente
 
-| Archivo | SHA-256 obtenido | Evidencia |
-|---|---|---|
-| Original en Windows | — | — |
-| Copia recibida en Kali | — | — |
+Los hechos **observados** son la autenticación RDP, la enumeración de usuarios y recursos, la conexión TCP y el cálculo de hash, documentados en E02–E06. Una investigación real registraría su cronología con las horas de las fuentes correspondientes. No se atribuyen ejecuciones de tareas ni transferencias de archivos sin pruebas.
 
-Si ambos hashes coinciden, el contenido de los archivos coincide con una probabilidad extremadamente alta. El hash permite **verificar integridad**, pero no demuestra por sí solo quién realizó la copia ni que hubiera un ataque real.
 
-**Límite del laboratorio:** Kali no se conecta directamente a `NX-DC01`; la copia, si se realiza, deberá pasar por `NX-WS01` con los permisos configurados para la prueba.
+## 3.7. Capturas de investigación
+
+### E04 — Reconocimiento de cuentas y recursos compartidos
+
+![E04. Enumeración de usuarios de dominio y recursos de NX-DC01](../evidencias/E04_reconocimiento_AD_SMB.png)
+
+**Procedimiento:** desde la sesión RDP de `soporte.externo` en NX-WS01 se ejecutaron `net user /domain` y `net view \\NX-DC01`.
+
+**Resultado e interpretación:** se enumeraron cuentas del dominio y los recursos `Clientes`, `Finanzas`, `NETLOGON`, `Proyectos`, `Publico` y `SYSVOL`. Es una prueba de **descubrimiento de información**: listar recursos no significa tener permiso para abrir todos sus archivos, como demuestra E01.
+
+### E06 — Cálculo de hash SHA-256
+
+![E06. Cálculo SHA-256 del archivo aviso.txt](../evidencias/E06_hash_SHA256.png)
+
+**Procedimiento:** desde PowerShell se ejecutó `Get-FileHash` con algoritmo `SHA256` sobre el archivo ficticio `\\NX-DC01\Publico\aviso.txt`.
+
+**Resultado e interpretación:** se obtuvo una huella digital hexadecimal del contenido. Este valor puede compararse con un cálculo futuro para comprobar si el archivo sigue siendo idéntico. No acredita por sí solo que el archivo estuviese intacto antes de esta primera medición.
+
+Las evidencias de acceso RDP (E02), evento de seguridad (E03) y conexión TCP (E05) se muestran en el [apartado 2](../02-deteccion-auditoria/informe.md#27-evidencias-del-laboratorio) para evitar repetir capturas.

@@ -1,13 +1,22 @@
-# Modelo de comunicación interna — INC-2026-001
+# Modelo de comunicación interna durante el incidente
 
-**SIMULACIÓN ACADÉMICA. No enviar como aviso real.**
+> **Simulación académica. No enviar como comunicado real.** Los hechos y el estado se actualizarán cuando exista evidencia del laboratorio.
 
-**Asunto:** Aviso de seguridad — investigación de un acceso remoto no autorizado
+**Asunto:** Aviso interno de seguridad — investigación de accesos no autorizados
 
-Se está investigando un posible uso no autorizado de una cuenta de soporte en un puesto de trabajo. El alcance y el acceso a documentos internos todavía deben confirmarse mediante registros y comprobaciones técnicas.
+Estimado equipo:
 
-El equipo responsable revisará las credenciales y conexiones remotas, preservará las evidencias y aplicará medidas de contención proporcionadas al incidente. Hasta nuevo aviso, no compartáis credenciales ni aprobéis solicitudes de autenticación que no hayáis iniciado. Avisad a informática si detectáis accesos remotos inesperados y no borréis registros o archivos relacionados.
+El departamento de informática está investigando indicios de acceso no autorizado a un puesto de soporte y a determinados recursos internos. Por el momento se está verificando el alcance; no puede afirmarse que se hayan comprometido datos personales hasta completar la investigación.
 
-Se comunicará la recuperación de los servicios cuando se haya verificado. Cualquier información nueva se difundirá por los canales internos establecidos.
+Se están aplicando medidas de contención y revisión de credenciales. Hasta nuevo aviso, no utilicéis accesos remotos no autorizados, no abráis archivos sospechosos y comunicad a soporte cualquier aviso inesperado de inicio de sesión, solicitud MFA o comportamiento anómalo del equipo.
 
-**Coordinación del incidente — Nexora Solutions S.L. (ficticia)**
+No borréis mensajes ni alteréis el equipo si sospecháis que puede contener evidencias. Las indicaciones de recuperación y la normalización de los servicios se comunicarán por los canales habituales.
+
+**Coordinación del incidente — Nexora Solutions S.L. (empresa ficticia)**
+
+## Criterios de revisión antes de publicar
+
+- Confirmar qué equipos están afectados con datos verificables.
+- No atribuir el ataque a personas sin evidencias.
+- Revisar con el responsable de privacidad la información comunicable.
+- Establecer un único canal de contacto para dudas y avisos.

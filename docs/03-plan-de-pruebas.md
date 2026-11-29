@@ -1,19 +1,18 @@
-# Pruebas prácticas necesarias para el informe
+# Estado de las pruebas del laboratorio
 
-El enunciado pide **capturas de pruebas prácticas, herramientas utilizadas y resultados obtenidos**. Se realizarán solo las pruebas que permitan demostrar detección, investigación o respuesta. Los resultados aún no obtenidos permanecerán vacíos.
+Esta tabla identifica **únicamente las actividades ya verificadas con capturas** y las acciones exigidas que quedan pendientes. No se ha realizado un ataque real ni se afirma haber ejecutado pruebas opcionales.
 
-| Prueba | Actividad | Máquinas | Qué demuestra | Apartado |
-|---|---|---|---|---|
-| P-01 | Comprobar acceso normal a recursos SMB y permisos efectivos | `NX-WS01`, `NX-DC01` | Recursos afectados y acceso autorizado | 2 y 3 |
-| P-02 | Registrar un inicio RDP desde Kali | Kali, `NX-WS01` | Detección y registros de autenticación | 2 y 3 |
-| P-03 | Revisar Defender, firewall y tráfico | Kali, `NX-WS01` | Herramientas y conexiones | 2 y 3 |
-| P-04 | Reproducir y corregir un permiso SMB excesivo sobre datos ficticios | `NX-DC01`, `NX-WS01` | Acceso indebido y medidas preventivas | 3 y 4 |
-| P-05 | Transferir un archivo ficticio autorizado y comparar hashes | `NX-WS01`, Kali | Análisis de conexiones y SHA-256 | 3 |
-| P-06 | Aislar el puesto y bloquear acceso/conexión comprometidos | `NX-WS01`, `NX-DC01` | Contención y revocación | 4 |
-| P-07 | Restablecer y verificar servicios | `NX-WS01`, `NX-DC01` | Recuperación y prevención de recurrencias | 4 |
+| ID | Actividad | Evidencia | Estado |
+|---|---|---|---|
+| E01 | Comprobación de permisos sobre SMB | `evidencias/E01_permisos_SMB.png` | Realizada |
+| E02 | Sesión RDP desde Kali a NX-WS01 | `evidencias/E02a_inicio_RDP.jpeg` y `E02b_sesion_RDP.jpeg` | Realizada |
+| E03 | Evento 4624, tipo 10, usuario e IP de origen | `evidencias/E03_evento_4624.png` | Realizada |
+| E04 | Enumeración de usuarios y recursos compartidos | `evidencias/E04_reconocimiento_AD_SMB.png` | Realizada |
+| E05 | Conexión TCP 3389 establecida | `evidencias/E05_conexion_RDP.png` | Realizada |
+| E06 | SHA-256 de `aviso.txt` | `evidencias/E06_hash_SHA256.png` | Realizada |
+| — | Completar requisitos documentales pendientes del enunciado | Informes 1–6 | Pendiente de revisión |
+| — | Diseñar y, si procede, comprobar la respuesta/recuperación | Apartado 4 | Pendiente |
 
-**No requiere laboratorio virtual:** el cartel, las normas y el plan de formación (apartado 1); la investigación OSINT y la ficha (apartado 2); la explicación de preservación y cadena de custodia, junto con el análisis complementario del correo/archivo (apartado 3); la explicación de ciberresiliencia (apartado 4); la notificación y los CERT (apartado 5); y la reunión simulada (apartado 6).
+La investigación OSINT pública no puede atribuir reputación externa a IP privadas del laboratorio. La actividad de correo y archivo malicioso figura en el enunciado original y **requiere aceptación docente si se sustituye por RDP**.
 
-**No exigido:** crear una cronología CSV o una plantilla de custodia, desarrollar malware, añadir otras VM, demostrar escalada de privilegios o implantar persistencia. No se realizarán como actividades obligatorias.
-
-**Estado real:** dominio, dos Windows y recursos SMB preparados; faltan validación de accesos, configuración de Kali y las pruebas anteriores.
+Se deben conservar las imágenes originales; cualquier anotación posterior se hará sobre una copia, sin alterar los resultados visibles.
